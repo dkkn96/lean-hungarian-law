@@ -1,0 +1,6 @@
+name = "lean-hungarian-law"
+version = "0.1.0"
+defaultTargets = ["HuLaw"]
+
+[[lean_lib]]
+name = "HuLaw"

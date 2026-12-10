@@ -1,0 +1,532 @@
+#!/usr/bin/env python3
+"""Build the Lean structure library from the local hungary-law snapshot.
+
+Usage:
+  python3 tools/generate.py golden
+  python3 tools/generate.py emit [--only 2013-V,AT]
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from tools.check_keys import check_tree  # noqa: E402
+from tools.hu_law import (  # noqa: E402
+    Act,
+    apply_headings,
+    build_provisions,
+    cap_text,
+    cite_text,
+    classify_heading,
+    classify_ref,
+    load_corpus,
+    normalize,
+    parse_roman,
+    read_units,
+    structural_hits,
+    ACT_TITLE_CAP,
+)
+
+SNAPSHOT_SHA = "b98b5f0ff1ffe560ff4118562596db1bd5062677"
+SNAPSHOT_COMMITTER = "2026-10-10T12:00:00+02:00"
+SOURCE_REPO = "https://github.com/lexifina/hungary-law"
+SNAPSHOT_DIR = ROOT / "src-data" / "hungary-law"
+
+
+def lean_string(value: str) -> str:
+    escaped = value.replace("\\", "\\\\").replace('"', '\\"').replace("\n", " ")
+    return '"' + escaped + '"'
+
+
+def lean_name(act_key: str) -> str:
+    return "a_" + act_key.replace("-", "_")
+
+
+def act_sort_key(act: Act) -> tuple:
+    roman = parse_roman(act.roman) or 0
+    return (act.year, roman, act.key)
+
+
+def golden() -> None:
+    abbrev = {"Ptk": "2013-V", "Pp": "2016-CXXX", "Btk": "2012-C", "Módtv6": "2025-XCII"}
+    cases = [
+        (
+            "2010-CXXX",
+            "1",
+            None,
+            "a 2. § (5) bekezdés c) és d) pontja",
+            ["2/(5)/c", "2/(5)/d"],
+        ),
+        (
+            "2010-CXXX",
+            "1",
+            None,
+            "a 3-6. § és a 28/B. § (4) bekezdése",
+            ["3", "4", "5", "6", "28/B/(4)"],
+        ),
+        (
+            "2016-CXXX",
+            "442",
+            None,
+            "a Ptk. 2:25. §-ában és 2:26. §-ában",
+            ["2013-V 2:25", "2013-V 2:26"],
+        ),
+        (
+            "2016-CXXX",
+            "591",
+            None,
+            "A Pp. 121. § (1) bekezdés c)-f) pontjában",
+            ["121/(1)/c", "121/(1)/d", "121/(1)/e", "121/(1)/f"],
+        ),
+        (
+            "2010-CXXX",
+            "1",
+            None,
+            "az Alaptörvény I) cikk (2) bekezdése és az Alaptörvény I. cikk (1) bekezdése",
+            ["AT cikk:I)/(2)", "AT cikk:I/(1)"],
+        ),
+        (
+            "2012-C",
+            "26",
+            None,
+            "197. § (2) bekezdés, (3) bekezdés a) pont, (4)-(4a) bekezdés",
+            ["197/(2)", "197/(3)/a", "197/(4)", "197/(4a)"],
+        ),
+        (
+            "1996-LVII",
+            "1",
+            None,
+            "a VI. Fejezetben",
+            ["fejezet:VI"],
+        ),
+    ]
+    heading_cases = [
+        (
+            "Addig is tehát, mig a háború törvényeiről kimeritőbb törvénykönyv lesz alkotható, a magas szerződő Felek helyénvalónak tartják megállapítani ezt.",
+            "aside",
+        ),
+        (
+            "(b) Tárgykijelölés. A Felek biztosítják, hogy e rész alkalmazandó, és hogy a kötelezettség teljesül.",
+            "aside",
+        ),
+        ("Az üzletrész", "name"),
+        ("ELSŐ KÖNYV", "konyv"),
+        ("XI. Fejezet", "fejezet"),
+        ("I. CÍM", "cim"),
+        ("ÁLTALÁNOS RÉSZ", "resz"),
+    ]
+    failed = 0
+    for text, kind in heading_cases:
+        got = classify_heading(normalize(text))[0]
+        if got != kind:
+            failed += 1
+            print("FAIL heading", text[:80])
+            print("  got     ", got)
+            print("  expected", kind)
+    state: dict[str, str] = {}
+    apply_headings(state, ["ELSŐ KÖNYV", "BEVEZETŐ RENDELKEZÉSEK"])
+    if state.get("konyv") != "1 BEVEZETŐ RENDELKEZÉSEK":
+        failed += 1
+        print("FAIL title", state)
+    units = read_units(
+        normalize(
+            "5. § Az 1. §-ban emlitett egyezmények szövege a következő:\n"
+            "## I. CÍM\n"
+            "Addig is tehát, mig a háború törvényeiről kimeritőbb törvénykönyv lesz alkotható.\n"
+            "## 1. Czikk\n"
+            "A Felek biztosítják, hogy e rész alkalmazandó.\n"
+        ),
+        False,
+    )
+    provs = build_provisions(units, "1913-XLIII", False)
+    keys = [prov.key for prov in provs]
+    if any("törvénykönyv" in key or key.startswith("cim:") or key.startswith("cikk:") for key in keys):
+        failed += 1
+        print("FAIL treaty buried", keys)
+    if not any(prov.quoted and prov.key == "5" for prov in provs):
+        failed += 1
+        print("FAIL treaty not quoted", [(prov.key, prov.quoted) for prov in provs])
+    titled = build_provisions(
+        read_units(
+            normalize("## XI. Fejezet\n## A FIATALKORÚAKRA VONATKOZÓ RENDELKEZÉSEK\n105. § Szöveg.\n"),
+            False,
+        ),
+        "2012-C",
+        False,
+    )
+    hits = structural_hits(titled, "fejezet:XI")
+    if hits != ["fejezet:XI A FIATALKORÚAKRA VONATKOZÓ RENDELKEZÉSEK"]:
+        failed += 1
+        print("FAIL fejezet title", hits)
+    for act, section, bek, text, expected in cases:
+        refs = cite_text(normalize(text), act, section, section, abbrev, False, False, bek)
+        got = []
+        for ref in refs:
+            if ref.target_act == act:
+                got.append(ref.target)
+            else:
+                got.append(f"{ref.target_act} {ref.target}")
+        if got != expected:
+            failed += 1
+            print("FAIL", text)
+            print("  got     ", got)
+            print("  expected", expected)
+    if failed:
+        raise SystemExit(f"{failed} golden cases failed")
+    print(f"golden ok ({len(cases)} citation cases, {len(heading_cases)} heading cases)")
+
+
+def emit(only: set[str] | None) -> None:
+    if not SNAPSHOT_DIR.is_dir():
+        raise SystemExit(f"missing snapshot at {SNAPSHOT_DIR}; see REPRODUCE.md")
+    print("loading", SNAPSHOT_DIR)
+    acts, abbrev = load_corpus(SNAPSHOT_DIR, only)
+    acts.sort(key=act_sort_key)
+    by_key = {act.key: act for act in acts}
+    keys_of = {act.key: [prov.key for prov in act.provs] for act in acts}
+    index_of = {act.key: {key: pos for pos, key in enumerate(keys)} for act, keys in ((a, keys_of[a.key]) for a in acts)}
+    act_pos = {act.key: pos for pos, act in enumerate(acts)}
+    n_acts = len(acts)
+
+    rows = []
+    editions = []
+    unresolved_rows = []
+    ambiguous_rows = []
+    totals: Counter[str] = Counter()
+    for act in acts:
+        counts: Counter[str] = Counter()
+        lean_refs = []
+        faults = []
+        for ref in act.refs:
+            status, target = classify_ref(ref, by_key, {})
+            counts[status] += 1
+            if status not in {"hit", "hit_vacant", "miss_prov", "miss_act"}:
+                if status == "ambiguous" and len(ambiguous_rows) < 400:
+                    ambiguous_rows.append(
+                        {"act": act.key, "site": ref.site, "target": target, "raw": ref.raw}
+                    )
+                continue
+            if status in {"hit", "hit_vacant"}:
+                pos_act = act_pos[ref.target_act]
+                pos_prov = index_of[ref.target_act][target]
+            elif status == "miss_prov":
+                pos_act = act_pos[ref.target_act]
+                pos_prov = len(keys_of[ref.target_act])
+            else:
+                pos_act = n_acts
+                pos_prov = 0
+            item = {
+                "site": ref.site,
+                "targetAct": ref.target_act,
+                "target": target,
+                "actPos": pos_act,
+                "provPos": pos_prov,
+            }
+            lean_refs.append(item)
+            if status.startswith("miss"):
+                faults.append(item)
+                unresolved_rows.append(
+                    {
+                        "act": act.key,
+                        "site": ref.site,
+                        "targetAct": ref.target_act,
+                        "target": target,
+                        "status": status,
+                        "raw": ref.raw,
+                        "edition": act.edition_date,
+                    }
+                )
+        totals.update(counts)
+        rows.append({"act": act, "counts": counts, "refs": lean_refs, "faults": faults})
+        editions.append(
+            {
+                "act": act.key,
+                "title": cap_text(act.title, ACT_TITLE_CAP),
+                "editionDate": act.edition_date,
+                "njtTimeState": act.edition_njt,
+                "amendedBy": cap_text(act.amended_by, ACT_TITLE_CAP),
+                "njtUrl": act.njt_url,
+                "provisions": len(act.provs),
+                "refs": len(act.refs),
+                **{f"n_{name}": counts.get(name, 0) for name in (
+                    "hit", "hit_vacant", "miss_prov", "miss_act", "ambiguous", "quoted", "outside"
+                )},
+            }
+        )
+
+    write_lean(acts, rows)
+    results = ROOT / "results"
+    results.mkdir(exist_ok=True)
+    (results / "editions.jsonl").write_text(
+        "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in editions),
+        encoding="utf-8",
+    )
+    (results / "unresolved.jsonl").write_text(
+        "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in unresolved_rows),
+        encoding="utf-8",
+    )
+    (results / "ambiguous.jsonl").write_text(
+        "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in ambiguous_rows),
+        encoding="utf-8",
+    )
+    summary = {
+        "snapshot": {
+            "repo": SOURCE_REPO,
+            "commit": SNAPSHOT_SHA,
+            "committerDate": SNAPSHOT_COMMITTER,
+            "note": "Lexifina's record of NJT consolidated text. This repository does not copy the prose.",
+        },
+        "acts": len(acts),
+        "provisions": sum(len(act.provs) for act in acts),
+        "references": sum(len(act.refs) for act in acts),
+        "byStatus": dict(totals),
+        "resolved": totals.get("hit", 0) + totals.get("hit_vacant", 0),
+        "resolvedVacant": totals.get("hit_vacant", 0),
+        "unresolvedProvision": totals.get("miss_prov", 0),
+        "unresolvedAct": totals.get("miss_act", 0),
+        "ambiguous": totals.get("ambiguous", 0),
+        "quoted": totals.get("quoted", 0),
+        "abbreviations": len(abbrev),
+        "inLean": sum(len(row["refs"]) for row in rows),
+    }
+    (results / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (ROOT / "data").mkdir(exist_ok=True)
+    (ROOT / "data" / "SOURCE.json").write_text(
+        json.dumps(summary["snapshot"], ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    problems = check_tree(ROOT)
+    if problems:
+        print(f"check_keys failed ({len(problems)} shown)")
+        for problem in problems:
+            print(problem)
+        raise SystemExit(1)
+    print("check_keys ok")
+    print(json.dumps(summary, ensure_ascii=False, indent=2))
+
+
+def array_literal(items: list[str], indent: str = "  ") -> str:
+    if not items:
+        return "#[]"
+    lines = ["#["]
+    for item in items:
+        lines.append(f"{indent}{item},")
+    lines.append("]")
+    return "\n".join(lines)
+
+
+def emit_prov_fun(name: str, items: list[str]) -> str:
+    """Emit `p_<act> : Nat → Option String` from already-quoted Lean strings.
+
+    A concatenated `Array` is rebuilt by the kernel when `decide` indexes it,
+    and that rebuild does not fit in memory for a whole shard. A function of
+    the index reduces only the branch for that index.
+    """
+    fun = "p_" + name[2:] if name.startswith("a_") else "p_" + name
+    if not items:
+        return f"def {fun} (_i : Nat) : Option String :=\n  none\n"
+    chunk = 64
+    parts: list[str] = []
+    nodes: list[tuple[int, str]] = []
+    for start in range(0, len(items), chunk):
+        cname = f"{fun}_c{start // chunk}"
+        nodes.append((start, cname))
+        lines = [f"def {cname} (j : Nat) : Option String :=\n"]
+        for offset, item in enumerate(items[start : start + chunk]):
+            lines.append(f"  if j == {offset} then some {item} else\n")
+        lines.append("  none\n")
+        parts.append("".join(lines))
+
+    def tree(group: list[tuple[int, str]]) -> str:
+        if len(group) == 1:
+            start, cname = group[0]
+            if start == 0:
+                return f"{cname} i"
+            return f"{cname} (i - {start})"
+        mid = len(group) // 2
+        split = group[mid][0]
+        return f"if i < {split} then {tree(group[:mid])} else {tree(group[mid:])}"
+
+    parts.append(f"def {fun} (i : Nat) : Option String :=\n  {tree(nodes)}\n")
+    return "\n".join(parts)
+
+
+def key_module(act_key: str) -> str:
+    return "K" + act_key.replace("-", "_")
+
+
+def emit_array_def(name: str, ty: str, items: list[str]) -> str:
+    """One def per 64-element literal, then a shallow tree of `++`.
+
+    A single `#[]` or a long chain of `++` in one definition elaborates as
+    one nested list and overflows `maxRecDepth`.
+    """
+    if not items:
+        return f"def {name} : Array {ty} := #[]\n"
+    chunk_names: list[str] = []
+    parts: list[str] = []
+    for index in range(0, len(items), 64):
+        cname = f"{name}_c{index // 64}"
+        chunk_names.append(cname)
+        literal = array_literal(items[index : index + 64])
+        parts.append(f"def {cname} : Array {ty} :=\n{literal}\n")
+    groups = chunk_names
+    level = 0
+    while len(groups) > 8:
+        new_groups: list[str] = []
+        for start in range(0, len(groups), 8):
+            gname = f"{name}_g{level}_{start // 8}"
+            members = groups[start : start + 8]
+            parts.append(f"def {gname} : Array {ty} :=\n  {' ++ '.join(members)}\n")
+            new_groups.append(gname)
+        groups = new_groups
+        level += 1
+    parts.append(f"def {name} : Array {ty} :=\n  {' ++ '.join(groups)}\n")
+    return "\n".join(parts)
+
+
+def ref_literal(item: dict) -> str:
+    return (
+        "{ site := "
+        + lean_string(item["site"])
+        + ", targetAct := "
+        + lean_string(item["targetAct"])
+        + ", target := "
+        + lean_string(item["target"])
+        + f", actPos := {item['actPos']}, provPos := {item['provPos']} }}"
+    )
+
+
+def write_lean(acts: list[Act], rows: list[dict]) -> None:
+    keys_root = ROOT / "HuLaw" / "Keys"
+    gen_root = ROOT / "HuLaw" / "Gen"
+    if keys_root.exists():
+        for path in keys_root.glob("*.lean"):
+            path.unlink()
+    if gen_root.exists():
+        for path in gen_root.glob("*.lean"):
+            path.unlink()
+    keys_root.mkdir(parents=True, exist_ok=True)
+    gen_root.mkdir(parents=True, exist_ok=True)
+
+    by_year: dict[int, list[tuple[Act, dict]]] = {}
+    for act, row in zip(acts, rows):
+        by_year.setdefault(act.year, []).append((act, row))
+
+    for _year, year_rows in sorted(by_year.items()):
+        for act, _row in year_rows:
+            keys = [lean_string(prov.key) for prov in act.provs]
+            parts = [
+                "import HuLaw.Basic\n\n",
+                f"/-! Provision index for {act.key}. Generated. -/\n",
+                "set_option maxHeartbeats 0\n\n",
+                "namespace HuLaw.Keys\n\n",
+                emit_prov_fun(lean_name(act.key), keys),
+                "\nend HuLaw.Keys\n",
+            ]
+            (keys_root / f"{key_module(act.key)}.lean").write_text(
+                "".join(parts), encoding="utf-8"
+            )
+
+    # Shards do not import this file. One process that imports every Act
+    # does not fit. Each shard imports only the Acts its citations name.
+    index = [
+        "import HuLaw.Basic\n\n",
+        "/-!\n",
+        "Cross-reference proofs live in `HuLaw/Gen`. Each file imports only\n",
+        "the Acts its citations name, and checks them one Act at a time.\n",
+        "-/\n",
+    ]
+    (ROOT / "HuLaw" / "Index.lean").write_text("".join(index), encoding="utf-8")
+
+    known = {act.key for act in acts}
+    shard_size = 40
+    shard_names = []
+    for shard_index in range(0, len(rows), shard_size):
+        chunk = rows[shard_index : shard_index + shard_size]
+        name = f"S{shard_index // shard_size:03d}"
+        shard_names.append(name)
+        cited: list[str] = []
+        seen: set[str] = set()
+        for row in chunk:
+            for item in row["refs"]:
+                target = item["targetAct"]
+                if target in known and target not in seen:
+                    seen.add(target)
+                    cited.append(target)
+        body = ["import HuLaw.Basic\n"]
+        for target in cited:
+            body.append(f"import HuLaw.Keys.{key_module(target)}\n")
+        body.append("\nset_option maxRecDepth 8192\nset_option maxHeartbeats 0\n\n")
+        body.append("namespace HuLaw.Gen\n\n")
+        # One lookup per Act. A shared lookup closes every theorem over
+        # every imported Act, and `decide` then unfolds Acts the theorem
+        # does not cite.
+        for row in chunk:
+            act = row["act"]
+            ident = lean_name(act.key)
+            targets: list[str] = []
+            seen_targets: set[str] = set()
+            for item in row["refs"]:
+                target = item["targetAct"]
+                if target in known and target not in seen_targets:
+                    seen_targets.add(target)
+                    targets.append(target)
+            body.append(
+                f"def lookup_{ident} (act : String) : Nat → Option String :=\n  match act with\n"
+            )
+            for target in targets:
+                fun = "p_" + target.replace("-", "_")
+                body.append(f"  | {lean_string(target)} => HuLaw.Keys.{fun}\n")
+            body.append("  | _ => fun _ => none\n\n")
+            body.append(emit_array_def(f"refs_{ident}", "Ref", [ref_literal(item) for item in row["refs"]]))
+            body.append("\n")
+            body.append(emit_array_def(f"faults_{ident}", "Ref", [ref_literal(item) for item in row["faults"]]))
+            body.append(
+                f"theorem {ident}_refs :\n"
+                f"    unresolvedAt lookup_{ident} refs_{ident} = faults_{ident} := by\n"
+                f"  native_decide\n\n"
+            )
+        body.append("end HuLaw.Gen\n")
+        (gen_root / f"{name}.lean").write_text("".join(body), encoding="utf-8")
+
+    # Importing every shard in one file loads the whole statute book.
+    all_text = (
+        "/-!\n"
+        "The cross-reference proofs are `HuLaw/Gen/S*.lean`.\n"
+        "`tools/build-sequential.sh` builds them one at a time.\n"
+        "-/\n"
+    )
+    (gen_root / "All.lean").write_text(all_text, encoding="utf-8")
+
+    # The root module does not import every shard. Importing them together
+    # makes one Lean process load the whole statute book. `tools/build-sequential.sh`
+    # builds each shard on its own, which is what checks the references.
+    (ROOT / "HuLaw.lean").write_text(
+        "import HuLaw.Basic\nimport HuLaw.Smoke\n",
+        encoding="utf-8",
+    )
+    print(f"wrote {len(acts)} key modules and {len(shard_names)} shards")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("command", choices=["golden", "emit"])
+    parser.add_argument("--only", default="", help="Comma-separated act keys, or empty for all")
+    args = parser.parse_args()
+    if args.command == "golden":
+        golden()
+        return
+    only = {item for item in args.only.split(",") if item} or None
+    emit(only)
+
+
+if __name__ == "__main__":
+    main()

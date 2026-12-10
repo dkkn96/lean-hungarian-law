@@ -1,0 +1,8 @@
+src-data/
+build/
+.lake/
+*.olean
+/lake-packages/
+*.zip
+__pycache__/
+*.pyc

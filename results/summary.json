@@ -1,0 +1,27 @@
+{
+  "snapshot": {
+    "repo": "https://github.com/lexifina/hungary-law",
+    "commit": "b98b5f0ff1ffe560ff4118562596db1bd5062677",
+    "committerDate": "2026-10-10T12:00:00+02:00",
+    "note": "Lexifina's record of NJT consolidated text. This repository does not copy the prose."
+  },
+  "acts": 2048,
+  "provisions": 433450,
+  "references": 247186,
+  "byStatus": {
+    "miss_prov": 23459,
+    "hit": 203608,
+    "miss_act": 6340,
+    "quoted": 1885,
+    "hit_vacant": 11859,
+    "ambiguous": 35
+  },
+  "resolved": 215467,
+  "resolvedVacant": 11859,
+  "unresolvedProvision": 23459,
+  "unresolvedAct": 6340,
+  "ambiguous": 35,
+  "quoted": 1885,
+  "abbreviations": 290,
+  "inLean": 245266
+}

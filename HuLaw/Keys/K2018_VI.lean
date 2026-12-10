@@ -1,0 +1,31 @@
+import HuLaw.Basic
+
+/-! Provision index for 2018-VI. Generated. -/
+set_option maxHeartbeats 0
+
+namespace HuLaw.Keys
+
+def p_2018_VI_c0 (j : Nat) : Option String :=
+  if j == 0 then some "act" else
+  if j == 1 then some "part:1-3. §" else
+  if j == 2 then some "part:1-3. §/alcim:2 A külföldre utazásról szóló 1998. évi XII. törvény módosítása" else
+  if j == 3 then some "4" else
+  if j == 4 then some "5" else
+  if j == 5 then some "6" else
+  if j == 6 then some "part:1-3. §/alcim:5 A menedékjogról szóló 2007. évi LXXX. törvény módosítása" else
+  if j == 7 then some "7" else
+  if j == 8 then some "part:1-3. §/alcim:6 Az államhatárról szóló 2007. évi LXXXIX. törvény módosítása" else
+  if j == 9 then some "8" else
+  if j == 10 then some "9" else
+  if j == 11 then some "10" else
+  if j == 12 then some "part:1-3. §/alcim:9 A Büntető Törvénykönyvről szóló 2012. évi C. törvény módosítása" else
+  if j == 13 then some "11" else
+  if j == 14 then some "part:1-3. §/alcim:10 Záró rendelkezések" else
+  if j == 15 then some "12" else
+  if j == 16 then some "13" else
+  none
+
+def p_2018_VI (i : Nat) : Option String :=
+  p_2018_VI_c0 i
+
+end HuLaw.Keys

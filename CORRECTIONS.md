@@ -1,0 +1,50 @@
+# Corrections log
+
+10 December 2026. Snapshot `b98b5f0ff1ffe560ff4118562596db1bd5062677` of lexifina/hungary-law. Generator in this commit.
+
+The guide this project follows says that a reference which looks dead is often one the script misread. Hungarian citation grammar is full of suffixes (`-a`, `-ában`, `-ára`), ranges (`a)–c) pontja`, `3–6. §`), `és`, and an Act named in a chapeau whose sections are listed in the points below. This log is the record of those misreadings that were found by reading samples, and of what was changed before a miss was left in `results/unresolved.jsonl`.
+
+## Fixed before the published counts
+
+1. **A point range ate the word `és`.** `c) és d) pontja` was read as the letters `c`, `s` and `d`, because every Latin letter was collected, not only a letter that stands before `)`. Fixed by requiring the parenthesis. Checked on `2. § (5) bekezdés c) és d) pontja` → `2/(5)/c` and `2/(5)/d`.
+
+2. **`17/A–20. §` collapsed to `20. §`.** A range with a letter suffix is not a run of integers. The generator now keeps both ends and every section of that Act that sorts between them.
+
+3. **`(2) bekezdés, (3) bekezdés a) pont, (4)–(4a) bekezdés` lost everything after the first paragraph.** The comma was not treated as a continuation, and a word-boundary check rejected the comma. Fixed. Checked on the Criminal Code's citation of its own 197. § inside 26. § (3) c).
+
+4. **`I. Fejezet` followed by the chapter's name was dropped.** An all-caps or mixed-case title under a Fejezet was stored as a new division and cleared the chapter. A title in the same heading batch is now only a name. The Criminal Code's chapter count went from 5 to its full sequence (I through the high forties).
+
+5. **An Act named in the chapeau was invisible to the points.** Jat. 34. § (2) says the 1987. évi XI. törvény, and point a) cites `46. § (1)`. The point's own text does not repeat the year. The first pass charged 46. § (1) to the 2010 Act. The generator now keeps an Act named in the parent provision when the point itself names none. After the fix, that citation is `1987-XI` / `46/(1)`.
+
+6. **The nearest Act name was applied too far.** Btk. 83. § (1) mentions the 2017. évi XC. törvény for that Act's Chapter XCIX, and then says `a 82. § (2) bekezdése`. Section 82 (2) is the Criminal Code's own mitigation scale; the section exists in the snapshot (`82. § (1)` and `(2)` with points a)–d)). The 2017 Act's own 82. §, read on NJT on 10 December 2026 (`jogszabaly/2017-90-00-00`), has points a)–c) and no (2). Attaching 82 to the Be. would have published a false fault. An Act name is no longer reused for a later section when `Fejezet`, `Rész`, `Könyv`, `Cím`, `cikk` or `melléklet` stands between them.
+
+7. **Historical Acts are written as `1. cikk`, and later text cites them as `68. §`.** Where the snapshot's own heading is `cikk:N`, a citation `N. §` now resolves to that heading. A `Rész` stored as `I` also matches a citation `1. Rész`, and the reverse.
+
+8. **Annex files were not provisions.** `melleklet-1.md` is now one provision `melleklet:1` (roman files likewise). The inside of an annex is not split into points. A citation of the annex as a whole can resolve. A citation of a row inside it often cannot. Those misses stay in the unresolved file and are a limit of the model, recorded below.
+
+9. **A sentence became a Könyv or a Rész.** The heading test looked for the letters of `könyv` or `rész` anywhere, so `törvénykönyv` and `üzletrész` matched, and a treaty sentence with no number was stored as the key. A heading is now a label only when the line starts as a Könyv, Rész, Cím, Fejezet or alcím. The key is that number, plus a title of at most 80 characters when the next line is a short name. A sentence, a point that starts `(b)` or `(ii)`, and the body of a section that prints a treaty (`egyezmény szövege`, `hivatalos fordítás`, `hiteles … nyelvű szövege`) are set aside. Annex files are not read as headings. A Könyv printed after the last § of a file is kept, so the next file is not left under the previous book. `tools/check_keys.py` fails if a generated key or a results field is over its cap or reads as a sentence. Official Act titles in `results/editions.jsonl` stay, cut at 200 characters.
+
+## Read by hand, and what they were
+
+The samples below were read in the snapshot. Two of them were also read on the NJT page named. They are not counted as defects in the Acts.
+
+| What the first pass showed | What it is |
+|---|---|
+| Jat. 34. § (2) a) → `46. § (1)` of the 2010 Act, and b) → `49. § (1)` | The chapeau names the 1987. évi XI. törvény. The snapshot does not contain that repealed Act. On NJT's page for the 2010 Act, the current 46. § is a repeal note: it lost force under 12. § (2). The same for the shape of 49. §. |
+| Btk. 83. § (1) → Be. 82. § (2) | Same-Act citation of Btk. 82. § (2), which is in the snapshot. The Be. is named for Chapter XCIX only. |
+| Fundamental Law, closing point 2 → 1949. évi XX. törvény 19. § (3) a) and 24. § (3) | The former Constitution, the Act under which the Fundamental Law was adopted. Not in this snapshot. |
+| Pp. 630 → 1952. évi III. törvény | The former civil procedure, in a transitional provision. Not in this snapshot. |
+
+Nobody is being told of a defect in the live text on the strength of this pass. The unresolved file is still large (see the README). A miss there is a failure of this model to find a provision, which includes parser misses that were not in the sample. It is not, by itself, a report that the statute book is wrong.
+
+## Known limits that still add misses
+
+- A paragraph cited as `(1)` of a section whose snapshot body is empty. Some of those files are repeal notes that the snapshot did not keep. The section key exists (`hit_vacant` when the citation names the section). A citation of `(1)` inside an empty file is `miss_prov`.
+- Points inside an annex, and `N. melléklet` when the filename is not `melleklet-N`.
+- A chapter number that this generator did not record for the target Act (Tpvt. 34/A. § cites Chapters XVIII and XXXV–XLIII of 2019. évi CVII. törvény; those chapter keys are absent from the generated index).
+- A záró pont of the Fundamental Law is one node. `(2)` of closing point 19 is not a separate provision, so `(2)–(5) bekezdés` inside that point does not resolve.
+- A quoted treaty printed as the body of a section (`hiteles … nyelvű szövege`, `hivatalos fordítás`, or `egyezmény szövege`) has its citations set aside (`quoted` in the summary), on the same idea as lean-canadian-law's quoted-text class. Its internal Cím and Czikk lines are not provisions of the Act.
+
+## What would change the counts
+
+A later snapshot, a fix for annex rows, or a rule that a section with no numbered paragraph still answers a citation of `(1)`, would move numbers between `hit`, `hit_vacant` and `miss_prov`. The Lean theorems are the check that the lists in `HuLaw/Gen` match the index. They do not re-read the snapshot.
