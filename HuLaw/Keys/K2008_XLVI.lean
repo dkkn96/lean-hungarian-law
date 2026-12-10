@@ -1470,8 +1470,6 @@ def p_2008_XLVI_c21 (j : Nat) : Option String :=
   if j == 54 then some "85" else
   if j == 55 then some "86" else
   if j == 56 then some "87" else
-  if j == 57 then some "part:17" else
-  if j == 58 then some "part:17/alcim:48 növényvédelmi korlátozás: szállítási, forgalomba hozatali, felhasználási" else
   none
 
 def p_2008_XLVI (i : Nat) : Option String :=

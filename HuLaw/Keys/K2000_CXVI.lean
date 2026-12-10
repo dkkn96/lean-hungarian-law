@@ -78,7 +78,6 @@ def p_2000_CXVI_c1 (j : Nat) : Option String :=
   if j == 2 then some "15/(2)" else
   if j == 3 then some "15/(3)" else
   if j == 4 then some "15/(4)" else
-  if j == 5 then some "part:_______" else
   none
 
 def p_2000_CXVI (i : Nat) : Option String :=

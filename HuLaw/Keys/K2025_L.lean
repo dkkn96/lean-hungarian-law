@@ -529,7 +529,7 @@ def p_2025_L_c7 (j : Nat) : Option String :=
   if j == 51 then some "104/(6)/a" else
   if j == 52 then some "104/(6)/b" else
   if j == 53 then some "105" else
-  if j == 54 then some "fejezet:XIII" else
+  if j == 54 then some "fejezet:XIII A KÖZPONTI KÖLTSÉGVETÉSRŐL SZÓLÓ TÖRVÉNY ÁLLAMI BERUHÁZÁSOK FEJEZETÉRE" else
   if j == 55 then some "106" else
   if j == 56 then some "106/(1)" else
   if j == 57 then some "106/(2)" else

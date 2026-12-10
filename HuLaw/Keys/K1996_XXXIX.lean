@@ -21,7 +21,6 @@ def p_1996_XXXIX_c0 (j : Nat) : Option String :=
   if j == 12 then some "3" else
   if j == 13 then some "4" else
   if j == 14 then some "5" else
-  if j == 15 then some "alcim:1 All persons shall be equal before the International Tribunal" else
   none
 
 def p_1996_XXXIX (i : Nat) : Option String :=

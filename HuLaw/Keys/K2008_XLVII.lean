@@ -351,7 +351,6 @@ def p_2008_XLVII_c5 (j : Nat) : Option String :=
   if j == 7 then some "56/(3)" else
   if j == 8 then some "56/(3)/a" else
   if j == 9 then some "56/(3)/b" else
-  if j == 10 then some "alcim:45 Az áruk javíthatóként történő feltüntetése, ha azok nem javíthatók" else
   none
 
 def p_2008_XLVII (i : Nat) : Option String :=

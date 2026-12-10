@@ -222,7 +222,6 @@ def p_2008_LXXIII_c3 (j : Nat) : Option String :=
   if j == 12 then some "16/(1a)" else
   if j == 13 then some "16/(2)" else
   if j == 14 then some "17" else
-  if j == 15 then some "alcim:7 tápsó" else
   none
 
 def p_2008_LXXIII (i : Nat) : Option String :=

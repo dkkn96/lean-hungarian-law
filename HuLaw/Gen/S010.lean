@@ -3234,13 +3234,13 @@ def lookup_a_1999_C (act : String) : Nat → Option String :=
 
 def refs_a_1999_C_c0 : Array Ref :=
 #[
-  { site := "2/n:21", targetAct := "1999-C", target := "resz:II", actPos := 439, provPos := 54 },
-  { site := "2/n:22", targetAct := "1999-C", target := "resz:II", actPos := 439, provPos := 54 },
-  { site := "2/n:29", targetAct := "1999-C", target := "resz:V", actPos := 439, provPos := 54 },
-  { site := "3/(1)", targetAct := "1999-C", target := "resz:II", actPos := 439, provPos := 54 },
-  { site := "3/(1)", targetAct := "1999-C", target := "3/(1)/b", actPos := 439, provPos := 54 },
-  { site := "3/(1)", targetAct := "1999-C", target := "3/(1)/c", actPos := 439, provPos := 54 },
-  { site := "3/(2)", targetAct := "1999-C", target := "resz:II", actPos := 439, provPos := 54 },
+  { site := "2/n:21", targetAct := "1999-C", target := "resz:II", actPos := 439, provPos := 52 },
+  { site := "2/n:22", targetAct := "1999-C", target := "resz:II", actPos := 439, provPos := 52 },
+  { site := "2/n:29", targetAct := "1999-C", target := "resz:V", actPos := 439, provPos := 52 },
+  { site := "3/(1)", targetAct := "1999-C", target := "resz:II", actPos := 439, provPos := 52 },
+  { site := "3/(1)", targetAct := "1999-C", target := "3/(1)/b", actPos := 439, provPos := 52 },
+  { site := "3/(1)", targetAct := "1999-C", target := "3/(1)/c", actPos := 439, provPos := 52 },
+  { site := "3/(2)", targetAct := "1999-C", target := "resz:II", actPos := 439, provPos := 52 },
   { site := "3/(2)", targetAct := "1999-C", target := "3/(1)", actPos := 439, provPos := 46 },
   { site := "4/(3)", targetAct := "1999-C", target := "3/(2)", actPos := 439, provPos := 47 },
 ]
@@ -3250,13 +3250,13 @@ def refs_a_1999_C : Array Ref :=
 
 def faults_a_1999_C_c0 : Array Ref :=
 #[
-  { site := "2/n:21", targetAct := "1999-C", target := "resz:II", actPos := 439, provPos := 54 },
-  { site := "2/n:22", targetAct := "1999-C", target := "resz:II", actPos := 439, provPos := 54 },
-  { site := "2/n:29", targetAct := "1999-C", target := "resz:V", actPos := 439, provPos := 54 },
-  { site := "3/(1)", targetAct := "1999-C", target := "resz:II", actPos := 439, provPos := 54 },
-  { site := "3/(1)", targetAct := "1999-C", target := "3/(1)/b", actPos := 439, provPos := 54 },
-  { site := "3/(1)", targetAct := "1999-C", target := "3/(1)/c", actPos := 439, provPos := 54 },
-  { site := "3/(2)", targetAct := "1999-C", target := "resz:II", actPos := 439, provPos := 54 },
+  { site := "2/n:21", targetAct := "1999-C", target := "resz:II", actPos := 439, provPos := 52 },
+  { site := "2/n:22", targetAct := "1999-C", target := "resz:II", actPos := 439, provPos := 52 },
+  { site := "2/n:29", targetAct := "1999-C", target := "resz:V", actPos := 439, provPos := 52 },
+  { site := "3/(1)", targetAct := "1999-C", target := "resz:II", actPos := 439, provPos := 52 },
+  { site := "3/(1)", targetAct := "1999-C", target := "3/(1)/b", actPos := 439, provPos := 52 },
+  { site := "3/(1)", targetAct := "1999-C", target := "3/(1)/c", actPos := 439, provPos := 52 },
+  { site := "3/(2)", targetAct := "1999-C", target := "resz:II", actPos := 439, provPos := 52 },
 ]
 
 def faults_a_1999_C : Array Ref :=

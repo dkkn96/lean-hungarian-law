@@ -4,7 +4,9 @@
 Heading titles are capped at 80 characters. Official Act titles in
 results/editions.jsonl are capped at 200. A sentence (treaty article text,
 a point that begins "(b)", a line with "hogy" and a long predicate) is never
-a key and never a citation field.
+a key and never a citation field. An alcím title that reads as a numbered list
+item (a defined term with its definition, or a point that starts in lowercase)
+is never a key either.
 """
 
 from __future__ import annotations
@@ -23,6 +25,7 @@ from tools.hu_law import (  # noqa: E402
     KEY_CAP,
     TITLE_CAP,
     looks_like_sentence,
+    reads_as_list_item,
 )
 
 LEAN_STRING = re.compile(r'"(?:\\.|[^"\\])*"')
@@ -52,6 +55,8 @@ def key_problem(key: str) -> str | None:
             return f"heading title longer than {TITLE_CAP} characters"
         if looks_like_sentence(title):
             return "heading title looks like a sentence"
+        if segment.startswith("alcim:") and reads_as_list_item(title):
+            return "alcím title reads as a list item or a definition"
     return None
 
 

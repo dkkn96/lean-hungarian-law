@@ -35,7 +35,6 @@ def p_2015_LXXV_c0 (j : Nat) : Option String :=
   if j == 26 then some "7" else
   if j == 27 then some "8" else
   if j == 28 then some "9" else
-  if j == 29 then some "part:1/1" else
   none
 
 def p_2015_LXXV (i : Nat) : Option String :=

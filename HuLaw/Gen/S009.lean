@@ -1700,7 +1700,7 @@ def refs_a_1998_XC_c5 : Array Ref :=
   { site := "69", targetAct := "1998-XC", target := "melleklet:13", actPos := 382, provPos := 791 },
   { site := "70", targetAct := "1998-XC", target := "10/(2)", actPos := 382, provPos := 60 },
   { site := "73", targetAct := "1990-C", target := "3/(4)", actPos := 124, provPos := 24 },
-  { site := "73", targetAct := "1990-C", target := "34", actPos := 124, provPos := 197 },
+  { site := "73", targetAct := "1990-C", target := "34", actPos := 124, provPos := 196 },
   { site := "73", targetAct := "1996-LXXXI", target := "4/n:28", actPos := 279, provPos := 105 },
   { site := "75/(1)", targetAct := "1991-XXXIV", target := "2/(4)/c", actPos := 137, provPos := 152 },
   { site := "75/(3)", targetAct := "1991-XXXIV", target := "27/(1)", actPos := 137, provPos := 507 },

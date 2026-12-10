@@ -436,7 +436,6 @@ def p_2011_CCVI_c6 (j : Nat) : Option String :=
   if j == 25 then some "55" else
   if j == 26 then some "55/a" else
   if j == 27 then some "55/b" else
-  if j == 28 then some "part:|" else
   none
 
 def p_2011_CCVI (i : Nat) : Option String :=

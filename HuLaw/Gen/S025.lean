@@ -3799,8 +3799,8 @@ def lookup_a_2011_XLV (act : String) : Nat → Option String :=
 
 def refs_a_2011_XLV_c0 : Array Ref :=
 #[
-  { site := "9/(1)", targetAct := "2011-XLV", target := "9/(2)", actPos := 1032, provPos := 20 },
-  { site := "9/(1)", targetAct := "2011-XLV", target := "9/(3)", actPos := 1032, provPos := 21 },
+  { site := "9/(1)", targetAct := "2011-XLV", target := "9/(2)", actPos := 1032, provPos := 25 },
+  { site := "9/(1)", targetAct := "2011-XLV", target := "9/(3)", actPos := 1032, provPos := 26 },
   { site := "9/(2)", targetAct := "2011-XLV", target := "2", actPos := 1032, provPos := 7 },
   { site := "9/(2)", targetAct := "2011-XLV", target := "3", actPos := 1032, provPos := 8 },
 ]
@@ -3810,7 +3810,7 @@ def refs_a_2011_XLV : Array Ref :=
 
 def faults_a_2011_XLV_c0 : Array Ref :=
 #[
-  { site := "9/(1)", targetAct := "2011-XLV", target := "9/(3)", actPos := 1032, provPos := 21 },
+  { site := "9/(1)", targetAct := "2011-XLV", target := "9/(3)", actPos := 1032, provPos := 26 },
 ]
 
 def faults_a_2011_XLV : Array Ref :=

@@ -13,7 +13,6 @@ def p_1992_LXXXVI_c0 (j : Nat) : Option String :=
   if j == 4 then some "2/a" else
   if j == 5 then some "2/b" else
   if j == 6 then some "3" else
-  if j == 7 then some "part:8 465,9" else
   none
 
 def p_1992_LXXXVI (i : Nat) : Option String :=

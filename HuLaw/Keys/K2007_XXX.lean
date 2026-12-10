@@ -14,13 +14,12 @@ def p_2007_XXX_c0 (j : Nat) : Option String :=
   if j == 5 then some "4/(1)" else
   if j == 6 then some "4/(2)" else
   if j == 7 then some "4/(3)" else
-  if j == 8 then some "part:MELLÉKLETEK JEGYZÉKE" else
-  if j == 9 then some "melleklet:I" else
-  if j == 10 then some "melleklet:iia" else
-  if j == 11 then some "melleklet:iib" else
-  if j == 12 then some "melleklet:III" else
-  if j == 13 then some "melleklet:IV" else
-  if j == 14 then some "melleklet:V" else
+  if j == 8 then some "melleklet:I" else
+  if j == 9 then some "melleklet:iia" else
+  if j == 10 then some "melleklet:iib" else
+  if j == 11 then some "melleklet:III" else
+  if j == 12 then some "melleklet:IV" else
+  if j == 13 then some "melleklet:V" else
   none
 
 def p_2007_XXX (i : Nat) : Option String :=

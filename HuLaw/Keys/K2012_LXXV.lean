@@ -35,7 +35,6 @@ def p_2012_LXXV_c0 (j : Nat) : Option String :=
   if j == 26 then some "alcim:3 Záró rendelkezések" else
   if j == 27 then some "7" else
   if j == 28 then some "8" else
-  if j == 29 then some "part:239892.33" else
   none
 
 def p_2012_LXXV (i : Nat) : Option String :=

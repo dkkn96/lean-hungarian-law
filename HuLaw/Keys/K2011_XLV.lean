@@ -15,18 +15,23 @@ def p_2011_XLV_c0 (j : Nat) : Option String :=
   if j == 6 then some "1/d" else
   if j == 7 then some "2" else
   if j == 8 then some "3" else
-  if j == 9 then some "part:MELLÉKLET" else
-  if j == 10 then some "4" else
-  if j == 11 then some "5" else
-  if j == 12 then some "6" else
-  if j == 13 then some "part:„FAKULTATÍV JEGYZŐKÖNYV" else
-  if j == 14 then some "part:„FAKULTATÍV JEGYZŐKÖNYV/alcim:6 Cikk" else
-  if j == 15 then some "7" else
-  if j == 16 then some "7/(1)" else
-  if j == 17 then some "8" else
-  if j == 18 then some "9" else
-  if j == 19 then some "9/(1)" else
-  if j == 20 then some "9/(2)" else
+  if j == 9 then some "part:IVA. FEJEZET" else
+  if j == 10 then some "part:IVA. FEJEZET/fejezet:IX Záró rendelkezések" else
+  if j == 11 then some "part:IVA. FEJEZET/fejezet:IX Záró rendelkezések/alcim:58 Cikk" else
+  if j == 12 then some "4" else
+  if j == 13 then some "5" else
+  if j == 14 then some "part:PP-02" else
+  if j == 15 then some "part:PP-02/fejezet:VI Választottbíráskodás és módosítás" else
+  if j == 16 then some "part:PP-02/fejezet:VI Választottbíráskodás és módosítás/alcim:42 Cikk" else
+  if j == 17 then some "6" else
+  if j == 18 then some "part:„FAKULTATÍV JEGYZŐKÖNYV" else
+  if j == 19 then some "part:„FAKULTATÍV JEGYZŐKÖNYV/alcim:6 Cikk" else
+  if j == 20 then some "7" else
+  if j == 21 then some "7/(1)" else
+  if j == 22 then some "8" else
+  if j == 23 then some "9" else
+  if j == 24 then some "9/(1)" else
+  if j == 25 then some "9/(2)" else
   none
 
 def p_2011_XLV (i : Nat) : Option String :=

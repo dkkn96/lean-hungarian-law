@@ -29,11 +29,11 @@ Two public pipelines were the models:
 | | Count |
 |---|---:|
 | Acts, including the Fundamental Law | 2,048 |
-| Provisions (sections, articles, paragraphs, points, chapters, annexes as one node) | 433,450 |
+| Provisions (sections, articles, paragraphs, points, chapters, annexes as one node) | 433,397 |
 | References the parser kept | 247,186 |
-| Resolved to a provision | 215,467 |
+| Resolved to a provision | 215,466 |
 | of which the provision is vacant or only a repeal placeholder | 11,859 |
-| Named provision is not in that Act | 23,459 |
+| Named provision is not in that Act | 23,460 |
 | Named Act is not in the snapshot | 6,340 |
 | Structural label that matches more than one provision (set aside) | 35 |
 | Citations inside a quoted treaty text (set aside) | 1,885 |
@@ -56,7 +56,7 @@ The shape that is modelled, where the snapshot marks it:
 | | Claimed here | Not claimed |
 |---|---|---|
 | **Source** | Identifiers and the edition row Lexifina recorded for each Act in commit `b98b5f0` (10 October 2026). Two NJT pages were read to check samples. | That the files are the authentic Magyar Közlöny text, or NJT's text on a later day. 64 Act README rows are dated after 10 October 2026; the bytes are still that commit. |
-| **Structure** | The provisions and references in the tables above, as Lean checks them. | Annex rows, every restarted chapter number, a `(1)` inside a file the snapshot left empty, paragraphs of a Fundamental Law closing point. See `CORRECTIONS.md`. |
+| **Structure** | The provisions and references in the tables above, as Lean checks them. | Annex rows (also of an annex printed after the last § of a section file), every restarted chapter number, a `(1)` inside a file the snapshot left empty, paragraphs of a Fundamental Law closing point. See `CORRECTIONS.md`. |
 | **Decisions and arithmetic** | Nothing. | Any amount, deadline, threshold or yes/no answer. |
 | **Obligations over time** | Nothing. | Parties, duties, breach, or what a person must do. |
 | **Force** | A vacant flag when the snapshot body is empty or is only a bracketed note. | That a provision is in force on a date after the edition row, or that a repeal note the snapshot dropped is still there. |

@@ -60,7 +60,6 @@ def p_1991_XII_c0 (j : Nat) : Option String :=
   if j == 51 then some "7/(5)" else
   if j == 52 then some "7/(6)" else
   if j == 53 then some "7/(7)" else
-  if j == 54 then some "alcim:2 A szénbányászat távlati kérdéseiről szóló 2006/1967. (I. 28.) Korm. határozat" else
   none
 
 def p_1991_XII (i : Nat) : Option String :=

@@ -116,6 +116,8 @@ TREATY_INTRO_RE = re.compile(
     r"|(?:egyezmény|szerződés|jegyzőkönyv)\w*\s+szövege",
     re.IGNORECASE,
 )
+# `## Melléklet a ... törvényhez`, `## 2. számú melléklet`: an annex printed inside a section file.
+ANNEX_HEADING_RE = re.compile(r"^(?:\d+\.\s*(?:számú\s+)?)?melléklet\w*", re.IGNORECASE)
 TITLE_CAP = 80
 ACT_TITLE_CAP = 200
 KEY_CAP = 480
@@ -440,6 +442,40 @@ def looks_like_sentence(text: str) -> bool:
     return False
 
 
+LIST_DEFINITION_RE = re.compile(r"^[^:]{1,60}:\s")
+LIST_LOWER_START_RE = re.compile(r"^[a-záéíóöőúüű]")
+HOGY_RE = re.compile(r"\bhogy\b", re.IGNORECASE)
+
+
+def reads_as_list_item(title: str) -> bool:
+    """A numbered line that is a point of a list, not the title of an alcím.
+
+    An alcím title starts with a capital letter (`12. Az eljárás`). These are
+    list items: a line that defines a term (`12. fogalom: ...`), a line that
+    ends in a colon and opens a list (`2. Név:`), and a point that starts in
+    lowercase (`3. a ...`), which includes a heading that names an Act by its
+    year (`1997. évi ...`). A single lowercase word (`1. alfejezet`) is a label
+    and stays.
+    """
+    folded = re.sub(r"\s+", " ", title).strip()
+    if not folded:
+        return False
+    if folded.endswith(":") or LIST_DEFINITION_RE.match(folded):
+        return True
+    return bool(LIST_LOWER_START_RE.match(folded)) and " " in folded
+
+
+def reads_as_paragraph(title: str) -> bool:
+    """A numbered line that is a sentence: it ends in a full stop or carries `hogy`.
+
+    The numbered paragraphs of a treaty printed in an Act look like this. A
+    heading has no full stop. Test the whole line: a title cut at TITLE_CAP can
+    end in the full stop of `2000. évi CXXVIII.` and still be a heading.
+    """
+    folded = re.sub(r"\s+", " ", title).strip()
+    return folded.endswith(".") or bool(HOGY_RE.search(folded))
+
+
 def cap_text(text: str, limit: int) -> str:
     text = re.sub(r"\s+", " ", text).strip()
     if len(text) <= limit:
@@ -494,6 +530,8 @@ def classify_heading(body: str) -> tuple[str, str, str]:
         return ("aside", "", "")
     numbered = re.match(r"^(\d+(?:/[A-Z])?)\.\s+(\S.*)$", text)
     if numbered:
+        if reads_as_list_item(numbered.group(2)) or reads_as_paragraph(numbered.group(2)):
+            return ("aside", "", "")
         title = clean_title(numbered.group(2))
         if not title:
             return ("aside", "", "")
@@ -570,6 +608,10 @@ def read_units(text: str, zaro: bool) -> list[dict]:
     # Once a section prints a treaty, later headings in that file are the
     # treaty's own articles, not Könyv / Rész / Cím / Fejezet of the Act.
     bury = False
+    # An annex printed after the last § of a file is not split into
+    # provisions, the same as a melleklet-N.md file. Its numbered rows are
+    # not alcím headings. A later § or cikk line ends it.
+    annex = False
 
     def close() -> None:
         nonlocal current, bury
@@ -580,6 +622,10 @@ def read_units(text: str, zaro: bool) -> list[dict]:
 
     for line in normalize(text).splitlines():
         stripped = line.strip()
+        if annex:
+            if not (stripped and (SEC_LINE_RE.match(stripped) or CIKK_LINE_RE.match(stripped))):
+                continue
+            annex = False
         if bury and current is not None and not (stripped and SEC_LINE_RE.match(stripped)):
             current["lines"].append(stripped if stripped else line)
             continue
@@ -588,6 +634,9 @@ def read_units(text: str, zaro: bool) -> list[dict]:
         heading = HEADING_RE.match(stripped)
         if heading and "§" not in heading.group("body") and not CIKK_LINE_RE.match(stripped):
             close()
+            if ANNEX_HEADING_RE.match(heading.group("body").strip()):
+                annex = True
+                continue
             pending.append(heading.group("body").strip())
             continue
         sec = SEC_LINE_RE.match(stripped)
