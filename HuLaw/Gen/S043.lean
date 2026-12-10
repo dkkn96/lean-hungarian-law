@@ -656,7 +656,7 @@ def refs_a_2020_CLXII_c1 : Array Ref :=
   { site := "9/(1)/e", targetAct := "2020-C", target := "14/(5)", actPos := 1701, provPos := 214 },
   { site := "9/(2)", targetAct := "2020-CLXII", target := "4/(1)", actPos := 1729, provPos := 34 },
   { site := "9/(2)", targetAct := "2020-CLXII", target := "4/(2)", actPos := 1729, provPos := 39 },
-  { site := "10", targetAct := "2011-CXCV", target := "106/A", actPos := 1092, provPos := 1294 },
+  { site := "10", targetAct := "2011-CXCV", target := "106/A", actPos := 1092, provPos := 1295 },
   { site := "10", targetAct := "2020-CLXII", target := "melleklet:7", actPos := 1729, provPos := 206 },
   { site := "11/(2)", targetAct := "2020-CLXII", target := "11/(1)", actPos := 1729, provPos := 83 },
   { site := "13/(2)", targetAct := "2020-CLXII", target := "13/(1)", actPos := 1729, provPos := 87 },
@@ -1890,7 +1890,7 @@ def lookup_a_2021_XII (act : String) : Nat → Option String :=
 def refs_a_2021_XII_c0 : Array Ref :=
 #[
   { site := "1", targetAct := "2011-CCIV", target := "4/(2)", actPos := 1097, provPos := 35 },
-  { site := "1", targetAct := "2011-CCIV", target := "73/(2)", actPos := 1097, provPos := 1137 },
+  { site := "1", targetAct := "2011-CCIV", target := "73/(2)", actPos := 1097, provPos := 1136 },
   { site := "2/(1)", targetAct := "2011-CXCVI", target := "13/(3)", actPos := 1093, provPos := 308 },
   { site := "2/(1)", targetAct := "2007-CVI", target := "36/(1)", actPos := 821, provPos := 443 },
   { site := "2/(1)", targetAct := "2021-XII", target := "36/(2)/g", actPos := 1741, provPos := 32 },
@@ -1898,7 +1898,7 @@ def refs_a_2021_XII_c0 : Array Ref :=
   { site := "2/(2)", targetAct := "2021-XII", target := "2/(1)", actPos := 1741, provPos := 4 },
   { site := "2/(2)", targetAct := "2021-XII", target := "2/(7)", actPos := 1741, provPos := 32 },
   { site := "2/(2)", targetAct := "2021-XII", target := "2/(8)", actPos := 1741, provPos := 32 },
-  { site := "3", targetAct := "2011-CCIV", target := "117/E", actPos := 1097, provPos := 2050 },
+  { site := "3", targetAct := "2011-CCIV", target := "117/E", actPos := 1097, provPos := 2049 },
   { site := "4/(1)", targetAct := "2011-CXCVI", target := "13/(3)", actPos := 1093, provPos := 308 },
   { site := "4/(1)", targetAct := "2011-CXCVI", target := "36/(1)", actPos := 1093, provPos := 448 },
   { site := "4/(1)", targetAct := "2011-CXCVI", target := "36/(2)/g", actPos := 1093, provPos := 448 },

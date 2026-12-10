@@ -15,9 +15,6 @@ def p_2012_III_c0 (j : Nat) : Option String :=
   if j == 6 then some "4/(2)" else
   if j == 7 then some "4/(3)" else
   if j == 8 then some "4/(4)" else
-  if j == 9 then some "resz:II KOMPENZÁCIÓ" else
-  if j == 10 then some "resz:II KOMPENZÁCIÓ/part:|" else
-  if j == 11 then some "resz:II KOMPENZÁCIÓ/part:|/alcim:2 sz. levél" else
   none
 
 def p_2012_III (i : Nat) : Option String :=

@@ -14,11 +14,10 @@ def p_1993_IV_c0 (j : Nat) : Option String :=
   if j == 5 then some "3/(1)" else
   if j == 6 then some "3/(2)" else
   if j == 7 then some "4" else
-  if j == 8 then some "alcim:1993 szeptember 30-ig" else
-  if j == 9 then some "5" else
-  if j == 10 then some "6" else
-  if j == 11 then some "melleklet:1" else
-  if j == 12 then some "melleklet:2" else
+  if j == 8 then some "5" else
+  if j == 9 then some "6" else
+  if j == 10 then some "melleklet:1" else
+  if j == 11 then some "melleklet:2" else
   none
 
 def p_1993_IV (i : Nat) : Option String :=

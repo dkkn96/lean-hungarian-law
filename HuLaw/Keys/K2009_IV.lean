@@ -116,7 +116,6 @@ def p_2009_IV_c1 (j : Nat) : Option String :=
   if j == 40 then some "5/(6)/a" else
   if j == 41 then some "5/(6)/b" else
   if j == 42 then some "5/(7)" else
-  if j == 43 then some "part:|" else
   none
 
 def p_2009_IV (i : Nat) : Option String :=

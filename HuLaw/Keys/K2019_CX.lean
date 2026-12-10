@@ -244,238 +244,239 @@ def p_2019_CX_c3 (j : Nat) : Option String :=
   if j == 34 then some "45/(2)" else
   if j == 35 then some "45/(3)" else
   if j == 36 then some "45/(4)" else
-  if j == 37 then some "46" else
-  if j == 38 then some "alcim:47 A kulturális örökség védelméről szóló 2001. évi LXIV. törvény módosítása" else
-  if j == 39 then some "47" else
-  if j == 40 then some "47/(1)" else
-  if j == 41 then some "47/(2)" else
-  if j == 42 then some "47/(3)" else
-  if j == 43 then some "47/(4)" else
-  if j == 44 then some "47/(4)/a" else
-  if j == 45 then some "47/(4)/b" else
-  if j == 46 then some "48" else
-  if j == 47 then some "48/(1)" else
-  if j == 48 then some "48/(2)" else
-  if j == 49 then some "48/(3)" else
-  if j == 50 then some "48/(4)" else
-  if j == 51 then some "48/(4)/a" else
-  if j == 52 then some "48/(4)/b" else
-  if j == 53 then some "alcim:49 A regisztrációs adóról szóló 2003. évi CX. törvény módosítása" else
-  if j == 54 then some "49" else
-  if j == 55 then some "50" else
-  if j == 56 then some "alcim:51 A mozgóképről szóló 2004. évi II. törvény módosítása" else
-  if j == 57 then some "51" else
-  if j == 58 then some "51/(1)" else
-  if j == 59 then some "51/(2)" else
-  if j == 60 then some "alcim:52 A távhőszolgáltatásról szóló 2005. évi XVIII. törvény módosítása" else
-  if j == 61 then some "52" else
-  if j == 62 then some "53" else
-  if j == 63 then some "54" else
+  if j == 37 then some "alcim:46 A közúti közlekedési előéleti pontrendszerről szóló 2000. évi CXXVIII." else
+  if j == 38 then some "46" else
+  if j == 39 then some "alcim:47 A kulturális örökség védelméről szóló 2001. évi LXIV. törvény módosítása" else
+  if j == 40 then some "47" else
+  if j == 41 then some "47/(1)" else
+  if j == 42 then some "47/(2)" else
+  if j == 43 then some "47/(3)" else
+  if j == 44 then some "47/(4)" else
+  if j == 45 then some "47/(4)/a" else
+  if j == 46 then some "47/(4)/b" else
+  if j == 47 then some "48" else
+  if j == 48 then some "48/(1)" else
+  if j == 49 then some "48/(2)" else
+  if j == 50 then some "48/(3)" else
+  if j == 51 then some "48/(4)" else
+  if j == 52 then some "48/(4)/a" else
+  if j == 53 then some "48/(4)/b" else
+  if j == 54 then some "alcim:49 A regisztrációs adóról szóló 2003. évi CX. törvény módosítása" else
+  if j == 55 then some "49" else
+  if j == 56 then some "50" else
+  if j == 57 then some "alcim:51 A mozgóképről szóló 2004. évi II. törvény módosítása" else
+  if j == 58 then some "51" else
+  if j == 59 then some "51/(1)" else
+  if j == 60 then some "51/(2)" else
+  if j == 61 then some "alcim:52 A távhőszolgáltatásról szóló 2005. évi XVIII. törvény módosítása" else
+  if j == 62 then some "52" else
+  if j == 63 then some "53" else
   none
 
 def p_2019_CX_c4 (j : Nat) : Option String :=
-  if j == 0 then some "55" else
-  if j == 1 then some "55/(1)" else
-  if j == 2 then some "55/(2)" else
-  if j == 3 then some "55/(3)" else
-  if j == 4 then some "alcim:56 A menedékjogról szóló 2007. évi LXXX. törvény módosítása" else
-  if j == 5 then some "56" else
-  if j == 6 then some "alcim:57 A kisajátításról szóló 2007. évi CXXIII. törvény módosítása" else
-  if j == 7 then some "57" else
-  if j == 8 then some "alcim:58 A termőföld védelméről szóló 2007. évi CXXIX. törvény módosítása" else
-  if j == 9 then some "58" else
-  if j == 10 then some "58/(1)" else
-  if j == 11 then some "58/(2)" else
-  if j == 12 then some "58/(3)" else
-  if j == 13 then some "alcim:59 A földgázellátásról szóló 2008. évi XL. törvény módosítása" else
-  if j == 14 then some "59" else
-  if j == 15 then some "60" else
-  if j == 16 then some "60/(1)" else
-  if j == 17 then some "60/(2)" else
-  if j == 18 then some "60/(3)" else
-  if j == 19 then some "60/(4)" else
-  if j == 20 then some "60/(5)" else
-  if j == 21 then some "60/(6)" else
-  if j == 22 then some "60/(7)" else
-  if j == 23 then some "60/(8)" else
-  if j == 24 then some "60/(8)/a" else
-  if j == 25 then some "60/(8)/b" else
-  if j == 26 then some "60/(8)/c" else
-  if j == 27 then some "61" else
-  if j == 28 then some "62" else
-  if j == 29 then some "63" else
-  if j == 30 then some "63/(1)" else
-  if j == 31 then some "63/(2)" else
-  if j == 32 then some "63/(3)" else
-  if j == 33 then some "63/(4)" else
-  if j == 34 then some "63/(5)" else
-  if j == 35 then some "63/(5)/a" else
-  if j == 36 then some "63/(5)/b" else
-  if j == 37 then some "63/(5)/c" else
-  if j == 38 then some "63/(5)/d" else
-  if j == 39 then some "63/(5)/e" else
-  if j == 40 then some "63/(5)/f" else
-  if j == 41 then some "63/(5)/g" else
-  if j == 42 then some "64" else
-  if j == 43 then some "64/(1)" else
-  if j == 44 then some "64/(2)" else
-  if j == 45 then some "64/(3)" else
-  if j == 46 then some "64/(4)" else
-  if j == 47 then some "alcim:65 A kötelező gépjármű-felelősségbiztosításról szóló 2009. évi LXII. törvény" else
-  if j == 48 then some "65" else
-  if j == 49 then some "65/(1)" else
-  if j == 50 then some "65/(2)" else
-  if j == 51 then some "66" else
-  if j == 52 then some "66/(1)" else
-  if j == 53 then some "66/(2)" else
-  if j == 54 then some "alcim:67 A pénzforgalmi szolgáltatás nyújtásáról szóló 2009. évi LXXXV. törvény" else
-  if j == 55 then some "67" else
-  if j == 56 then some "68" else
-  if j == 57 then some "68/(1)" else
-  if j == 58 then some "68/(2)" else
-  if j == 59 then some "68/(3)" else
-  if j == 60 then some "68/(4)" else
-  if j == 61 then some "68/(5)" else
-  if j == 62 then some "68/(6)" else
-  if j == 63 then some "68/(7)" else
+  if j == 0 then some "54" else
+  if j == 1 then some "55" else
+  if j == 2 then some "55/(1)" else
+  if j == 3 then some "55/(2)" else
+  if j == 4 then some "55/(3)" else
+  if j == 5 then some "alcim:56 A menedékjogról szóló 2007. évi LXXX. törvény módosítása" else
+  if j == 6 then some "56" else
+  if j == 7 then some "alcim:57 A kisajátításról szóló 2007. évi CXXIII. törvény módosítása" else
+  if j == 8 then some "57" else
+  if j == 9 then some "alcim:58 A termőföld védelméről szóló 2007. évi CXXIX. törvény módosítása" else
+  if j == 10 then some "58" else
+  if j == 11 then some "58/(1)" else
+  if j == 12 then some "58/(2)" else
+  if j == 13 then some "58/(3)" else
+  if j == 14 then some "alcim:59 A földgázellátásról szóló 2008. évi XL. törvény módosítása" else
+  if j == 15 then some "59" else
+  if j == 16 then some "60" else
+  if j == 17 then some "60/(1)" else
+  if j == 18 then some "60/(2)" else
+  if j == 19 then some "60/(3)" else
+  if j == 20 then some "60/(4)" else
+  if j == 21 then some "60/(5)" else
+  if j == 22 then some "60/(6)" else
+  if j == 23 then some "60/(7)" else
+  if j == 24 then some "60/(8)" else
+  if j == 25 then some "60/(8)/a" else
+  if j == 26 then some "60/(8)/b" else
+  if j == 27 then some "60/(8)/c" else
+  if j == 28 then some "61" else
+  if j == 29 then some "62" else
+  if j == 30 then some "63" else
+  if j == 31 then some "63/(1)" else
+  if j == 32 then some "63/(2)" else
+  if j == 33 then some "63/(3)" else
+  if j == 34 then some "63/(4)" else
+  if j == 35 then some "63/(5)" else
+  if j == 36 then some "63/(5)/a" else
+  if j == 37 then some "63/(5)/b" else
+  if j == 38 then some "63/(5)/c" else
+  if j == 39 then some "63/(5)/d" else
+  if j == 40 then some "63/(5)/e" else
+  if j == 41 then some "63/(5)/f" else
+  if j == 42 then some "63/(5)/g" else
+  if j == 43 then some "64" else
+  if j == 44 then some "64/(1)" else
+  if j == 45 then some "64/(2)" else
+  if j == 46 then some "64/(3)" else
+  if j == 47 then some "64/(4)" else
+  if j == 48 then some "alcim:65 A kötelező gépjármű-felelősségbiztosításról szóló 2009. évi LXII. törvény" else
+  if j == 49 then some "65" else
+  if j == 50 then some "65/(1)" else
+  if j == 51 then some "65/(2)" else
+  if j == 52 then some "66" else
+  if j == 53 then some "66/(1)" else
+  if j == 54 then some "66/(2)" else
+  if j == 55 then some "alcim:67 A pénzforgalmi szolgáltatás nyújtásáról szóló 2009. évi LXXXV. törvény" else
+  if j == 56 then some "67" else
+  if j == 57 then some "68" else
+  if j == 58 then some "68/(1)" else
+  if j == 59 then some "68/(2)" else
+  if j == 60 then some "68/(3)" else
+  if j == 61 then some "68/(4)" else
+  if j == 62 then some "68/(5)" else
+  if j == 63 then some "68/(6)" else
   none
 
 def p_2019_CX_c5 (j : Nat) : Option String :=
-  if j == 0 then some "68/(7)/a" else
-  if j == 1 then some "68/(7)/b" else
-  if j == 2 then some "68/(7)/c" else
-  if j == 3 then some "68/(7)/d" else
-  if j == 4 then some "68/(7)/e" else
-  if j == 5 then some "68/(7)/f" else
-  if j == 6 then some "68/(7)/g" else
-  if j == 7 then some "68/(8)" else
-  if j == 8 then some "68/(8)/a" else
-  if j == 9 then some "68/(8)/b" else
-  if j == 10 then some "68/(8)/c" else
-  if j == 11 then some "68/(8)/d" else
-  if j == 12 then some "68/(8)/e" else
-  if j == 13 then some "68/(8)/f" else
-  if j == 14 then some "68/(8)/g" else
-  if j == 15 then some "68/(8)/h" else
-  if j == 16 then some "68/(8)/i" else
-  if j == 17 then some "68/(8)/j" else
-  if j == 18 then some "68/(8)/k" else
-  if j == 19 then some "alcim:69 Az anyakönyvi eljárásról szóló 2010. évi I. törvény módosítása" else
-  if j == 20 then some "69" else
-  if j == 21 then some "69/(1)" else
-  if j == 22 then some "69/(2)" else
-  if j == 23 then some "69/(3)" else
-  if j == 24 then some "69/(4)" else
-  if j == 25 then some "69/(5)" else
-  if j == 26 then some "69/(6)" else
-  if j == 27 then some "69/(7)" else
-  if j == 28 then some "70" else
-  if j == 29 then some "alcim:71 A környezetvédelmi termékdíjról szóló 2011. évi LXXXV. törvény módosítása" else
-  if j == 30 then some "71" else
-  if j == 31 then some "72" else
-  if j == 32 then some "72/(1)" else
-  if j == 33 then some "72/(2)" else
-  if j == 34 then some "72/(3)" else
-  if j == 35 then some "alcim:73 A központi hitelinformációs rendszerről szóló 2011. évi CXXII. törvény" else
-  if j == 36 then some "73" else
-  if j == 37 then some "74" else
-  if j == 38 then some "alcim:75 A nemzeti köznevelésről szóló 2011. évi CXC. törvény módosítása" else
-  if j == 39 then some "75" else
-  if j == 40 then some "75/(1)" else
-  if j == 41 then some "75/(2)" else
-  if j == 42 then some "75/(3)" else
-  if j == 43 then some "75/(4)" else
-  if j == 44 then some "75/(5)" else
-  if j == 45 then some "75/(6)" else
-  if j == 46 then some "76" else
-  if j == 47 then some "76/(1)" else
-  if j == 48 then some "76/(2)" else
-  if j == 49 then some "76/(3)" else
-  if j == 50 then some "76/(4)" else
-  if j == 51 then some "76/(5)" else
-  if j == 52 then some "76/(6)" else
-  if j == 53 then some "76/(7)" else
-  if j == 54 then some "76/(8)" else
-  if j == 55 then some "76/(9)" else
-  if j == 56 then some "alcim:77 Magyarország gazdasági stabilitásáról szóló 2011. évi CXCIV. törvény módosítása" else
-  if j == 57 then some "77" else
-  if j == 58 then some "alcim:78 A víziközmű-szolgáltatásról szóló 2011. évi CCIX. törvény módosítása" else
-  if j == 59 then some "78" else
-  if j == 60 then some "alcim:79 A munka törvénykönyvéről szóló 2012. évi I. törvény módosítása" else
-  if j == 61 then some "79" else
-  if j == 62 then some "80" else
-  if j == 63 then some "81" else
+  if j == 0 then some "68/(7)" else
+  if j == 1 then some "68/(7)/a" else
+  if j == 2 then some "68/(7)/b" else
+  if j == 3 then some "68/(7)/c" else
+  if j == 4 then some "68/(7)/d" else
+  if j == 5 then some "68/(7)/e" else
+  if j == 6 then some "68/(7)/f" else
+  if j == 7 then some "68/(7)/g" else
+  if j == 8 then some "68/(8)" else
+  if j == 9 then some "68/(8)/a" else
+  if j == 10 then some "68/(8)/b" else
+  if j == 11 then some "68/(8)/c" else
+  if j == 12 then some "68/(8)/d" else
+  if j == 13 then some "68/(8)/e" else
+  if j == 14 then some "68/(8)/f" else
+  if j == 15 then some "68/(8)/g" else
+  if j == 16 then some "68/(8)/h" else
+  if j == 17 then some "68/(8)/i" else
+  if j == 18 then some "68/(8)/j" else
+  if j == 19 then some "68/(8)/k" else
+  if j == 20 then some "alcim:69 Az anyakönyvi eljárásról szóló 2010. évi I. törvény módosítása" else
+  if j == 21 then some "69" else
+  if j == 22 then some "69/(1)" else
+  if j == 23 then some "69/(2)" else
+  if j == 24 then some "69/(3)" else
+  if j == 25 then some "69/(4)" else
+  if j == 26 then some "69/(5)" else
+  if j == 27 then some "69/(6)" else
+  if j == 28 then some "69/(7)" else
+  if j == 29 then some "70" else
+  if j == 30 then some "alcim:71 A környezetvédelmi termékdíjról szóló 2011. évi LXXXV. törvény módosítása" else
+  if j == 31 then some "71" else
+  if j == 32 then some "72" else
+  if j == 33 then some "72/(1)" else
+  if j == 34 then some "72/(2)" else
+  if j == 35 then some "72/(3)" else
+  if j == 36 then some "alcim:73 A központi hitelinformációs rendszerről szóló 2011. évi CXXII. törvény" else
+  if j == 37 then some "73" else
+  if j == 38 then some "74" else
+  if j == 39 then some "alcim:75 A nemzeti köznevelésről szóló 2011. évi CXC. törvény módosítása" else
+  if j == 40 then some "75" else
+  if j == 41 then some "75/(1)" else
+  if j == 42 then some "75/(2)" else
+  if j == 43 then some "75/(3)" else
+  if j == 44 then some "75/(4)" else
+  if j == 45 then some "75/(5)" else
+  if j == 46 then some "75/(6)" else
+  if j == 47 then some "76" else
+  if j == 48 then some "76/(1)" else
+  if j == 49 then some "76/(2)" else
+  if j == 50 then some "76/(3)" else
+  if j == 51 then some "76/(4)" else
+  if j == 52 then some "76/(5)" else
+  if j == 53 then some "76/(6)" else
+  if j == 54 then some "76/(7)" else
+  if j == 55 then some "76/(8)" else
+  if j == 56 then some "76/(9)" else
+  if j == 57 then some "alcim:77 Magyarország gazdasági stabilitásáról szóló 2011. évi CXCIV. törvény módosítása" else
+  if j == 58 then some "77" else
+  if j == 59 then some "alcim:78 A víziközmű-szolgáltatásról szóló 2011. évi CCIX. törvény módosítása" else
+  if j == 60 then some "78" else
+  if j == 61 then some "alcim:79 A munka törvénykönyvéről szóló 2012. évi I. törvény módosítása" else
+  if j == 62 then some "79" else
+  if j == 63 then some "80" else
   none
 
 def p_2019_CX_c6 (j : Nat) : Option String :=
-  if j == 0 then some "81/(1)" else
-  if j == 1 then some "81/(2)" else
-  if j == 2 then some "alcim:82 A termékek piacfelügyeletéről szóló 2012. évi LXXXVIII. törvény módosítása" else
-  if j == 3 then some "82" else
-  if j == 4 then some "83" else
-  if j == 5 then some "alcim:84 A Polgári Törvénykönyvről szóló 2013. évi V. törvény módosítása" else
-  if j == 6 then some "84" else
-  if j == 7 then some "84/(1)" else
-  if j == 8 then some "84/(2)" else
-  if j == 9 then some "84/(3)" else
-  if j == 10 then some "85" else
-  if j == 11 then some "85/(1)" else
-  if j == 12 then some "85/(2)" else
-  if j == 13 then some "86" else
-  if j == 14 then some "87" else
-  if j == 15 then some "88" else
-  if j == 16 then some "89" else
-  if j == 17 then some "89/(1)" else
-  if j == 18 then some "89/(2)" else
-  if j == 19 then some "alcim:90 Az energiahatékonyságról szóló 2015. évi LVII. törvény módosítása" else
-  if j == 20 then some "90" else
-  if j == 21 then some "alcim:91 A természetes személyek adósságrendezéséről szóló 2015. évi CV. törvény" else
-  if j == 22 then some "91" else
-  if j == 23 then some "alcim:92 A hivatalos statisztikáról szóló 2016. évi CLV. törvény módosítása" else
-  if j == 24 then some "92" else
-  if j == 25 then some "93" else
-  if j == 26 then some "94" else
-  if j == 27 then some "alcim:95 Az adózás rendjéről szóló 2017. évi CL. törvény módosítása" else
-  if j == 28 then some "95" else
-  if j == 29 then some "95/(1)" else
-  if j == 30 then some "95/(2)" else
-  if j == 31 then some "alcim:96 Az oktatási nyilvántartásról szóló 2018. évi LXXXIX. törvény módosítása" else
-  if j == 32 then some "96" else
-  if j == 33 then some "97" else
-  if j == 34 then some "alcim:98 A kormányzati igazgatásról szóló 2018. évi CXXV. törvény módosítása" else
-  if j == 35 then some "98" else
-  if j == 36 then some "98/(1)" else
-  if j == 37 then some "98/(2)" else
-  if j == 38 then some "98/(3)" else
-  if j == 39 then some "99" else
-  if j == 40 then some "alcim:100 Záró rendelkezések" else
-  if j == 41 then some "100" else
-  if j == 42 then some "100/(1)" else
-  if j == 43 then some "100/(2)" else
-  if j == 44 then some "100/(3)" else
-  if j == 45 then some "100/(4)" else
-  if j == 46 then some "100/(5)" else
-  if j == 47 then some "100/(6)" else
-  if j == 48 then some "100/(7)" else
-  if j == 49 then some "100/(8)" else
-  if j == 50 then some "100/(9)" else
-  if j == 51 then some "100/(10)" else
-  if j == 52 then some "101" else
-  if j == 53 then some "101/(1)" else
-  if j == 54 then some "101/(2)" else
-  if j == 55 then some "101/(3)" else
-  if j == 56 then some "101/(4)" else
-  if j == 57 then some "101/(5)" else
-  if j == 58 then some "102" else
-  if j == 59 then some "102/a" else
-  if j == 60 then some "102/b" else
-  if j == 61 then some "102/c" else
-  if j == 62 then some "102/d" else
-  if j == 63 then some "103" else
+  if j == 0 then some "81" else
+  if j == 1 then some "81/(1)" else
+  if j == 2 then some "81/(2)" else
+  if j == 3 then some "alcim:82 A termékek piacfelügyeletéről szóló 2012. évi LXXXVIII. törvény módosítása" else
+  if j == 4 then some "82" else
+  if j == 5 then some "83" else
+  if j == 6 then some "alcim:84 A Polgári Törvénykönyvről szóló 2013. évi V. törvény módosítása" else
+  if j == 7 then some "84" else
+  if j == 8 then some "84/(1)" else
+  if j == 9 then some "84/(2)" else
+  if j == 10 then some "84/(3)" else
+  if j == 11 then some "85" else
+  if j == 12 then some "85/(1)" else
+  if j == 13 then some "85/(2)" else
+  if j == 14 then some "86" else
+  if j == 15 then some "87" else
+  if j == 16 then some "88" else
+  if j == 17 then some "89" else
+  if j == 18 then some "89/(1)" else
+  if j == 19 then some "89/(2)" else
+  if j == 20 then some "alcim:90 Az energiahatékonyságról szóló 2015. évi LVII. törvény módosítása" else
+  if j == 21 then some "90" else
+  if j == 22 then some "alcim:91 A természetes személyek adósságrendezéséről szóló 2015. évi CV. törvény" else
+  if j == 23 then some "91" else
+  if j == 24 then some "alcim:92 A hivatalos statisztikáról szóló 2016. évi CLV. törvény módosítása" else
+  if j == 25 then some "92" else
+  if j == 26 then some "93" else
+  if j == 27 then some "94" else
+  if j == 28 then some "alcim:95 Az adózás rendjéről szóló 2017. évi CL. törvény módosítása" else
+  if j == 29 then some "95" else
+  if j == 30 then some "95/(1)" else
+  if j == 31 then some "95/(2)" else
+  if j == 32 then some "alcim:96 Az oktatási nyilvántartásról szóló 2018. évi LXXXIX. törvény módosítása" else
+  if j == 33 then some "96" else
+  if j == 34 then some "97" else
+  if j == 35 then some "alcim:98 A kormányzati igazgatásról szóló 2018. évi CXXV. törvény módosítása" else
+  if j == 36 then some "98" else
+  if j == 37 then some "98/(1)" else
+  if j == 38 then some "98/(2)" else
+  if j == 39 then some "98/(3)" else
+  if j == 40 then some "99" else
+  if j == 41 then some "alcim:100 Záró rendelkezések" else
+  if j == 42 then some "100" else
+  if j == 43 then some "100/(1)" else
+  if j == 44 then some "100/(2)" else
+  if j == 45 then some "100/(3)" else
+  if j == 46 then some "100/(4)" else
+  if j == 47 then some "100/(5)" else
+  if j == 48 then some "100/(6)" else
+  if j == 49 then some "100/(7)" else
+  if j == 50 then some "100/(8)" else
+  if j == 51 then some "100/(9)" else
+  if j == 52 then some "100/(10)" else
+  if j == 53 then some "101" else
+  if j == 54 then some "101/(1)" else
+  if j == 55 then some "101/(2)" else
+  if j == 56 then some "101/(3)" else
+  if j == 57 then some "101/(4)" else
+  if j == 58 then some "101/(5)" else
+  if j == 59 then some "102" else
+  if j == 60 then some "102/a" else
+  if j == 61 then some "102/b" else
+  if j == 62 then some "102/c" else
+  if j == 63 then some "102/d" else
   none
 
 def p_2019_CX_c7 (j : Nat) : Option String :=
-  if j == 0 then some "melleklet:1" else
+  if j == 0 then some "103" else
+  if j == 1 then some "melleklet:1" else
   none
 
 def p_2019_CX (i : Nat) : Option String :=

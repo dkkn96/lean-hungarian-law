@@ -173,8 +173,6 @@ def p_2003_CX_c2 (j : Nat) : Option String :=
   if j == 30 then some "21" else
   if j == 31 then some "21/A" else
   if j == 32 then some "22" else
-  if j == 33 then some "resz:II Az adó összegének meghatározása a gépjármű forgalomba helyezésétől számított" else
-  if j == 34 then some "resz:II Az adó összegének meghatározása a gépjármű forgalomba helyezésétől számított/part:100%" else
   none
 
 def p_2003_CX (i : Nat) : Option String :=

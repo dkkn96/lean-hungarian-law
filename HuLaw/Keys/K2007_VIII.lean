@@ -14,7 +14,6 @@ def p_2007_VIII_c0 (j : Nat) : Option String :=
   if j == 5 then some "3/(2)" else
   if j == 6 then some "3/(3)" else
   if j == 7 then some "3/(4)" else
-  if j == 8 then some "part:20070000000008_2" else
   none
 
 def p_2007_VIII (i : Nat) : Option String :=

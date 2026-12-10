@@ -94,29 +94,24 @@ def p_2014_VI_c1 (j : Nat) : Option String :=
   if j == 18 then some "part:A RÉSZT VEVŐ FELEK JOGAI ÉS KÖTELEZETTSÉGEI" else
   if j == 19 then some "part:A RÉSZT VEVŐ FELEK JOGAI ÉS KÖTELEZETTSÉGEI/alcim:4 A Részt vevő fél köteles" else
   if j == 20 then some "part:ÜZEMELTETÉSI BIZOTTSÁG" else
-  if j == 21 then some "part:ÜZEMELTETÉSI BIZOTTSÁG/alcim:9 Törölve" else
-  if j == 22 then some "part:ALAPTŐKE" else
-  if j == 23 then some "part:ALAPTŐKE/alcim:4 Az Alaptőke az alábbi esetekben csökkenhet" else
-  if j == 24 then some "part:AZ ALAPTŐKE SZERKEZETE AZ ALAPTŐKÉHEZ TELJESÍTETT HOZZÁJÁRULÁSOK" else
-  if j == 25 then some "part:A SZERVEZET BEVÉTELEI ÉS NYERESÉGE A SZERVEZET PÉNZÜGYI TEVÉKENYSÉGE" else
-  if j == 26 then some "part:EGYÜTTMŰKÖDÉS A NEMZETKÖZI TÁVKÖZLÉSI EGYESÜLETTEL" else
-  if j == 27 then some "part:FELELŐSSÉG" else
-  if j == 28 then some "part:FELELŐSSÉG/alcim:2 A Szervezet teljes vagyonával felel kötelezettségeiért" else
-  if j == 29 then some "part:RÉSZT VEVŐ FÉL JOGAINAK FELFÜGGESZTÉSE RÉSZT VEVŐ FÉL TAGSÁGÁNAK MEGSZÜNTETÉSE" else
-  if j == 30 then some "part:JOGVITÁK RENDEZÉSE" else
-  if j == 31 then some "part:JOGVITÁK RENDEZÉSE/alcim:5 Jogvita-rendezési eljárás negyedik szakasza - Választottbíráskodás" else
-  if j == 32 then some "part:MÓDOSÍTÁSOK" else
-  if j == 33 then some "part:LETÉTEMÉNYES" else
-  if j == 34 then some "part:LETÉTEMÉNYES/alcim:1 A jelen Megállapodás letéteményese a Szervezet vezérigazgatója" else
-  if j == 35 then some "part:HATÁLYBALÉPÉS" else
-  if j == 36 then some "part:HATÁLYBALÉPÉS/alcim:5 A jelen Megállapodás tekintetében fenntartások nem fogalmazhatók meg" else
-  if j == 37 then some "7" else
-  if j == 38 then some "7/(1)" else
-  if j == 39 then some "7/(2)" else
-  if j == 40 then some "7/(3)" else
-  if j == 41 then some "7/(4)" else
-  if j == 42 then some "7/(5)" else
-  if j == 43 then some "7/(6)" else
+  if j == 21 then some "part:ALAPTŐKE" else
+  if j == 22 then some "part:AZ ALAPTŐKE SZERKEZETE AZ ALAPTŐKÉHEZ TELJESÍTETT HOZZÁJÁRULÁSOK" else
+  if j == 23 then some "part:A SZERVEZET BEVÉTELEI ÉS NYERESÉGE A SZERVEZET PÉNZÜGYI TEVÉKENYSÉGE" else
+  if j == 24 then some "part:EGYÜTTMŰKÖDÉS A NEMZETKÖZI TÁVKÖZLÉSI EGYESÜLETTEL" else
+  if j == 25 then some "part:FELELŐSSÉG" else
+  if j == 26 then some "part:RÉSZT VEVŐ FÉL JOGAINAK FELFÜGGESZTÉSE RÉSZT VEVŐ FÉL TAGSÁGÁNAK MEGSZÜNTETÉSE" else
+  if j == 27 then some "part:JOGVITÁK RENDEZÉSE" else
+  if j == 28 then some "part:JOGVITÁK RENDEZÉSE/alcim:5 Jogvita-rendezési eljárás negyedik szakasza - Választottbíráskodás" else
+  if j == 29 then some "part:MÓDOSÍTÁSOK" else
+  if j == 30 then some "part:LETÉTEMÉNYES" else
+  if j == 31 then some "part:HATÁLYBALÉPÉS" else
+  if j == 32 then some "7" else
+  if j == 33 then some "7/(1)" else
+  if j == 34 then some "7/(2)" else
+  if j == 35 then some "7/(3)" else
+  if j == 36 then some "7/(4)" else
+  if j == 37 then some "7/(5)" else
+  if j == 38 then some "7/(6)" else
   none
 
 def p_2014_VI (i : Nat) : Option String :=

@@ -5349,7 +5349,7 @@ def refs_a_2013_CXL_c0 : Array Ref :=
   { site := "5/(7)", targetAct := "2013-CXL", target := "5/(3)/e", actPos := 1218, provPos := 89 },
   { site := "5/(7)", targetAct := "2013-CXL", target := "5/(3)/f", actPos := 1218, provPos := 90 },
   { site := "5/(7a)", targetAct := "2016-CLV", target := "28", actPos := 1417, provPos := 282 },
-  { site := "5/(7a)", targetAct := "2013-CXL", target := "28", actPos := 1218, provPos := 343 },
+  { site := "5/(7a)", targetAct := "2013-CXL", target := "28", actPos := 1218, provPos := 342 },
   { site := "6/(1)/d", targetAct := "2013-CXL", target := "8/(2)", actPos := 1218, provPos := 137 },
   { site := "6/(2)/a", targetAct := "1978-IV", target := "act", actPos := 2048, provPos := 0 },
   { site := "6/(2)/b", targetAct := "2012-C", target := "resz:KÜLÖNÖS/fejezet:XXXV A VAGYON ELLENI ERŐSZAKOS BŰNCSELEKMÉNYEK", actPos := 1140, provPos := 2576 },
@@ -5511,7 +5511,7 @@ def refs_a_2013_CXL_c3 : Array Ref :=
   { site := "15/(7)/k", targetAct := "2013-CXL", target := "3/(10)", actPos := 1218, provPos := 52 },
   { site := "15/A/(2)", targetAct := "2013-CXL", target := "15/A/(1)", actPos := 1218, provPos := 330 },
   { site := "15/A/(3)", targetAct := "2013-CXL", target := "15/A/(1)", actPos := 1218, provPos := 330 },
-  { site := "17/b", targetAct := "2013-CXL", target := "17/(5)", actPos := 1218, provPos := 343 },
+  { site := "17/b", targetAct := "2013-CXL", target := "17/(5)", actPos := 1218, provPos := 342 },
 ]
 
 def refs_a_2013_CXL : Array Ref :=
@@ -5519,9 +5519,9 @@ def refs_a_2013_CXL : Array Ref :=
 
 def faults_a_2013_CXL_c0 : Array Ref :=
 #[
-  { site := "5/(7a)", targetAct := "2013-CXL", target := "28", actPos := 1218, provPos := 343 },
+  { site := "5/(7a)", targetAct := "2013-CXL", target := "28", actPos := 1218, provPos := 342 },
   { site := "6/(2)/a", targetAct := "1978-IV", target := "act", actPos := 2048, provPos := 0 },
-  { site := "17/b", targetAct := "2013-CXL", target := "17/(5)", actPos := 1218, provPos := 343 },
+  { site := "17/b", targetAct := "2013-CXL", target := "17/(5)", actPos := 1218, provPos := 342 },
 ]
 
 def faults_a_2013_CXL : Array Ref :=

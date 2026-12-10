@@ -219,7 +219,6 @@ def p_2011_CXXII_c3 (j : Nat) : Option String :=
   if j == 9 then some "23/(4)" else
   if j == 10 then some "part:IV. ZÁRÓ RENDELKEZÉSEK/alcim:10 Átmeneti rendelkezések" else
   if j == 11 then some "24" else
-  if j == 12 then some "part:IV. ZÁRÓ RENDELKEZÉSEK/alcim:2 Vállalkozásokkal kapcsolatban nyilvántartható adatok" else
   none
 
 def p_2011_CXXII (i : Nat) : Option String :=

@@ -16,8 +16,6 @@ def p_2009_XVI_c0 (j : Nat) : Option String :=
   if j == 7 then some "5/(2)" else
   if j == 8 then some "5/(3)" else
   if j == 9 then some "5/(4)" else
-  if j == 10 then some "part:SEGÍTSÉGNYÚJTÁSRÓL" else
-  if j == 11 then some "part:SEGÍTSÉGNYÚJTÁSRÓL/alcim:7 Cikk" else
   none
 
 def p_2009_XVI (i : Nat) : Option String :=

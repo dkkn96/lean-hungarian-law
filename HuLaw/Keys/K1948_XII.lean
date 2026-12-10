@@ -166,13 +166,12 @@ def p_1948_XII_c2 (j : Nat) : Option String :=
   if j == 23 then some "cikk:81" else
   if j == 24 then some "cikk:82" else
   if j == 25 then some "3" else
-  if j == 26 then some "alcim:12 Ez a Megegyezés valamennyi aláíróra a mai napon lép hatályba" else
-  if j == 27 then some "4" else
-  if j == 28 then some "cikk:6/a" else
-  if j == 29 then some "cikk:6/b" else
-  if j == 30 then some "cikk:6/c" else
-  if j == 31 then some "alcim:9 Ópiumegyezmény, Genf, 1925. évi február hó 19-én" else
-  if j == 32 then some "5" else
+  if j == 26 then some "4" else
+  if j == 27 then some "cikk:6/a" else
+  if j == 28 then some "cikk:6/b" else
+  if j == 29 then some "cikk:6/c" else
+  if j == 30 then some "alcim:1 függelék" else
+  if j == 31 then some "5" else
   none
 
 def p_1948_XII (i : Nat) : Option String :=

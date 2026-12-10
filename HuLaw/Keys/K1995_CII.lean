@@ -25,7 +25,6 @@ def p_1995_CII_c0 (j : Nat) : Option String :=
   if j == 16 then some "7/(2)" else
   if j == 17 then some "7/(3)" else
   if j == 18 then some "7/(4)" else
-  if j == 19 then some "part:IDEIGLENES KI- ÉS BELÉPÉSEK" else
   none
 
 def p_1995_CII (i : Nat) : Option String :=

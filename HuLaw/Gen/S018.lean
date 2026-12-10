@@ -823,7 +823,7 @@ def refs_a_2005_CLIII_c2 : Array Ref :=
   { site := "19/(4)", targetAct := "2005-CLIII", target := "19/(5)", actPos := 728, provPos := 151 },
   { site := "19/(4)", targetAct := "2005-CLIII", target := "19/(6)", actPos := 728, provPos := 152 },
   { site := "19/(4)", targetAct := "2005-CLIII", target := "19/(7)", actPos := 728, provPos := 153 },
-  { site := "19/(5)", targetAct := "1990-C", target := "45", actPos := 124, provPos := 482 },
+  { site := "19/(5)", targetAct := "1990-C", target := "45", actPos := 124, provPos := 481 },
   { site := "19/(6)", targetAct := "2005-CLIII", target := "19/(5)", actPos := 728, provPos := 151 },
   { site := "19/(6)", targetAct := "2005-CLIII", target := "19/(2)", actPos := 728, provPos := 143 },
   { site := "19/(6)", targetAct := "2005-CLIII", target := "19/(3)", actPos := 728, provPos := 144 },
@@ -4998,7 +4998,7 @@ def refs_a_2006_X_c0 : Array Ref :=
   { site := "1", targetAct := "2013-V", target := "act", actPos := 1179, provPos := 0 },
   { site := "6", targetAct := "2013-V", target := "act", actPos := 1179, provPos := 0 },
   { site := "7/(6a)", targetAct := "2011-CCIV", target := "44/(1)", actPos := 1097, provPos := 615 },
-  { site := "7/(6a)", targetAct := "2011-CCIV", target := "10/B/(2)", actPos := 1097, provPos := 2125 },
+  { site := "7/(6a)", targetAct := "2011-CCIV", target := "10/B/(2)", actPos := 1097, provPos := 2124 },
   { site := "7/(6a)", targetAct := "2006-X", target := "7/(1)", actPos := 741, provPos := 30 },
   { site := "7/(8)", targetAct := "2011-CXC", target := "19/(5)", actPos := 1089, provPos := 322 },
   { site := "7/(8)", targetAct := "2011-CXC", target := "19/(5)", actPos := 1089, provPos := 322 },
@@ -5124,7 +5124,7 @@ def refs_a_2006_X : Array Ref :=
 
 def faults_a_2006_X_c0 : Array Ref :=
 #[
-  { site := "7/(6a)", targetAct := "2011-CCIV", target := "10/B/(2)", actPos := 1097, provPos := 2125 },
+  { site := "7/(6a)", targetAct := "2011-CCIV", target := "10/B/(2)", actPos := 1097, provPos := 2124 },
   { site := "107/(1)", targetAct := "2006-X", target := "106/(1)", actPos := 741, provPos := 441 },
   { site := "107/(2)", targetAct := "2006-X", target := "113/(2)", actPos := 741, provPos := 441 },
   { site := "108", targetAct := "2013-CLXXVII", target := "15/(3)", actPos := 1238, provPos := 246 },

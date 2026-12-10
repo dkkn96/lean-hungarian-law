@@ -121,6 +121,18 @@ def golden() -> None:
         ("XI. Fejezet", "fejezet"),
         ("I. CÍM", "cim"),
         ("ÁLTALÁNOS RÉSZ", "resz"),
+        # Invented wording with the shape of a numbered list, not taken from an Act.
+        ("12. A példa alcíme", "alcim"),
+        ("3. alfejezet", "alcim"),
+        ("12. példafogalom: a próbához kitalált meghatározás", "aside"),
+        ("4/B. Pfktv.: a példafogalmakról szóló kitalált törvény", "aside"),
+        ("3. a kitalált pont szövege", "aside"),
+        ("7. példamező:", "aside"),
+        ("2. Kitalált mező neve:", "aside"),
+        ("4. A kitalált felek ezt a próbamondatot írják alá.", "aside"),
+        ("5. A felek kitalálják, hogy mi legyen a próba", "aside"),
+        ("6. A kitalált példákról szóló 2099. évi I. törvény módosítása", "alcim"),
+        ("2001. évi XC. törvény módosítása", "aside"),
     ]
     failed = 0
     for text, kind in heading_cases:
@@ -161,6 +173,23 @@ def golden() -> None:
         "2012-C",
         False,
     )
+    annexed = build_provisions(
+        read_units(
+            normalize(
+                "9. § Kitalált szöveg.\n"
+                "## Melléklet a kitalált törvényhez\n"
+                "Kitalált fogalmak\n"
+                "12. Kitalált sor, amely nem alcím\n"
+                "## 13. Kitalált sor fejléccel\n"
+            ),
+            False,
+        ),
+        "2099-I",
+        False,
+    )
+    if [prov.key for prov in annexed] != ["act", "9"]:
+        failed += 1
+        print("FAIL annex rows became provisions", [prov.key for prov in annexed])
     hits = structural_hits(titled, "fejezet:XI")
     if hits != ["fejezet:XI A FIATALKORÚAKRA VONATKOZÓ RENDELKEZÉSEK"]:
         failed += 1

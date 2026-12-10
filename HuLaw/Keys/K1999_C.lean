@@ -58,8 +58,6 @@ def p_1999_C_c0 (j : Nat) : Option String :=
   if j == 49 then some "4/(1)" else
   if j == 50 then some "4/(2)" else
   if j == 51 then some "4/(3)" else
-  if j == 52 then some "fejezet:IV Egyéb rendelkezések" else
-  if j == 53 then some "fejezet:IV Egyéb rendelkezések/alcim:4 Cikk" else
   none
 
 def p_1999_C (i : Nat) : Option String :=

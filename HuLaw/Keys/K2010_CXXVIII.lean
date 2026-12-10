@@ -20,19 +20,18 @@ def p_2010_CXXVIII_c0 (j : Nat) : Option String :=
   if j == 11 then some "8/(2)" else
   if j == 12 then some "8/(3)" else
   if j == 13 then some "8/(4)" else
-  if j == 14 then some "part:MEGÁLLAPODTAK A KÖVETKEZŐ RENDELKEZÉSEKBEN" else
-  if j == 15 then some "cikk:1" else
-  if j == 16 then some "cikk:1/(1)" else
-  if j == 17 then some "cikk:1/(2)" else
-  if j == 18 then some "cikk:1/(2)/a" else
-  if j == 19 then some "cikk:1/(2)/b" else
-  if j == 20 then some "cikk:1/(2)/c" else
-  if j == 21 then some "cikk:1/(3)" else
-  if j == 22 then some "cikk:2" else
-  if j == 23 then some "cikk:3" else
-  if j == 24 then some "cikk:3/n:2" else
-  if j == 25 then some "cikk:3/n:1" else
-  if j == 26 then some "cikk:3/n:3" else
+  if j == 14 then some "cikk:1" else
+  if j == 15 then some "cikk:1/(1)" else
+  if j == 16 then some "cikk:1/(2)" else
+  if j == 17 then some "cikk:1/(2)/a" else
+  if j == 18 then some "cikk:1/(2)/b" else
+  if j == 19 then some "cikk:1/(2)/c" else
+  if j == 20 then some "cikk:1/(3)" else
+  if j == 21 then some "cikk:2" else
+  if j == 22 then some "cikk:3" else
+  if j == 23 then some "cikk:3/n:2" else
+  if j == 24 then some "cikk:3/n:1" else
+  if j == 25 then some "cikk:3/n:3" else
   none
 
 def p_2010_CXXVIII (i : Nat) : Option String :=

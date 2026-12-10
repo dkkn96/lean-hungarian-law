@@ -1543,320 +1543,321 @@ def p_2017_CLII_c22 (j : Nat) : Option String :=
   if j == 60 then some "193/(2)/d" else
   if j == 61 then some "resz:3 AZ EMGA FINANSZÍROZÁSI RENDSZERÉBE TARTOZÓ ÜGYLETEK VIZSGÁLATA/fejezet:XXXI ÁLTALÁNOS RENDELKEZÉSEK/alcim:74 A Harmadik Rész hatálya" else
   if j == 62 then some "194" else
-  if j == 63 then some "resz:3 AZ EMGA FINANSZÍROZÁSI RENDSZERÉBE TARTOZÓ ÜGYLETEK VIZSGÁLATA/fejezet:XXXII" else
+  if j == 63 then some "resz:3 AZ EMGA FINANSZÍROZÁSI RENDSZERÉBE TARTOZÓ ÜGYLETEK VIZSGÁLATA/fejezet:XXXII A (EU) 2021/2116 EURÓPAI PARLAMENTI ÉS TANÁCSI RENDELET IV. CÍM III" else
   none
 
 def p_2017_CLII_c23 (j : Nat) : Option String :=
-  if j == 0 then some "195" else
-  if j == 1 then some "195/(1)" else
-  if j == 2 then some "195/(2)" else
-  if j == 3 then some "195/(3)" else
-  if j == 4 then some "195/(3)/a" else
-  if j == 5 then some "195/(3)/b" else
-  if j == 6 then some "195/(3)/c" else
-  if j == 7 then some "195/(3)/d" else
-  if j == 8 then some "195/(4)" else
-  if j == 9 then some "195/(5)" else
-  if j == 10 then some "195/(6)" else
-  if j == 11 then some "resz:3 AZ EMGA FINANSZÍROZÁSI RENDSZERÉBE TARTOZÓ ÜGYLETEK VIZSGÁLATA/fejezet:XXXII/alcim:76 Az EMGA utólagos ellenőrzés megindítása" else
-  if j == 12 then some "196" else
-  if j == 13 then some "196/(1)" else
-  if j == 14 then some "196/(2)" else
-  if j == 15 then some "196/(3)" else
-  if j == 16 then some "196/(4)" else
-  if j == 17 then some "196/(4)/a" else
-  if j == 18 then some "196/(4)/b" else
-  if j == 19 then some "196/(4)/c" else
-  if j == 20 then some "196/(4)/d" else
-  if j == 21 then some "196/(4)/e" else
-  if j == 22 then some "196/(4)/f" else
-  if j == 23 then some "196/(4)/g" else
-  if j == 24 then some "196/(4)/h" else
-  if j == 25 then some "resz:3 AZ EMGA FINANSZÍROZÁSI RENDSZERÉBE TARTOZÓ ÜGYLETEK VIZSGÁLATA/fejezet:XXXII/alcim:77 Az EMGA utólagos ellenőrzés lefolytatása" else
-  if j == 26 then some "197" else
-  if j == 27 then some "197/(1)" else
-  if j == 28 then some "197/(2)" else
-  if j == 29 then some "197/(3)" else
-  if j == 30 then some "197/(4)" else
-  if j == 31 then some "197/(5)" else
-  if j == 32 then some "197/(6)" else
-  if j == 33 then some "197/(7)" else
-  if j == 34 then some "197/(8)" else
-  if j == 35 then some "resz:3 AZ EMGA FINANSZÍROZÁSI RENDSZERÉBE TARTOZÓ ÜGYLETEK VIZSGÁLATA/fejezet:XXXII/alcim:78 Az EMGA utólagos ellenőrzés befejezése" else
-  if j == 36 then some "198" else
-  if j == 37 then some "198/(1)" else
-  if j == 38 then some "198/(2)" else
-  if j == 39 then some "198/(3)" else
-  if j == 40 then some "198/(3)/a" else
-  if j == 41 then some "198/(3)/b" else
-  if j == 42 then some "198/(3)/c" else
-  if j == 43 then some "198/(3)/d" else
-  if j == 44 then some "198/(3)/e" else
-  if j == 45 then some "198/(3)/f" else
-  if j == 46 then some "198/(3)/g" else
-  if j == 47 then some "198/(3)/h" else
-  if j == 48 then some "198/(3)/i" else
-  if j == 49 then some "198/(3)/j" else
-  if j == 50 then some "198/(3)/k" else
-  if j == 51 then some "198/(4)" else
-  if j == 52 then some "198/(5)" else
-  if j == 53 then some "198/(6)" else
-  if j == 54 then some "198/(7)" else
-  if j == 55 then some "199" else
-  if j == 56 then some "199/(1)" else
-  if j == 57 then some "199/(2)" else
-  if j == 58 then some "199/(3)" else
-  if j == 59 then some "199/(4)" else
-  if j == 60 then some "199/(5)" else
-  if j == 61 then some "resz:3 AZ EMGA FINANSZÍROZÁSI RENDSZERÉBE TARTOZÓ ÜGYLETEK VIZSGÁLATA/fejezet:XXXII/alcim:79 EMGA felülellenőrzés" else
-  if j == 62 then some "200" else
-  if j == 63 then some "200/(1)" else
+  if j == 0 then some "resz:3 AZ EMGA FINANSZÍROZÁSI RENDSZERÉBE TARTOZÓ ÜGYLETEK VIZSGÁLATA/fejezet:XXXII A (EU) 2021/2116 EURÓPAI PARLAMENTI ÉS TANÁCSI RENDELET IV. CÍM III/alcim:75 A (EU) 2021/2116 európai parlamenti és tanácsi rendelet 77. és 78. cikkéhez" else
+  if j == 1 then some "195" else
+  if j == 2 then some "195/(1)" else
+  if j == 3 then some "195/(2)" else
+  if j == 4 then some "195/(3)" else
+  if j == 5 then some "195/(3)/a" else
+  if j == 6 then some "195/(3)/b" else
+  if j == 7 then some "195/(3)/c" else
+  if j == 8 then some "195/(3)/d" else
+  if j == 9 then some "195/(4)" else
+  if j == 10 then some "195/(5)" else
+  if j == 11 then some "195/(6)" else
+  if j == 12 then some "resz:3 AZ EMGA FINANSZÍROZÁSI RENDSZERÉBE TARTOZÓ ÜGYLETEK VIZSGÁLATA/fejezet:XXXII A (EU) 2021/2116 EURÓPAI PARLAMENTI ÉS TANÁCSI RENDELET IV. CÍM III/alcim:76 Az EMGA utólagos ellenőrzés megindítása" else
+  if j == 13 then some "196" else
+  if j == 14 then some "196/(1)" else
+  if j == 15 then some "196/(2)" else
+  if j == 16 then some "196/(3)" else
+  if j == 17 then some "196/(4)" else
+  if j == 18 then some "196/(4)/a" else
+  if j == 19 then some "196/(4)/b" else
+  if j == 20 then some "196/(4)/c" else
+  if j == 21 then some "196/(4)/d" else
+  if j == 22 then some "196/(4)/e" else
+  if j == 23 then some "196/(4)/f" else
+  if j == 24 then some "196/(4)/g" else
+  if j == 25 then some "196/(4)/h" else
+  if j == 26 then some "resz:3 AZ EMGA FINANSZÍROZÁSI RENDSZERÉBE TARTOZÓ ÜGYLETEK VIZSGÁLATA/fejezet:XXXII A (EU) 2021/2116 EURÓPAI PARLAMENTI ÉS TANÁCSI RENDELET IV. CÍM III/alcim:77 Az EMGA utólagos ellenőrzés lefolytatása" else
+  if j == 27 then some "197" else
+  if j == 28 then some "197/(1)" else
+  if j == 29 then some "197/(2)" else
+  if j == 30 then some "197/(3)" else
+  if j == 31 then some "197/(4)" else
+  if j == 32 then some "197/(5)" else
+  if j == 33 then some "197/(6)" else
+  if j == 34 then some "197/(7)" else
+  if j == 35 then some "197/(8)" else
+  if j == 36 then some "resz:3 AZ EMGA FINANSZÍROZÁSI RENDSZERÉBE TARTOZÓ ÜGYLETEK VIZSGÁLATA/fejezet:XXXII A (EU) 2021/2116 EURÓPAI PARLAMENTI ÉS TANÁCSI RENDELET IV. CÍM III/alcim:78 Az EMGA utólagos ellenőrzés befejezése" else
+  if j == 37 then some "198" else
+  if j == 38 then some "198/(1)" else
+  if j == 39 then some "198/(2)" else
+  if j == 40 then some "198/(3)" else
+  if j == 41 then some "198/(3)/a" else
+  if j == 42 then some "198/(3)/b" else
+  if j == 43 then some "198/(3)/c" else
+  if j == 44 then some "198/(3)/d" else
+  if j == 45 then some "198/(3)/e" else
+  if j == 46 then some "198/(3)/f" else
+  if j == 47 then some "198/(3)/g" else
+  if j == 48 then some "198/(3)/h" else
+  if j == 49 then some "198/(3)/i" else
+  if j == 50 then some "198/(3)/j" else
+  if j == 51 then some "198/(3)/k" else
+  if j == 52 then some "198/(4)" else
+  if j == 53 then some "198/(5)" else
+  if j == 54 then some "198/(6)" else
+  if j == 55 then some "198/(7)" else
+  if j == 56 then some "199" else
+  if j == 57 then some "199/(1)" else
+  if j == 58 then some "199/(2)" else
+  if j == 59 then some "199/(3)" else
+  if j == 60 then some "199/(4)" else
+  if j == 61 then some "199/(5)" else
+  if j == 62 then some "resz:3 AZ EMGA FINANSZÍROZÁSI RENDSZERÉBE TARTOZÓ ÜGYLETEK VIZSGÁLATA/fejezet:XXXII A (EU) 2021/2116 EURÓPAI PARLAMENTI ÉS TANÁCSI RENDELET IV. CÍM III/alcim:79 EMGA felülellenőrzés" else
+  if j == 63 then some "200" else
   none
 
 def p_2017_CLII_c24 (j : Nat) : Option String :=
-  if j == 0 then some "200/(1)/a" else
-  if j == 1 then some "200/(1)/b" else
-  if j == 2 then some "200/(1)/c" else
-  if j == 3 then some "200/(1)/d" else
-  if j == 4 then some "200/(1)/e" else
-  if j == 5 then some "200/(2)" else
-  if j == 6 then some "200/(3)" else
-  if j == 7 then some "resz:3 AZ EMGA FINANSZÍROZÁSI RENDSZERÉBE TARTOZÓ ÜGYLETEK VIZSGÁLATA/fejezet:XXXII/alcim:80 Kapcsolódó vizsgálat" else
-  if j == 8 then some "201" else
-  if j == 9 then some "201/(1)" else
-  if j == 10 then some "201/(2)" else
-  if j == 11 then some "201/(3)" else
-  if j == 12 then some "201/(4)" else
-  if j == 13 then some "201/(5)" else
-  if j == 14 then some "201/(6)" else
-  if j == 15 then some "201/(7)" else
-  if j == 16 then some "201/(8)" else
-  if j == 17 then some "resz:3 AZ EMGA FINANSZÍROZÁSI RENDSZERÉBE TARTOZÓ ÜGYLETEK VIZSGÁLATA/fejezet:XXXII/alcim:81 Határidők az EMGA utólagos ellenőrzési eljárásban" else
-  if j == 18 then some "202" else
-  if j == 19 then some "202/(1)" else
-  if j == 20 then some "202/(2)" else
-  if j == 21 then some "202/(3)" else
-  if j == 22 then some "202/(4)" else
-  if j == 23 then some "resz:3 AZ EMGA FINANSZÍROZÁSI RENDSZERÉBE TARTOZÓ ÜGYLETEK VIZSGÁLATA/fejezet:XXXII/alcim:82 A hatóság jogai és kötelezettségei az EMGA utólagos ellenőrzési eljárásban" else
-  if j == 24 then some "203" else
-  if j == 25 then some "203/(1)" else
-  if j == 26 then some "203/(2)" else
-  if j == 27 then some "203/(3)" else
-  if j == 28 then some "203/(4)" else
-  if j == 29 then some "203/(5)" else
-  if j == 30 then some "204" else
-  if j == 31 then some "204/(1)" else
-  if j == 32 then some "204/(2)" else
-  if j == 33 then some "204/(3)" else
-  if j == 34 then some "204/(4)" else
-  if j == 35 then some "204/(4)/a" else
-  if j == 36 then some "204/(4)/b" else
-  if j == 37 then some "204/(4)/c" else
-  if j == 38 then some "204/(5)" else
-  if j == 39 then some "204/(6)" else
-  if j == 40 then some "204/(7)" else
-  if j == 41 then some "resz:3 AZ EMGA FINANSZÍROZÁSI RENDSZERÉBE TARTOZÓ ÜGYLETEK VIZSGÁLATA/fejezet:XXXII/alcim:84 Az (EU) 2021/2116 európai parlamenti és tanácsi rendelet 79. cikkéhez" else
-  if j == 42 then some "205" else
-  if j == 43 then some "205/(1)" else
-  if j == 44 then some "205/(2)" else
-  if j == 45 then some "205/(3)" else
-  if j == 46 then some "resz:3 AZ EMGA FINANSZÍROZÁSI RENDSZERÉBE TARTOZÓ ÜGYLETEK VIZSGÁLATA/fejezet:XXXII/alcim:85 Bírság" else
-  if j == 47 then some "206" else
-  if j == 48 then some "206/(1)" else
-  if j == 49 then some "206/(1)/a" else
-  if j == 50 then some "206/(1)/b" else
-  if j == 51 then some "206/(1)/c" else
-  if j == 52 then some "206/(1)/d" else
-  if j == 53 then some "206/(1)/e" else
-  if j == 54 then some "206/(1)/f" else
-  if j == 55 then some "206/(1)/g" else
-  if j == 56 then some "206/(1)/h" else
-  if j == 57 then some "206/(1)/i" else
-  if j == 58 then some "206/(1)/j" else
-  if j == 59 then some "206/(2)" else
-  if j == 60 then some "206/(3)" else
-  if j == 61 then some "206/(4)" else
-  if j == 62 then some "206/(5)" else
-  if j == 63 then some "206/(6)" else
+  if j == 0 then some "200/(1)" else
+  if j == 1 then some "200/(1)/a" else
+  if j == 2 then some "200/(1)/b" else
+  if j == 3 then some "200/(1)/c" else
+  if j == 4 then some "200/(1)/d" else
+  if j == 5 then some "200/(1)/e" else
+  if j == 6 then some "200/(2)" else
+  if j == 7 then some "200/(3)" else
+  if j == 8 then some "resz:3 AZ EMGA FINANSZÍROZÁSI RENDSZERÉBE TARTOZÓ ÜGYLETEK VIZSGÁLATA/fejezet:XXXII A (EU) 2021/2116 EURÓPAI PARLAMENTI ÉS TANÁCSI RENDELET IV. CÍM III/alcim:80 Kapcsolódó vizsgálat" else
+  if j == 9 then some "201" else
+  if j == 10 then some "201/(1)" else
+  if j == 11 then some "201/(2)" else
+  if j == 12 then some "201/(3)" else
+  if j == 13 then some "201/(4)" else
+  if j == 14 then some "201/(5)" else
+  if j == 15 then some "201/(6)" else
+  if j == 16 then some "201/(7)" else
+  if j == 17 then some "201/(8)" else
+  if j == 18 then some "resz:3 AZ EMGA FINANSZÍROZÁSI RENDSZERÉBE TARTOZÓ ÜGYLETEK VIZSGÁLATA/fejezet:XXXII A (EU) 2021/2116 EURÓPAI PARLAMENTI ÉS TANÁCSI RENDELET IV. CÍM III/alcim:81 Határidők az EMGA utólagos ellenőrzési eljárásban" else
+  if j == 19 then some "202" else
+  if j == 20 then some "202/(1)" else
+  if j == 21 then some "202/(2)" else
+  if j == 22 then some "202/(3)" else
+  if j == 23 then some "202/(4)" else
+  if j == 24 then some "resz:3 AZ EMGA FINANSZÍROZÁSI RENDSZERÉBE TARTOZÓ ÜGYLETEK VIZSGÁLATA/fejezet:XXXII A (EU) 2021/2116 EURÓPAI PARLAMENTI ÉS TANÁCSI RENDELET IV. CÍM III/alcim:82 A hatóság jogai és kötelezettségei az EMGA utólagos ellenőrzési eljárásban" else
+  if j == 25 then some "203" else
+  if j == 26 then some "203/(1)" else
+  if j == 27 then some "203/(2)" else
+  if j == 28 then some "203/(3)" else
+  if j == 29 then some "203/(4)" else
+  if j == 30 then some "203/(5)" else
+  if j == 31 then some "204" else
+  if j == 32 then some "204/(1)" else
+  if j == 33 then some "204/(2)" else
+  if j == 34 then some "204/(3)" else
+  if j == 35 then some "204/(4)" else
+  if j == 36 then some "204/(4)/a" else
+  if j == 37 then some "204/(4)/b" else
+  if j == 38 then some "204/(4)/c" else
+  if j == 39 then some "204/(5)" else
+  if j == 40 then some "204/(6)" else
+  if j == 41 then some "204/(7)" else
+  if j == 42 then some "resz:3 AZ EMGA FINANSZÍROZÁSI RENDSZERÉBE TARTOZÓ ÜGYLETEK VIZSGÁLATA/fejezet:XXXII A (EU) 2021/2116 EURÓPAI PARLAMENTI ÉS TANÁCSI RENDELET IV. CÍM III/alcim:84 Az (EU) 2021/2116 európai parlamenti és tanácsi rendelet 79. cikkéhez" else
+  if j == 43 then some "205" else
+  if j == 44 then some "205/(1)" else
+  if j == 45 then some "205/(2)" else
+  if j == 46 then some "205/(3)" else
+  if j == 47 then some "resz:3 AZ EMGA FINANSZÍROZÁSI RENDSZERÉBE TARTOZÓ ÜGYLETEK VIZSGÁLATA/fejezet:XXXII A (EU) 2021/2116 EURÓPAI PARLAMENTI ÉS TANÁCSI RENDELET IV. CÍM III/alcim:85 Bírság" else
+  if j == 48 then some "206" else
+  if j == 49 then some "206/(1)" else
+  if j == 50 then some "206/(1)/a" else
+  if j == 51 then some "206/(1)/b" else
+  if j == 52 then some "206/(1)/c" else
+  if j == 53 then some "206/(1)/d" else
+  if j == 54 then some "206/(1)/e" else
+  if j == 55 then some "206/(1)/f" else
+  if j == 56 then some "206/(1)/g" else
+  if j == 57 then some "206/(1)/h" else
+  if j == 58 then some "206/(1)/i" else
+  if j == 59 then some "206/(1)/j" else
+  if j == 60 then some "206/(2)" else
+  if j == 61 then some "206/(3)" else
+  if j == 62 then some "206/(4)" else
+  if j == 63 then some "206/(5)" else
   none
 
 def p_2017_CLII_c25 (j : Nat) : Option String :=
-  if j == 0 then some "resz:4 VÁMTANÁCSADÓ ÉS VÁMÜGYNÖK" else
-  if j == 1 then some "resz:4 VÁMTANÁCSADÓ ÉS VÁMÜGYNÖK/fejezet:XXXIII" else
-  if j == 2 then some "resz:4 VÁMTANÁCSADÓ ÉS VÁMÜGYNÖK/fejezet:XXXIII/alcim:86 Vámtanácsadó" else
-  if j == 3 then some "207" else
-  if j == 4 then some "207/(1)" else
-  if j == 5 then some "207/(2)" else
-  if j == 6 then some "207/(2)/a" else
-  if j == 7 then some "207/(2)/b" else
-  if j == 8 then some "207/(2)/c" else
-  if j == 9 then some "207/(2)/d" else
-  if j == 10 then some "207/(3)" else
-  if j == 11 then some "207/(4)" else
-  if j == 12 then some "207/(4)/a" else
-  if j == 13 then some "207/(4)/b" else
-  if j == 14 then some "207/(5)" else
-  if j == 15 then some "207/(5)/a" else
-  if j == 16 then some "207/(5)/b" else
-  if j == 17 then some "207/(5)/c" else
-  if j == 18 then some "207/(5)/d" else
-  if j == 19 then some "207/(6)" else
-  if j == 20 then some "207/(7)" else
-  if j == 21 then some "207/(8)" else
-  if j == 22 then some "208" else
-  if j == 23 then some "208/(1)" else
-  if j == 24 then some "208/(2)" else
-  if j == 25 then some "208/(3)" else
-  if j == 26 then some "208/(4)" else
-  if j == 27 then some "208/(5)" else
-  if j == 28 then some "208/(5)/a" else
-  if j == 29 then some "208/(5)/b" else
-  if j == 30 then some "208/(5)/c" else
-  if j == 31 then some "208/(5)/d" else
-  if j == 32 then some "208/(5)/e" else
-  if j == 33 then some "208/(5)/f" else
-  if j == 34 then some "208/(5)/g" else
-  if j == 35 then some "208/(6)" else
-  if j == 36 then some "208/(7)" else
-  if j == 37 then some "208/(8)" else
-  if j == 38 then some "208/(9)" else
-  if j == 39 then some "208/(10)" else
-  if j == 40 then some "208/(11)" else
-  if j == 41 then some "209" else
-  if j == 42 then some "209/(1)" else
-  if j == 43 then some "209/(1)/a" else
-  if j == 44 then some "209/(1)/b" else
-  if j == 45 then some "209/(1)/c" else
-  if j == 46 then some "209/(1)/d" else
-  if j == 47 then some "209/(1)/e" else
-  if j == 48 then some "209/(1)/f" else
-  if j == 49 then some "209/(1)/g" else
-  if j == 50 then some "209/(1)/h" else
-  if j == 51 then some "209/(2)" else
-  if j == 52 then some "209/(2)/a" else
-  if j == 53 then some "209/(2)/b" else
-  if j == 54 then some "209/(2)/c" else
-  if j == 55 then some "209/(3)" else
-  if j == 56 then some "209/(4)" else
-  if j == 57 then some "209/(5)" else
-  if j == 58 then some "209/(5)/a" else
-  if j == 59 then some "209/(5)/b" else
-  if j == 60 then some "209/(5)/c" else
-  if j == 61 then some "209/(5)/d" else
-  if j == 62 then some "209/(6)" else
-  if j == 63 then some "210" else
+  if j == 0 then some "206/(6)" else
+  if j == 1 then some "resz:4 VÁMTANÁCSADÓ ÉS VÁMÜGYNÖK" else
+  if j == 2 then some "resz:4 VÁMTANÁCSADÓ ÉS VÁMÜGYNÖK/fejezet:XXXIII" else
+  if j == 3 then some "resz:4 VÁMTANÁCSADÓ ÉS VÁMÜGYNÖK/fejezet:XXXIII/alcim:86 Vámtanácsadó" else
+  if j == 4 then some "207" else
+  if j == 5 then some "207/(1)" else
+  if j == 6 then some "207/(2)" else
+  if j == 7 then some "207/(2)/a" else
+  if j == 8 then some "207/(2)/b" else
+  if j == 9 then some "207/(2)/c" else
+  if j == 10 then some "207/(2)/d" else
+  if j == 11 then some "207/(3)" else
+  if j == 12 then some "207/(4)" else
+  if j == 13 then some "207/(4)/a" else
+  if j == 14 then some "207/(4)/b" else
+  if j == 15 then some "207/(5)" else
+  if j == 16 then some "207/(5)/a" else
+  if j == 17 then some "207/(5)/b" else
+  if j == 18 then some "207/(5)/c" else
+  if j == 19 then some "207/(5)/d" else
+  if j == 20 then some "207/(6)" else
+  if j == 21 then some "207/(7)" else
+  if j == 22 then some "207/(8)" else
+  if j == 23 then some "208" else
+  if j == 24 then some "208/(1)" else
+  if j == 25 then some "208/(2)" else
+  if j == 26 then some "208/(3)" else
+  if j == 27 then some "208/(4)" else
+  if j == 28 then some "208/(5)" else
+  if j == 29 then some "208/(5)/a" else
+  if j == 30 then some "208/(5)/b" else
+  if j == 31 then some "208/(5)/c" else
+  if j == 32 then some "208/(5)/d" else
+  if j == 33 then some "208/(5)/e" else
+  if j == 34 then some "208/(5)/f" else
+  if j == 35 then some "208/(5)/g" else
+  if j == 36 then some "208/(6)" else
+  if j == 37 then some "208/(7)" else
+  if j == 38 then some "208/(8)" else
+  if j == 39 then some "208/(9)" else
+  if j == 40 then some "208/(10)" else
+  if j == 41 then some "208/(11)" else
+  if j == 42 then some "209" else
+  if j == 43 then some "209/(1)" else
+  if j == 44 then some "209/(1)/a" else
+  if j == 45 then some "209/(1)/b" else
+  if j == 46 then some "209/(1)/c" else
+  if j == 47 then some "209/(1)/d" else
+  if j == 48 then some "209/(1)/e" else
+  if j == 49 then some "209/(1)/f" else
+  if j == 50 then some "209/(1)/g" else
+  if j == 51 then some "209/(1)/h" else
+  if j == 52 then some "209/(2)" else
+  if j == 53 then some "209/(2)/a" else
+  if j == 54 then some "209/(2)/b" else
+  if j == 55 then some "209/(2)/c" else
+  if j == 56 then some "209/(3)" else
+  if j == 57 then some "209/(4)" else
+  if j == 58 then some "209/(5)" else
+  if j == 59 then some "209/(5)/a" else
+  if j == 60 then some "209/(5)/b" else
+  if j == 61 then some "209/(5)/c" else
+  if j == 62 then some "209/(5)/d" else
+  if j == 63 then some "209/(6)" else
   none
 
 def p_2017_CLII_c26 (j : Nat) : Option String :=
-  if j == 0 then some "210/(1)" else
-  if j == 1 then some "210/(2)" else
-  if j == 2 then some "resz:4 VÁMTANÁCSADÓ ÉS VÁMÜGYNÖK/fejezet:XXXIV" else
-  if j == 3 then some "resz:4 VÁMTANÁCSADÓ ÉS VÁMÜGYNÖK/fejezet:XXXIV/alcim:87 Vámügynök" else
-  if j == 4 then some "211" else
-  if j == 5 then some "211/(1)" else
-  if j == 6 then some "211/(2)" else
-  if j == 7 then some "211/(2)/a" else
-  if j == 8 then some "211/(2)/b" else
-  if j == 9 then some "211/(3)" else
-  if j == 10 then some "211/(4)" else
-  if j == 11 then some "211/(5)" else
-  if j == 12 then some "211/(6)" else
-  if j == 13 then some "resz:5 ZÁRÓ RENDELKEZÉSEK" else
-  if j == 14 then some "resz:5 ZÁRÓ RENDELKEZÉSEK/fejezet:XXXV" else
-  if j == 15 then some "resz:5 ZÁRÓ RENDELKEZÉSEK/fejezet:XXXV/alcim:88 Felhatalmazó rendelkezések" else
-  if j == 16 then some "212" else
-  if j == 17 then some "212/a" else
-  if j == 18 then some "212/b" else
-  if j == 19 then some "212/c" else
-  if j == 20 then some "212/d" else
-  if j == 21 then some "212/e" else
-  if j == 22 then some "213" else
-  if j == 23 then some "213/(1)" else
-  if j == 24 then some "213/n:1" else
-  if j == 25 then some "213/n:2" else
-  if j == 26 then some "213/n:3" else
-  if j == 27 then some "213/n:4" else
-  if j == 28 then some "213/n:5" else
-  if j == 29 then some "213/n:6" else
-  if j == 30 then some "213/n:7" else
-  if j == 31 then some "213/n:8" else
-  if j == 32 then some "213/n:9" else
-  if j == 33 then some "213/n:10" else
-  if j == 34 then some "213/n:11" else
-  if j == 35 then some "213/n:12" else
-  if j == 36 then some "213/n:13" else
-  if j == 37 then some "213/n:14" else
-  if j == 38 then some "213/n:15" else
-  if j == 39 then some "213/n:16" else
-  if j == 40 then some "213/n:17" else
-  if j == 41 then some "213/n:18" else
-  if j == 42 then some "213/n:19" else
-  if j == 43 then some "213/n:20" else
-  if j == 44 then some "213/n:21" else
-  if j == 45 then some "213/(2)" else
-  if j == 46 then some "213/(2)/a" else
-  if j == 47 then some "213/(2)/b" else
-  if j == 48 then some "213/(3)" else
-  if j == 49 then some "resz:5 ZÁRÓ RENDELKEZÉSEK/fejezet:XXXVI" else
-  if j == 50 then some "resz:5 ZÁRÓ RENDELKEZÉSEK/fejezet:XXXVI/alcim:89 Hatályba léptető rendelkezések" else
-  if j == 51 then some "214" else
-  if j == 52 then some "214/(1)" else
-  if j == 53 then some "214/(2)" else
-  if j == 54 then some "214/(3)" else
-  if j == 55 then some "214/(4)" else
-  if j == 56 then some "214/(5)" else
-  if j == 57 then some "resz:5 ZÁRÓ RENDELKEZÉSEK/fejezet:XXXVII" else
-  if j == 58 then some "resz:5 ZÁRÓ RENDELKEZÉSEK/fejezet:XXXVII/alcim:90 Átmeneti rendelkezések" else
-  if j == 59 then some "215" else
-  if j == 60 then some "215/(1)" else
-  if j == 61 then some "215/(2)" else
-  if j == 62 then some "215/(3)" else
-  if j == 63 then some "215/(4)" else
+  if j == 0 then some "210" else
+  if j == 1 then some "210/(1)" else
+  if j == 2 then some "210/(2)" else
+  if j == 3 then some "resz:4 VÁMTANÁCSADÓ ÉS VÁMÜGYNÖK/fejezet:XXXIV" else
+  if j == 4 then some "resz:4 VÁMTANÁCSADÓ ÉS VÁMÜGYNÖK/fejezet:XXXIV/alcim:87 Vámügynök" else
+  if j == 5 then some "211" else
+  if j == 6 then some "211/(1)" else
+  if j == 7 then some "211/(2)" else
+  if j == 8 then some "211/(2)/a" else
+  if j == 9 then some "211/(2)/b" else
+  if j == 10 then some "211/(3)" else
+  if j == 11 then some "211/(4)" else
+  if j == 12 then some "211/(5)" else
+  if j == 13 then some "211/(6)" else
+  if j == 14 then some "resz:5 ZÁRÓ RENDELKEZÉSEK" else
+  if j == 15 then some "resz:5 ZÁRÓ RENDELKEZÉSEK/fejezet:XXXV" else
+  if j == 16 then some "resz:5 ZÁRÓ RENDELKEZÉSEK/fejezet:XXXV/alcim:88 Felhatalmazó rendelkezések" else
+  if j == 17 then some "212" else
+  if j == 18 then some "212/a" else
+  if j == 19 then some "212/b" else
+  if j == 20 then some "212/c" else
+  if j == 21 then some "212/d" else
+  if j == 22 then some "212/e" else
+  if j == 23 then some "213" else
+  if j == 24 then some "213/(1)" else
+  if j == 25 then some "213/n:1" else
+  if j == 26 then some "213/n:2" else
+  if j == 27 then some "213/n:3" else
+  if j == 28 then some "213/n:4" else
+  if j == 29 then some "213/n:5" else
+  if j == 30 then some "213/n:6" else
+  if j == 31 then some "213/n:7" else
+  if j == 32 then some "213/n:8" else
+  if j == 33 then some "213/n:9" else
+  if j == 34 then some "213/n:10" else
+  if j == 35 then some "213/n:11" else
+  if j == 36 then some "213/n:12" else
+  if j == 37 then some "213/n:13" else
+  if j == 38 then some "213/n:14" else
+  if j == 39 then some "213/n:15" else
+  if j == 40 then some "213/n:16" else
+  if j == 41 then some "213/n:17" else
+  if j == 42 then some "213/n:18" else
+  if j == 43 then some "213/n:19" else
+  if j == 44 then some "213/n:20" else
+  if j == 45 then some "213/n:21" else
+  if j == 46 then some "213/(2)" else
+  if j == 47 then some "213/(2)/a" else
+  if j == 48 then some "213/(2)/b" else
+  if j == 49 then some "213/(3)" else
+  if j == 50 then some "resz:5 ZÁRÓ RENDELKEZÉSEK/fejezet:XXXVI" else
+  if j == 51 then some "resz:5 ZÁRÓ RENDELKEZÉSEK/fejezet:XXXVI/alcim:89 Hatályba léptető rendelkezések" else
+  if j == 52 then some "214" else
+  if j == 53 then some "214/(1)" else
+  if j == 54 then some "214/(2)" else
+  if j == 55 then some "214/(3)" else
+  if j == 56 then some "214/(4)" else
+  if j == 57 then some "214/(5)" else
+  if j == 58 then some "resz:5 ZÁRÓ RENDELKEZÉSEK/fejezet:XXXVII" else
+  if j == 59 then some "resz:5 ZÁRÓ RENDELKEZÉSEK/fejezet:XXXVII/alcim:90 Átmeneti rendelkezések" else
+  if j == 60 then some "215" else
+  if j == 61 then some "215/(1)" else
+  if j == 62 then some "215/(2)" else
+  if j == 63 then some "215/(3)" else
   none
 
 def p_2017_CLII_c27 (j : Nat) : Option String :=
-  if j == 0 then some "215/(5)" else
-  if j == 1 then some "215/(6)" else
-  if j == 2 then some "215/(7)" else
-  if j == 3 then some "215/(8)" else
-  if j == 4 then some "215/(9)" else
-  if j == 5 then some "215/(10)" else
-  if j == 6 then some "215/(11)" else
-  if j == 7 then some "215/(11)/a" else
-  if j == 8 then some "215/(11)/b" else
-  if j == 9 then some "215/(11)/c" else
-  if j == 10 then some "215/(11)/d" else
-  if j == 11 then some "215/(12)" else
-  if j == 12 then some "215/(13)" else
-  if j == 13 then some "215/(14)" else
-  if j == 14 then some "215/(15)" else
-  if j == 15 then some "215/(16)" else
-  if j == 16 then some "215/(17)" else
-  if j == 17 then some "215/(18)" else
-  if j == 18 then some "resz:5 ZÁRÓ RENDELKEZÉSEK/fejezet:XXXVIII" else
-  if j == 19 then some "resz:5 ZÁRÓ RENDELKEZÉSEK/fejezet:XXXVIII/alcim:91 Az Európai Unió jogának való megfelelés" else
-  if j == 20 then some "216" else
-  if j == 21 then some "216/(1)" else
-  if j == 22 then some "216/n:1" else
-  if j == 23 then some "216/n:2" else
-  if j == 24 then some "216/n:3" else
-  if j == 25 then some "216/n:4" else
-  if j == 26 then some "216/n:5" else
-  if j == 27 then some "216/n:6" else
-  if j == 28 then some "216/n:7" else
-  if j == 29 then some "216/n:8" else
-  if j == 30 then some "216/n:9" else
-  if j == 31 then some "216/(2)" else
-  if j == 32 then some "216/(2)/a" else
-  if j == 33 then some "216/(2)/b" else
-  if j == 34 then some "resz:5 ZÁRÓ RENDELKEZÉSEK/fejezet:XXXIX" else
-  if j == 35 then some "resz:5 ZÁRÓ RENDELKEZÉSEK/fejezet:XXXIX/alcim:92 Módosító és hatályon kívül helyező rendelkezések" else
-  if j == 36 then some "217" else
-  if j == 37 then some "217/(1)" else
-  if j == 38 then some "217/(2)" else
-  if j == 39 then some "217/(3)" else
-  if j == 40 then some "217/(4)" else
-  if j == 41 then some "217/(5)" else
+  if j == 0 then some "215/(4)" else
+  if j == 1 then some "215/(5)" else
+  if j == 2 then some "215/(6)" else
+  if j == 3 then some "215/(7)" else
+  if j == 4 then some "215/(8)" else
+  if j == 5 then some "215/(9)" else
+  if j == 6 then some "215/(10)" else
+  if j == 7 then some "215/(11)" else
+  if j == 8 then some "215/(11)/a" else
+  if j == 9 then some "215/(11)/b" else
+  if j == 10 then some "215/(11)/c" else
+  if j == 11 then some "215/(11)/d" else
+  if j == 12 then some "215/(12)" else
+  if j == 13 then some "215/(13)" else
+  if j == 14 then some "215/(14)" else
+  if j == 15 then some "215/(15)" else
+  if j == 16 then some "215/(16)" else
+  if j == 17 then some "215/(17)" else
+  if j == 18 then some "215/(18)" else
+  if j == 19 then some "resz:5 ZÁRÓ RENDELKEZÉSEK/fejezet:XXXVIII" else
+  if j == 20 then some "resz:5 ZÁRÓ RENDELKEZÉSEK/fejezet:XXXVIII/alcim:91 Az Európai Unió jogának való megfelelés" else
+  if j == 21 then some "216" else
+  if j == 22 then some "216/(1)" else
+  if j == 23 then some "216/n:1" else
+  if j == 24 then some "216/n:2" else
+  if j == 25 then some "216/n:3" else
+  if j == 26 then some "216/n:4" else
+  if j == 27 then some "216/n:5" else
+  if j == 28 then some "216/n:6" else
+  if j == 29 then some "216/n:7" else
+  if j == 30 then some "216/n:8" else
+  if j == 31 then some "216/n:9" else
+  if j == 32 then some "216/(2)" else
+  if j == 33 then some "216/(2)/a" else
+  if j == 34 then some "216/(2)/b" else
+  if j == 35 then some "resz:5 ZÁRÓ RENDELKEZÉSEK/fejezet:XXXIX" else
+  if j == 36 then some "resz:5 ZÁRÓ RENDELKEZÉSEK/fejezet:XXXIX/alcim:92 Módosító és hatályon kívül helyező rendelkezések" else
+  if j == 37 then some "217" else
+  if j == 38 then some "217/(1)" else
+  if j == 39 then some "217/(2)" else
+  if j == 40 then some "217/(3)" else
+  if j == 41 then some "217/(4)" else
+  if j == 42 then some "217/(5)" else
   none
 
 def p_2017_CLII (i : Nat) : Option String :=

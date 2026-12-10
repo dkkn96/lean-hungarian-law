@@ -8118,12 +8118,12 @@ def lookup_a_2014_VI (act : String) : Nat → Option String :=
 
 def refs_a_2014_VI_c0 : Array Ref :=
 #[
-  { site := "7/(1)", targetAct := "2014-VI", target := "7/(3)", actPos := 1267, provPos := 104 },
+  { site := "7/(1)", targetAct := "2014-VI", target := "7/(3)", actPos := 1267, provPos := 99 },
   { site := "7/(2)", targetAct := "2014-VI", target := "2", actPos := 1267, provPos := 2 },
   { site := "7/(2)", targetAct := "2014-VI", target := "3", actPos := 1267, provPos := 3 },
   { site := "7/(3)", targetAct := "2014-VI", target := "5", actPos := 1267, provPos := 78 },
   { site := "7/(3)", targetAct := "2014-VI", target := "6", actPos := 1267, provPos := 79 },
-  { site := "7/(4)", targetAct := "2014-VI", target := "7/(3)", actPos := 1267, provPos := 104 },
+  { site := "7/(4)", targetAct := "2014-VI", target := "7/(3)", actPos := 1267, provPos := 99 },
 ]
 
 def refs_a_2014_VI : Array Ref :=
@@ -10931,7 +10931,7 @@ def refs_a_2014_XXII_c0 : Array Ref :=
   { site := "1/n:4", targetAct := "2010-CLXXXV", target := "act", actPos := 1009, provPos := 0 },
   { site := "1/a", targetAct := "2000-C", target := "act", actPos := 516, provPos := 0 },
   { site := "1/b", targetAct := "2014-XXII", target := "3/(10)/n:2", actPos := 1274, provPos := 113 },
-  { site := "1/b", targetAct := "1990-C", target := "40/C", actPos := 124, provPos := 295 },
+  { site := "1/b", targetAct := "1990-C", target := "40/C", actPos := 124, provPos := 294 },
   { site := "1/b", targetAct := "2014-XXII", target := "1/a", actPos := 1274, provPos := 9 },
   { site := "1/c", targetAct := "1995-CXVII", target := "act", actPos := 250, provPos := 0 },
   { site := "1/d", targetAct := "2014-XXII", target := "1/a", actPos := 1274, provPos := 9 },

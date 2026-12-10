@@ -136,14 +136,9 @@ def p_2008_CIV_c1 (j : Nat) : Option String :=
   if j == 60 then some "24/(1)" else
   if j == 61 then some "24/(2)" else
   if j == 62 then some "24/(3)" else
-  if j == 63 then some "part:7" else
-  none
-
-def p_2008_CIV_c2 (j : Nat) : Option String :=
-  if j == 0 then some "part:7/alcim:11 Vtv.: az állami vagyonról szóló 2007. évi CVI. törvény" else
   none
 
 def p_2008_CIV (i : Nat) : Option String :=
-  if i < 64 then p_2008_CIV_c0 i else if i < 128 then p_2008_CIV_c1 (i - 64) else p_2008_CIV_c2 (i - 128)
+  if i < 64 then p_2008_CIV_c0 i else p_2008_CIV_c1 (i - 64)
 
 end HuLaw.Keys

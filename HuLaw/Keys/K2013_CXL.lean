@@ -363,7 +363,6 @@ def p_2013_CXL_c5 (j : Nat) : Option String :=
   if j == 19 then some "18" else
   if j == 20 then some "18/(1)" else
   if j == 21 then some "18/(2)" else
-  if j == 22 then some "alcim:20 Wolfram" else
   none
 
 def p_2013_CXL (i : Nat) : Option String :=

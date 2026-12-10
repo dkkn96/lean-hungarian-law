@@ -34,8 +34,7 @@ def p_2007_LXXXII_c0 (j : Nat) : Option String :=
   if j == 25 then some "6/(8)" else
   if j == 26 then some "6/(9)" else
   if j == 27 then some "6/(10)" else
-  if j == 28 then some "part:75" else
-  if j == 29 then some "part:75/alcim:458 a takarékbetétről szóló 1989. évi 2. törvényerejű rendelet" else
+  if j == 28 then some "part:### 7-13. §" else
   none
 
 def p_2007_LXXXII (i : Nat) : Option String :=

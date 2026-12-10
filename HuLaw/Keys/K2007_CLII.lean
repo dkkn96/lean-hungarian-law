@@ -158,9 +158,6 @@ def p_2007_CLII_c2 (j : Nat) : Option String :=
   if j == 15 then some "26/(7)" else
   if j == 16 then some "26/(8)" else
   if j == 17 then some "26/(9)" else
-  if j == 18 then some "resz:V GAZDASÁGI ÉRDEKELTSÉGI NYILATKOZAT" else
-  if j == 19 then some "resz:V GAZDASÁGI ÉRDEKELTSÉGI NYILATKOZAT/part:C)" else
-  if j == 20 then some "resz:V GAZDASÁGI ÉRDEKELTSÉGI NYILATKOZAT/part:C)/alcim:8 a gazdasági társaságban viselt tisztsége" else
   none
 
 def p_2007_CLII (i : Nat) : Option String :=
