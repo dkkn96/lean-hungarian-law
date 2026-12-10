@@ -42,10 +42,13 @@ Lean `4.23.0` (Lake `5.0.0`), core Lean only. No Mathlib. Python 3, standard lib
 ## Steps
 
 ```sh
-# 1. Snapshot. Shallow clone is enough. Do not commit it.
-mkdir -p src-data
-git clone --depth 1 https://github.com/lexifina/hungary-law.git src-data/hungary-law
-git -C src-data/hungary-law checkout b98b5f0ff1ffe560ff4118562596db1bd5062677
+# 1. Snapshot, at the pinned commit. Do not commit it.
+#    `git clone --depth 1` fetches only the newest commit, and checking out
+#    b98b5f0 in that clone fails ("reference is not a tree"). Fetch the commit itself.
+mkdir -p src-data/hungary-law
+git -C src-data/hungary-law init -q
+git -C src-data/hungary-law fetch --depth 1 https://github.com/lexifina/hungary-law.git b98b5f0ff1ffe560ff4118562596db1bd5062677
+git -C src-data/hungary-law checkout -q FETCH_HEAD
 
 # 2. Parser checks, then Lean files and results/
 python3 tools/generate.py golden
