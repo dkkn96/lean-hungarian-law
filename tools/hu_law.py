@@ -155,7 +155,9 @@ EMBEDDED_ARTICLE_LINE_RE = re.compile(
 ALPONT_LINE_RE = re.compile(r"^([a-z]{2})\)\s*(.*)$", re.IGNORECASE)
 PONT_LINE_RE = re.compile(r"^([a-z])\)\s*(.*)$", re.IGNORECASE)
 NUM_LINE_RE = re.compile(r"^(\d+)\.\s+(\S.*)$")
-NUMBERED_TITLE_OR_YEAR_RE = re.compile(r"\d+\.\s+cím$|\d{4}\.\s+évi\b", re.IGNORECASE)
+NUMBERED_HEADING_OR_YEAR_RE = re.compile(
+    r"\d+\.\s+(?:cím$|melléklet\b)|\d{4}\.\s+évi\b", re.IGNORECASE,
+)
 ZARO_LINE_RE = re.compile(r"^(\d+)\.\s*$")
 TITLE_RE = re.compile(r"^\s*\[([^\]]*)\]\s*(.*)$")
 NOTE_RE = re.compile(r"\[[^\]]*\]", re.DOTALL)
@@ -904,7 +906,7 @@ def body_provs(sec: str, lines: list[str], quoted: bool) -> tuple[list[Prov], st
             bek = ""
             pont = ""
             number = num_m.group(1)
-            parent = sec if NUMBERED_TITLE_OR_YEAR_RE.match(stripped) else numbered_parent
+            parent = sec if NUMBERED_HEADING_OR_YEAR_RE.match(stripped) else numbered_parent
             current = (f"{parent}/n:{number}", "pont", number, [num_m.group(2)])
             continue
         if current is not None:

@@ -262,6 +262,7 @@ def golden() -> None:
             "6. CÍM\n"
             "PRÓBACÍM\n"
             "2099. évi I. törvény\n"
+            "14. melléklet a kitalált törvényhez\n"
             "8. Cím a példa kedvéért.\n",
             False,
         ),
@@ -284,6 +285,7 @@ def golden() -> None:
         "5/A/(1a)/n:20": "5/A/(1a)",
         "5/A/n:6": "5/A",
         "5/A/n:2099": "5/A",
+        "5/A/n:14": "5/A",
         "5/A/(1a)/n:8": "5/A/(1a)",
     }
     if point_parents != expected_parents:
