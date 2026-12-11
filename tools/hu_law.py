@@ -154,6 +154,13 @@ DEKRET_RE = re.compile(
     r"\d+/\d{4}(?:/[A-Z]{2})?|\bKorm\.\s*rendelet\w*|\bkormányrendelet\w*|\bminiszteri\s+rendelet\w*|\birányelv\w*|\bEUMSz\b",
     re.IGNORECASE,
 )
+# A decree citation is outside this Act snapshot only when its exact name
+# directly introduces a section group. This does not carry over a decree
+# across a later, separately written § citation.
+KORM_RENDELET_PREFIX_RE = re.compile(
+    r"(?<!\w)Korm\.\s+rendelet\s+(?=\d)",
+    re.IGNORECASE,
+)
 
 
 @dataclass
@@ -995,14 +1002,32 @@ def cite_text(
         return []
     refs: list[RawRef] = []
     occupied: list[tuple[int, int]] = []
+    # Exact start positions let only the three section recognizers below
+    # assign decree ownership, without a text-window propagation rule.
+    decree_prefixes = {
+        match.end(): match.start()
+        for match in KORM_RENDELET_PREFIX_RE.finditer(text)
+    }
 
     def free(start: int, end: int) -> bool:
         return all(end <= left or start >= right for left, right in occupied)
 
-    def add(start: int, end: int, target_act: str, targets: list[str]) -> None:
+    def add(
+        start: int,
+        end: int,
+        target_act: str,
+        targets: list[str],
+        outside_prefix: int | None = None,
+    ) -> None:
         if not free(start, end):
             return
-        raw = snippet(text, start, end)
+        if outside_prefix is not None:
+            # Keep the decree name in the raw evidence consumed by
+            # classify_ref, and skip host-Act lookup for this section group.
+            target_act = ""
+            raw = snippet(text, outside_prefix, end)
+        else:
+            raw = snippet(text, start, end)
         for target in targets:
             refs.append(RawRef(site=site, target_act=target_act, target=target, raw=raw, quoted=quoted))
         occupied.append((start, end))
@@ -1030,9 +1055,16 @@ def cite_text(
         window = text[max(0, match.start() - 180) : match.start()]
         target_act = last_act_in(window, current_act, abbrev, inherited)
         if expanded:
-            add(match.start(), match.end(), target_act, expanded)
+            add(
+                match.start(), match.end(), target_act, expanded,
+                outside_prefix=decree_prefixes.get(match.start()),
+            )
         else:
-            add(match.start(), match.end(), target_act, [f"range:{match.group('a')}:{match.group('b')}"])
+            add(
+                match.start(), match.end(), target_act,
+                [f"range:{match.group('a')}:{match.group('b')}"],
+                outside_prefix=decree_prefixes.get(match.start()),
+            )
 
     for match in SEC_AND_RE.finditer(text):
         if not free(match.start(), match.end()):
@@ -1043,7 +1075,10 @@ def cite_text(
         window = text[max(0, match.start() - 180) : match.start()]
         target_act = last_act_in(window, current_act, abbrev, inherited)
         tail, end = section_targets(labels[-1], match.end())
-        add(match.start(), end, target_act, labels[:-1] + tail)
+        add(
+            match.start(), end, target_act, labels[:-1] + tail,
+            outside_prefix=decree_prefixes.get(match.start()),
+        )
 
     for match in SEC_RE.finditer(text):
         if not free(match.start(), match.end()):
@@ -1051,7 +1086,10 @@ def cite_text(
         window = text[max(0, match.start() - 180) : match.start()]
         target_act = last_act_in(window, current_act, abbrev, inherited)
         targets, end = section_targets(match.group("s"), match.end())
-        add(match.start(), end, target_act, targets)
+        add(
+            match.start(), end, target_act, targets,
+            outside_prefix=decree_prefixes.get(match.start()),
+        )
 
     for match in E_SEC_RE.finditer(text):
         if not free(match.start(), match.end()):

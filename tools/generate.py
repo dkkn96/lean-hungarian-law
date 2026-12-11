@@ -26,6 +26,7 @@ from tools.hu_law import (  # noqa: E402
     cite_text,
     classify_heading,
     classify_ref,
+    explode_ranges,
     load_corpus,
     normalize,
     parse_roman,
@@ -207,9 +208,48 @@ def golden() -> None:
             print("FAIL", text)
             print("  got     ", got)
             print("  expected", expected)
+
+    def synthetic_act(key: str, text: str) -> Act:
+        year, roman = key.split("-", 1)
+        return Act(
+            key=key, year=int(year), roman=roman, title="", edition_date="", edition_njt="",
+            amended_by="", njt_url="", path="", provs=build_provisions(read_units(text, False), key, False),
+        )
+
+    # Provide real index collisions, including an interior key for the suffixed range.
+    host = synthetic_act("2099-I", "23. §\n(1) Alfa\na) Alfa\n24. § Alfa\n25. § Alfa\n"
+                                    "63/A. § Alfa\n63/B. § Alfa\n63/C. § Alfa")
+    other = synthetic_act("2099-II", "2. § Alfa")
+    decree_acts = {act.key: act for act in (host, other)}
+    decree_cases = [
+        ("Korm. rendelet 23. § (1) bekezdés a) pontja", False, [("outside", "23/(1)/a")]),
+        ("kOrM.\tRENDELET 63/A . §", False, [("outside", "63/A")]),
+        ("Korm. rendelet 23. és 24. §", False, [("outside", "23"), ("outside", "24")]),
+        ("Korm. rendelet 23-25. §", False, [("outside", "23"), ("outside", "24"), ("outside", "25")]),
+        ("Korm. rendelet 63/A-63/C. §", False, [("outside", "63/A"), ("outside", "63/C")]),
+        ("Korm. rendelet 23. §, a 2099. évi II. törvény 2. §", False, [("outside", "23"), (other.key, "2")]),
+        ("Korm. rendelet 23. § és e törvény 24. §", False, [("outside", "23"), (host.key, "24")]),
+        ("A Korm. rendelethez kapcsolódik e törvény 24. §-a", False, [(host.key, "24")]),
+        ("Korm. rendelet 23. §", True, [("quoted", "23")]),
+    ]
+    for text, quoted, expected in decree_cases:
+        host.refs = cite_text(normalize(text), host.key, "1", "1", {}, quoted, False)
+        explode_ranges([host, other])
+        got = []
+        for ref in host.refs:
+            status, key = classify_ref(ref, decree_acts, {})
+            got.append((ref.target_act if status == "hit" else status, key))
+        if got != expected:
+            failed += 1
+            print("FAIL decree", text)
+            print("  got     ", got)
+            print("  expected", expected)
     if failed:
         raise SystemExit(f"{failed} golden cases failed")
-    print(f"golden ok ({len(cases)} citation cases, {len(heading_cases)} heading cases)")
+    print(
+        f"golden ok ({len(cases)} citation cases, {len(heading_cases)} heading cases, "
+        f"{len(decree_cases)} decree cases)"
+    )
 
 
 def emit(only: set[str] | None) -> None:
