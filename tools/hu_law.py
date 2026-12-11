@@ -71,6 +71,10 @@ NUM_PONT_RE = re.compile(
     r"\s*(?P<a>\d+)\s*(?:-\s*(?P<b>\d+)\s*)?\.\s*pont\w*",
     re.IGNORECASE,
 )
+NUM_PONT_SEQUENCE_RE = re.compile(
+    r"\s*(?P<body>\d+\.?(?:\s*(?:,|és\b|vagy\b)\s*(?:a |az )?\d+\.?)+)\s*pont\w*",
+    re.IGNORECASE,
+)
 ALPONT_RE = re.compile(
     r"\s*(?P<body>[a-z]{2}\)(?:\s*(?:-|és|vagy|,)\s*[a-z]{2}\))*)\s*(?:alpont|pont)\w*",
     re.IGNORECASE,
@@ -309,7 +313,11 @@ def parse_tail(text: str, index: int) -> tuple[list[str], list[str], list[str], 
     if match:
         beks = expand_bekezdes(match.group("body"))
         index = match.end()
-    match = NUM_PONT_RE.match(text, index)
+    numbers = NUM_PONT_SEQUENCE_RE.match(text, index)
+    if numbers:
+        nums = re.findall(r"\d+", numbers.group("body"))
+        index = numbers.end()
+    match = None if numbers else NUM_PONT_RE.match(text, index)
     if match:
         if match.group("b"):
             start, end = int(match.group("a")), int(match.group("b"))
@@ -864,10 +872,10 @@ def body_provs(sec: str, lines: list[str], quoted: bool) -> list[Prov]:
             continue
         if num_m:
             close_child()
-            bek = ""
             pont = ""
             number = num_m.group(1)
-            current = (f"{sec}/n:{number}", "pont", number, [num_m.group(2)])
+            parent = f"{sec}/({bek})" if bek else sec
+            current = (f"{parent}/n:{number}", "pont", number, [num_m.group(2)])
             continue
         if current is not None:
             current[3].append(line)

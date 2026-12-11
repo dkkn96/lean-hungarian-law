@@ -106,6 +106,27 @@ def golden() -> None:
             "a VI. Fejezetben",
             ["fejezet:VI"],
         ),
+        (
+            "2099-I",
+            "6",
+            None,
+            "az 5. § (2) bekezdés 3. pontjának példája",
+            ["5/(2)/n:3"],
+        ),
+        (
+            "2099-I",
+            "6",
+            None,
+            "az 5. § (2) bekezdés 1., 3. és 6. pontjának példája",
+            ["5/(2)/n:1", "5/(2)/n:3", "5/(2)/n:6"],
+        ),
+        (
+            "2099-I",
+            "6",
+            None,
+            "az 5. § 1-3. pontjának példája",
+            ["5/n:1", "5/n:2", "5/n:3"],
+        ),
     ]
     heading_cases = [
         (
@@ -190,6 +211,31 @@ def golden() -> None:
     if [prov.key for prov in annexed] != ["act", "9"]:
         failed += 1
         print("FAIL annex rows became provisions", [prov.key for prov in annexed])
+    numbered = build_provisions(
+        read_units(
+            "5. § Kitalált rendelkezés.\n"
+            "(1) Az első próbalista elemei\n"
+            "1. Első példa.\n"
+            "(2) A második próbalista elemei\n"
+            "1. Másik első példa.\n"
+            "3. Harmadik példa.\n"
+            "6. § Bekezdés nélküli kitalált lista.\n"
+            "1. Új példa.\n",
+            False,
+        ),
+        "2099-I",
+        False,
+    )
+    numbered_parents = {prov.key: prov.parent for prov in numbered if prov.kind == "pont"}
+    expected_parents = {
+        "5/(1)/n:1": "5/(1)",
+        "5/(2)/n:1": "5/(2)",
+        "5/(2)/n:3": "5/(2)",
+        "6/n:1": "6",
+    }
+    if numbered_parents != expected_parents:
+        failed += 1
+        print("FAIL numbered point parents", numbered_parents)
     hits = structural_hits(titled, "fejezet:XI")
     if hits != ["fejezet:XI A FIATALKORÚAKRA VONATKOZÓ RENDELKEZÉSEK"]:
         failed += 1
