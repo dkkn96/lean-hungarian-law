@@ -31,15 +31,15 @@ Two public pipelines were the models:
 | Acts, including the Fundamental Law | 2,048 |
 | Provisions (sections, articles, paragraphs, points, chapters, annexes as one node) | 433,397 |
 | References the parser kept | 247,186 |
-| Resolved to a provision | 215,419 |
+| Resolved to a provision | 215,415 |
 | of which the provision is vacant or only a repeal placeholder | 11,859 |
-| Named provision is not in that Act | 23,342 |
+| Named provision is not in that Act | 23,207 |
 | Named Act is not in the snapshot | 6,339 |
-| Section references introduced by a government decree (outside the Act snapshot) | 166 |
+| References in section groups of a government decree (outside the Act snapshot) | 305 |
 | Structural label that matches more than one provision (set aside) | 35 |
 | Citations inside a quoted treaty text (set aside) | 1,885 |
 
-Lean checks the 245,100 references that are in scope (resolved, vacant, missing provision, missing Act). Each Act's theorem states the unresolved ones exactly. The build fails if that list disagrees with the index. The summary counts the 166 references directly introduced by `Korm. rendelet` under `outside`. It also records 35 ambiguous labels and 1,885 quoted-treaty citations.
+Lean checks the 244,961 references that are in scope (resolved, vacant, missing provision, missing Act). Each Act's theorem states the unresolved ones exactly. The build fails if that list disagrees with the index. The summary counts the 305 references in directly named or coordinated decree sections under `outside`. It also records 35 ambiguous labels and 1,885 quoted-treaty citations.
 
 The generated theorems use `native_decide`: Lean's compiler runs the comparison, and the kernel accepts the result. Kernel `decide`, which reduces the comparison inside the proof, is what `HuLaw/Smoke.lean` uses. On a long citation list the kernel reduction does not fit in one process, so the statute-book theorems use the compiler.
 
