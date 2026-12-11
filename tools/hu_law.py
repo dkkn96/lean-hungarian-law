@@ -162,6 +162,37 @@ KORM_RENDELET_PREFIX_RE = re.compile(
     re.IGNORECASE,
 )
 
+# Tokens in a section's list of paragraph, point and subpoint labels. Ordinary
+# words, instrument names, sentence endings and newlines terminate recognition.
+DECREE_LABEL_TOKEN_RE = re.compile(
+    r"[ \t]+|\(\d+[a-z]?\)|[a-z]{1,2}\)|\d+\.?|[-,]|"
+    r"(?:bekezdés(?:e)?|(?:al)?pont(?:ja)?|és|vagy|illetve|valamint|az?)\b",
+    re.IGNORECASE,
+)
+DECREE_QUALIFIER_RE = re.compile(r"\bszerinti\b", re.IGNORECASE)
+DECREE_NEXT_RE = re.compile(r"[ \t]*,[ \t]*(?:(?:az|a)[ \t]+)?", re.IGNORECASE)
+
+
+def coordinated_decree_sections(text: str, direct: dict[int, int]) -> list[tuple[int, int, str]]:
+    """Spans of two or more consecutive § groups each qualified by 'szerinti'."""
+    spans = []
+    for start in direct:
+        group = []
+        section = SEC_RE.match(text, start)
+        while section:
+            index = section.end()
+            while token := DECREE_LABEL_TOKEN_RE.match(text, index):
+                index = token.end()
+            qualifier = DECREE_QUALIFIER_RE.match(text, index)
+            if not qualifier:
+                break
+            group.append((section.start(), qualifier.end(), section["s"]))
+            separator = DECREE_NEXT_RE.match(text, qualifier.end())
+            section = SEC_RE.match(text, separator.end()) if separator else None
+        if len(group) >= 2:
+            spans.extend(group)
+    return spans
+
 
 @dataclass
 class Prov:
@@ -1009,6 +1040,17 @@ def cite_text(
         for match in KORM_RENDELET_PREFIX_RE.finditer(text)
     }
 
+    decree_sections = coordinated_decree_sections(text, decree_prefixes)
+    for start, _, _ in decree_sections:
+        # For an implied owner, retain the snippet at this section's own offset.
+        decree_prefixes.setdefault(start, start)
+
+    def listed_section(offset: int) -> str | None:
+        for left, right, sec in decree_sections:
+            if left <= offset < right:
+                return sec
+        return None
+
     def free(start: int, end: int) -> bool:
         return all(end <= left or start >= right for left, right in occupied)
 
@@ -1022,8 +1064,7 @@ def cite_text(
         if not free(start, end):
             return
         if outside_prefix is not None:
-            # Keep the decree name in the raw evidence consumed by
-            # classify_ref, and skip host-Act lookup for this section group.
+            # An empty Act key marks a verified external owner. Keep its local citation.
             target_act = ""
             raw = snippet(text, outside_prefix, end)
         else:
@@ -1222,16 +1263,18 @@ def cite_text(
     for match in BEK_RE.finditer(text):
         if not free(match.start(), match.start() + 1):
             continue
-        targets, end = section_targets(section, match.start())
+        listed = listed_section(match.start())
+        targets, end = section_targets(listed or section, match.start())
         if end == match.start():
             continue
-        add(match.start(), end, current_act, targets)
+        add(match.start(), end, "" if listed else current_act, targets)
     for match in PONT_RE.finditer(text):
         if not free(match.start(), match.end()):
             continue
         letters = expand_letters(match.group("body"), 1)
-        prefix = f"{section}/({bek})" if bek else section
-        add(match.start(), match.end(), current_act, [f"{prefix}/{letter}" for letter in letters])
+        listed = listed_section(match.start())
+        prefix = listed or (f"{section}/({bek})" if bek else section)
+        add(match.start(), match.end(), "" if listed else current_act, [f"{prefix}/{letter}" for letter in letters])
     return refs
 
 
@@ -1580,6 +1623,8 @@ def alias_target(keys: dict[str, Prov], target: str) -> str:
 def classify_ref(ref: RawRef, acts: dict[str, Act], shorts: dict[str, dict[str, list[str]]]) -> tuple[str, str]:
     if ref.quoted:
         return ("quoted", ref.target)
+    if ref.target_act == "":  # The section group has an identified external owner.
+        return ("outside", ref.target)
     act = acts.get(ref.target_act)
     if act is None:
         if DEKRET_RE.search(ref.raw):

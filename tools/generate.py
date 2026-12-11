@@ -219,8 +219,9 @@ def golden() -> None:
     # Provide real index collisions, including an interior key for the suffixed range.
     host = synthetic_act("2099-I", "23. §\n(1) Alfa\na) Alfa\n24. § Alfa\n25. § Alfa\n"
                                     "63/A. § Alfa\n63/B. § Alfa\n63/C. § Alfa")
-    other = synthetic_act("2099-II", "2. § Alfa")
-    decree_acts = {act.key: act for act in (host, other)}
+    other = synthetic_act("2099-II", "2. § Alfa\n24. § Beta")
+    ptk = synthetic_act("2013-V", "24. § Gamma")
+    decree_acts = {act.key: act for act in (host, other, ptk)}
     decree_cases = [
         ("Korm. rendelet 23. § (1) bekezdés a) pontja", False, [("outside", "23/(1)/a")]),
         ("kOrM.\tRENDELET 63/A . §", False, [("outside", "63/A")]),
@@ -244,11 +245,45 @@ def golden() -> None:
             print("FAIL decree", text)
             print("  got     ", got)
             print("  expected", expected)
+
+    # Mixed point lists can leave a later paragraph to the bare-paragraph pass.
+    # Its owner and source snippet must still come from the listed decree section.
+    lists = [
+        ("11. § 2-3. pontja szerinti, 12. § (1) bekezdése szerinti, "
+         "13. § (4) bekezdés 2-3. pontja szerinti példa.",
+         ["11/n:2", "11/n:3", "12/(1)", "13/(4)/n:2", "13/(4)/n:3"]),
+        ("11. § (1) bekezdése szerinti, 13. § (4) bekezdés 2-3. pontja, "
+         "4. pont b) alpontja, (5) bekezdés 2-4. pontja és (6) bekezdése szerinti példa.",
+         ["11/(1)", "13/(4)/n:2", "13/(4)/n:3", "13/(5)/n:2", "13/(5)/n:3", "13/(5)/n:4", "13/(6)"]),
+    ]
+    for tail, expected in lists:
+        refs = cite_text(normalize("Korm. rendelet " + tail), host.key, "1", "1", abbrev, False, False)
+        got = [classify_ref(ref, decree_acts, {}) for ref in refs]
+        if got != [("outside", key) for key in expected] or any(
+            "Korm." in ref.raw for ref in refs if not ref.target.startswith("11/")
+        ):
+            failed += 1
+            print("FAIL decree list", tail, got)
+
+    # The second section belongs to the decree only across a complete citation list.
+    stops = [
+        ("alapján dönt a hatóság a kérelem szerinti,", host.key),
+        ("szerinti, a 2099. évi II. törvény", other.key),
+        ("szerinti, Ptk.", ptk.key),
+        ("szerinti.", host.key), ("szerinti;", host.key), (",", host.key),
+    ]
+    for bridge, expected_act in stops:
+        text = f"Korm. rendelet 23. § {bridge} 24. § szerinti példa."
+        refs = cite_text(normalize(text), host.key, "1", "1", abbrev, False, False)
+        got = [(r.target_act, classify_ref(r, decree_acts, {})) for r in refs]
+        if got != [("", ("outside", "23")), (expected_act, ("hit", "24"))]:
+            failed += 1
+            print("FAIL decree list boundary", text, got)
     if failed:
         raise SystemExit(f"{failed} golden cases failed")
     print(
         f"golden ok ({len(cases)} citation cases, {len(heading_cases)} heading cases, "
-        f"{len(decree_cases)} decree cases)"
+        f"{len(decree_cases) + len(lists) + len(stops)} decree cases)"
     )
 
 
