@@ -150,7 +150,8 @@ CIKK_LINE_RE = re.compile(
 HEADING_RE = re.compile(r"^#{1,6}\s+(?P<body>.+?)\s*$")
 BEK_LINE_RE = re.compile(r"^\((\d+[a-z]?)\)\s*(.*)$", re.IGNORECASE)
 EMBEDDED_ARTICLE_LINE_RE = re.compile(
-    r"(?P<cikk>\d+)\.\s*cikk(?:hez)?|article\s+(?P<article>\d+)", re.IGNORECASE,
+    r"(?P<cikk>\d+|[IVXLCDM]+)\.\s*cikk(?:hez)?|article\s+(?P<article>\d+|[IVXLCDM]+)",
+    re.IGNORECASE,
 )
 ALPONT_LINE_RE = re.compile(r"^([a-z]{2})\)\s*(.*)$", re.IGNORECASE)
 PONT_LINE_RE = re.compile(r"^([a-z])\)\s*(.*)$", re.IGNORECASE)
@@ -836,7 +837,7 @@ def structural_provs(state: dict[str, str], parent_act: str) -> list[Prov]:
 def numbered_point_paragraphs(lines: list[str]) -> set[str]:
     """Keep unique paragraph labels, unless the body has its own sequence of article headings."""
     paragraphs: Counter[str] = Counter()
-    first_article: dict[str, str] = {}
+    first_article: dict[str, int] = {}
     for line in lines:
         stripped = line.strip()
         paragraph = BEK_LINE_RE.match(stripped)
@@ -846,8 +847,9 @@ def numbered_point_paragraphs(lines: list[str]) -> set[str]:
         article = EMBEDDED_ARTICLE_LINE_RE.fullmatch(stripped)
         if article:
             style = article.lastgroup
-            number = article[style].lstrip("0")
-            if first_article.setdefault(style, number) != number:
+            label = article[style]
+            number = int(label) if label.isdecimal() else parse_roman(label)
+            if number is not None and first_article.setdefault(style, number) != number:
                 return set()
     return {label for label, count in paragraphs.items() if count == 1}
 

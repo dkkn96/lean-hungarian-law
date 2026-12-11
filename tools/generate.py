@@ -299,6 +299,8 @@ def golden() -> None:
         ("7. § A kitalált egyezmény hivatalos fordítása.\n(1) Próba.\n9. Példa.", ["7/n:9"]),
         ("7. § (1) Próba.\nArticle 1\nARTICLE 2\n9. Példa.", ["7/n:9"]),
         ("7. § (1) Próba.\n1. Cikk\n2. Cikk\n9. Példa.", ["7/n:9"]),
+        ("7. § (1) Próba.\nI. Cikk\nII. Cikk\n9. Példa.", ["7/n:9"]),
+        ("7. § (1) Próba.\nI. Cikk\n1. Cikk\n9. Példa.", ["7/(1)/n:9"]),
         ("7. § (1) Próba.\n1. Cikkhez\n2. Cikkhez\n9. Példa.", ["7/n:9"]),
         ("7. § (1) Próba.\n1. Cikk\nArticle 1\n1. Cikk\n9. Példa.", ["7/(1)/n:9"]),
         ("7. § (1) Próba.\n1. Cikk\nArticle 2\n9. Példa.", ["7/(1)/n:9"]),
