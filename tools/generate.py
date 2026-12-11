@@ -258,7 +258,11 @@ def golden() -> None:
             "1. Belső példa.\n"
             "5/A. § (1a) Kitalált lista.\n"
             "3. [Megjegyzés]\n"
-            "20. Másik példa.\n",
+            "20. Másik példa.\n"
+            "6. CÍM\n"
+            "PRÓBACÍM\n"
+            "2099. évi I. törvény\n"
+            "8. Cím a példa kedvéért.\n",
             False,
         ),
         "2099-I",
@@ -278,10 +282,33 @@ def golden() -> None:
         "6/(1)/n:1": "6/(1)",
         "5/A/(1a)/n:3": "5/A/(1a)",
         "5/A/(1a)/n:20": "5/A/(1a)",
+        "5/A/n:6": "5/A",
+        "5/A/n:2099": "5/A",
+        "5/A/(1a)/n:8": "5/A/(1a)",
     }
     if point_parents != expected_parents:
         failed += 1
         print("FAIL point parents", point_parents)
+    numbering_cases = [
+        (
+            "7. § (1) Próba.\n9. Első példa.\n(4) Próba.\n9. Másik példa.\n(4) Ismétlés.\n9. Utolsó példa.",
+            ["7/(1)/n:9", "7/n:9"],
+        ),
+        ("7. § A kitalált egyezmény hivatalos fordítása.\n(1) Próba.\n9. Példa.", ["7/n:9"]),
+        ("7. § (1) Próba.\nArticle 1\nARTICLE 2\n9. Példa.", ["7/n:9"]),
+        ("7. § (1) Próba.\n1. Cikk\n2. Cikk\n9. Példa.", ["7/n:9"]),
+        ("7. § (1) Próba.\n1. Cikkhez\n2. Cikkhez\n9. Példa.", ["7/n:9"]),
+        ("7. § (1) Próba.\n1. Cikk\nArticle 1\n1. Cikk\n9. Példa.", ["7/(1)/n:9"]),
+        ("7. § (1) Próba.\n1. Cikk\nArticle 2\n9. Példa.", ["7/(1)/n:9"]),
+        ("7. § (1) Próba.\nArticle 1\nArticle 2 applies here.\n9. Példa.", ["7/(1)/n:9"]),
+        ("A) cikk (1) Próba.\n9. Példa.", ["cikk:A)/n:9"]),
+    ]
+    for text, expected in numbering_cases:
+        provs = build_provisions(read_units(text, False), "2099-I", False)
+        got = [prov.key for prov in provs if prov.kind == "pont" and prov.label == "9"]
+        if got != expected:
+            failed += 1
+            print("FAIL numbered point scope", got, "expected", expected)
     numbered_act = Act(
         key="2099-I", title="", year=2099, roman="I", edition_date="", edition_njt="",
         amended_by="", njt_url="", path="", provs=numbered,
@@ -320,7 +347,10 @@ def golden() -> None:
             print("  expected", expected)
     if failed:
         raise SystemExit(f"{failed} golden cases failed")
-    print(f"golden ok ({len(cases)} citation cases, {len(resolution_cases)} resolution cases, {len(heading_cases)} heading cases)")
+    print(
+        f"golden ok ({len(cases)} citation cases, {len(resolution_cases)} resolution cases, "
+        f"{len(numbering_cases)} numbering cases, {len(heading_cases)} heading cases)"
+    )
 
 
 def emit(only: set[str] | None) -> None:

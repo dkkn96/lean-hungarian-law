@@ -8,6 +8,7 @@ and citation targets. Statutory prose is not written out.
 from __future__ import annotations
 
 import re
+from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -148,9 +149,13 @@ CIKK_LINE_RE = re.compile(
 )
 HEADING_RE = re.compile(r"^#{1,6}\s+(?P<body>.+?)\s*$")
 BEK_LINE_RE = re.compile(r"^\((\d+[a-z]?)\)\s*(.*)$", re.IGNORECASE)
+EMBEDDED_ARTICLE_LINE_RE = re.compile(
+    r"(?P<cikk>\d+)\.\s*cikk(?:hez)?|article\s+(?P<article>\d+)", re.IGNORECASE,
+)
 ALPONT_LINE_RE = re.compile(r"^([a-z]{2})\)\s*(.*)$", re.IGNORECASE)
 PONT_LINE_RE = re.compile(r"^([a-z])\)\s*(.*)$", re.IGNORECASE)
 NUM_LINE_RE = re.compile(r"^(\d+)\.\s+(\S.*)$")
+NUMBERED_TITLE_OR_YEAR_RE = re.compile(r"\d+\.\s+cím$|\d{4}\.\s+évi\b", re.IGNORECASE)
 ZARO_LINE_RE = re.compile(r"^(\d+)\.\s*$")
 TITLE_RE = re.compile(r"^\s*\[([^\]]*)\]\s*(.*)$")
 NOTE_RE = re.compile(r"\[[^\]]*\]", re.DOTALL)
@@ -826,13 +831,33 @@ def structural_provs(state: dict[str, str], parent_act: str) -> list[Prov]:
     return provs
 
 
-def body_provs(sec: str, lines: list[str], quoted: bool) -> list[Prov]:
+def numbered_point_paragraphs(lines: list[str]) -> set[str]:
+    """Keep unique paragraph labels, unless the body has its own sequence of article headings."""
+    paragraphs: Counter[str] = Counter()
+    first_article: dict[str, str] = {}
+    for line in lines:
+        stripped = line.strip()
+        paragraph = BEK_LINE_RE.match(stripped)
+        if paragraph:
+            paragraphs[paragraph.group(1).lower()] += 1
+            continue
+        article = EMBEDDED_ARTICLE_LINE_RE.fullmatch(stripped)
+        if article:
+            style = article.lastgroup
+            number = article[style].lstrip("0")
+            if first_article.setdefault(style, number) != number:
+                return set()
+    return {label for label, count in paragraphs.items() if count == 1}
+
+
+def body_provs(sec: str, lines: list[str], quoted: bool) -> tuple[list[Prov], str]:
     intro: list[str] = []
     children: list[tuple[str, str, str, list[str]]] = []
     current: tuple[str, str, str, list[str]] | None = None
     bek = ""
     pont = ""
     numbered_parent = sec
+    unique_paragraphs = numbered_point_paragraphs(lines) if not quoted and parse_sec_label(sec) is not None else set()
 
     def close_child() -> None:
         nonlocal current
@@ -856,8 +881,9 @@ def body_provs(sec: str, lines: list[str], quoted: bool) -> list[Prov]:
             close_child()
             bek = bek_m.group(1)
             pont = ""
-            numbered_parent = f"{sec}/({bek})"
-            current = (numbered_parent, "bekezdes", bek, [bek_m.group(2)])
+            paragraph_key = f"{sec}/({bek})"
+            numbered_parent = paragraph_key if bek.lower() in unique_paragraphs else sec
+            current = (paragraph_key, "bekezdes", bek, [bek_m.group(2)])
             continue
         if al_m and pont:
             close_child()
@@ -878,7 +904,8 @@ def body_provs(sec: str, lines: list[str], quoted: bool) -> list[Prov]:
             bek = ""
             pont = ""
             number = num_m.group(1)
-            current = (f"{numbered_parent}/n:{number}", "pont", number, [num_m.group(2)])
+            parent = sec if NUMBERED_TITLE_OR_YEAR_RE.match(stripped) else numbered_parent
+            current = (f"{parent}/n:{number}", "pont", number, [num_m.group(2)])
             continue
         if current is not None:
             current[3].append(line)
