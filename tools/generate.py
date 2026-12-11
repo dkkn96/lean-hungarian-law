@@ -243,8 +243,13 @@ def golden() -> None:
         read_units(
             "5. § Kitalált rendelkezés.\n"
             "(1) Az első próbalista elemei\n"
+            "a) Betűs példa a számok előtt.\n"
             "1. Első példa.\n"
+            "a) Betűs példa két szám között.\n"
+            "aa) További példa.\n"
+            "2. Második példa.\n"
             "(2) A második próbalista elemei\n"
+            "a) Új bekezdés betűs példája.\n"
             "1. Másik első példa.\n"
             "3. Harmadik példa.\n"
             "6. § Bekezdés nélküli kitalált lista.\n"
@@ -259,9 +264,14 @@ def golden() -> None:
         "2099-I",
         False,
     )
-    numbered_parents = {prov.key: prov.parent for prov in numbered if prov.kind == "pont"}
+    point_parents = {prov.key: prov.parent for prov in numbered if prov.kind in {"pont", "alpont"}}
     expected_parents = {
+        "5/(1)/a": "5/(1)",
         "5/(1)/n:1": "5/(1)",
+        "5/a": "5",
+        "5/a/aa": "5/a",
+        "5/(1)/n:2": "5/(1)",
+        "5/(2)/a": "5/(2)",
         "5/(2)/n:1": "5/(2)",
         "5/(2)/n:3": "5/(2)",
         "6/n:1": "6",
@@ -269,9 +279,9 @@ def golden() -> None:
         "5/A/(1a)/n:3": "5/A/(1a)",
         "5/A/(1a)/n:20": "5/A/(1a)",
     }
-    if numbered_parents != expected_parents:
+    if point_parents != expected_parents:
         failed += 1
-        print("FAIL numbered point parents", numbered_parents)
+        print("FAIL point parents", point_parents)
     numbered_act = Act(
         key="2099-I", title="", year=2099, roman="I", edition_date="", edition_njt="",
         amended_by="", njt_url="", path="", provs=numbered,

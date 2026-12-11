@@ -832,6 +832,7 @@ def body_provs(sec: str, lines: list[str], quoted: bool) -> list[Prov]:
     current: tuple[str, str, str, list[str]] | None = None
     bek = ""
     pont = ""
+    numbered_parent = sec
 
     def close_child() -> None:
         nonlocal current
@@ -855,7 +856,8 @@ def body_provs(sec: str, lines: list[str], quoted: bool) -> list[Prov]:
             close_child()
             bek = bek_m.group(1)
             pont = ""
-            current = (f"{sec}/({bek})", "bekezdes", bek, [bek_m.group(2)])
+            numbered_parent = f"{sec}/({bek})"
+            current = (numbered_parent, "bekezdes", bek, [bek_m.group(2)])
             continue
         if al_m and pont:
             close_child()
@@ -872,10 +874,11 @@ def body_provs(sec: str, lines: list[str], quoted: bool) -> list[Prov]:
             continue
         if num_m:
             close_child()
+            # Keep the existing section-level keys for letters after a number.
+            bek = ""
             pont = ""
             number = num_m.group(1)
-            parent = f"{sec}/({bek})" if bek else sec
-            current = (f"{parent}/n:{number}", "pont", number, [num_m.group(2)])
+            current = (f"{numbered_parent}/n:{number}", "pont", number, [num_m.group(2)])
             continue
         if current is not None:
             current[3].append(line)
