@@ -248,7 +248,12 @@ def golden() -> None:
             "1. Másik első példa.\n"
             "3. Harmadik példa.\n"
             "6. § Bekezdés nélküli kitalált lista.\n"
-            "1. Új példa.\n",
+            "1. Új példa.\n"
+            "(1) Kitalált bekezdés.\n"
+            "1. Belső példa.\n"
+            "5/A. § (1a) Kitalált lista.\n"
+            "3. [Megjegyzés]\n"
+            "20. Másik példa.\n",
             False,
         ),
         "2099-I",
@@ -260,10 +265,32 @@ def golden() -> None:
         "5/(2)/n:1": "5/(2)",
         "5/(2)/n:3": "5/(2)",
         "6/n:1": "6",
+        "6/(1)/n:1": "6/(1)",
+        "5/A/(1a)/n:3": "5/A/(1a)",
+        "5/A/(1a)/n:20": "5/A/(1a)",
     }
     if numbered_parents != expected_parents:
         failed += 1
         print("FAIL numbered point parents", numbered_parents)
+    numbered_act = Act(
+        key="2099-I", title="", year=2099, roman="I", edition_date="", edition_njt="",
+        amended_by="", njt_url="", path="", provs=numbered,
+    )
+    resolution_cases = [
+        ("2099-I", "5. § 3. pontja", ("hit", "5/(2)/n:3")),
+        ("2099-I", "5. § 1. pontja", ("ambiguous", "5/n:1")),
+        ("2099-I", "6. § 1. pontja", ("hit", "6/n:1")),
+        ("2099-I", "5. § (1) bekezdés 3. pontja", ("miss_prov", "5/(1)/n:3")),
+        ("2099-I", "5. § 20. pontja", ("miss_prov", "5/n:20")),
+        ("2099-I", "5/A. § 2. pontja", ("miss_prov", "5/A/n:2")),
+        ("2099-II", "Mintatv. 5/A. § 3. pontja", ("hit_vacant", "5/A/(1a)/n:3")),
+    ]
+    for host, text, expected in resolution_cases:
+        refs = cite_text(text, host, "9", "9", {"Mintatv": numbered_act.key}, False, False)
+        got = [classify_ref(ref, {numbered_act.key: numbered_act}, {}) for ref in refs]
+        if got != [expected]:
+            failed += 1
+            print("FAIL numbered point resolution", text, got, "expected", expected)
     hits = structural_hits(titled, "fejezet:XI")
     if hits != ["fejezet:XI A FIATALKORÚAKRA VONATKOZÓ RENDELKEZÉSEK"]:
         failed += 1
@@ -283,7 +310,7 @@ def golden() -> None:
             print("  expected", expected)
     if failed:
         raise SystemExit(f"{failed} golden cases failed")
-    print(f"golden ok ({len(cases)} citation cases, {len(heading_cases)} heading cases)")
+    print(f"golden ok ({len(cases)} citation cases, {len(resolution_cases)} resolution cases, {len(heading_cases)} heading cases)")
 
 
 def emit(only: set[str] | None) -> None:

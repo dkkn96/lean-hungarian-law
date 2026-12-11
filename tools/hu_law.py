@@ -1569,16 +1569,25 @@ def classify_ref(ref: RawRef, acts: dict[str, Act], shorts: dict[str, dict[str, 
     if target in keys:
         vacant = keys[target].vacant
         return ("hit_vacant" if vacant else "hit", target)
-    # A heading key is `fejezet:XI` plus an optional short title.
-    # A citation names the number only. Several books may reuse Fejezet I.
-    if structural_head(target).split(":", 1)[0] in {"fejezet", "alcim", "cim", "konyv", "resz", "part", "melleklet"}:
+    section, _, number = target.partition("/n:")
+    if number.isdigit() and section in keys and keys[section].kind == "szakasz":
+        # A short citation can omit the paragraph that contains the numbered point.
+        options = [
+            prov.key for prov in act.provs
+            if prov.kind == "pont" and prov.label == number
+            and keys[prov.parent].kind == "bekezdes" and keys[prov.parent].parent == section
+        ]
+    elif structural_head(target).split(":", 1)[0] in {"fejezet", "alcim", "cim", "konyv", "resz", "part", "melleklet"}:
+        # A heading key is `fejezet:XI` plus an optional short title.
+        # A citation names the number only. Several books may reuse Fejezet I.
         options = structural_hits(act.provs, target)
-        if len(options) == 1:
-            chosen = options[0]
-            return ("hit_vacant" if keys[chosen].vacant else "hit", chosen)
-        if len(options) > 1:
-            return ("ambiguous", target)
+    else:
         return ("miss_prov", target)
+    if len(options) == 1:
+        chosen = options[0]
+        return ("hit_vacant" if keys[chosen].vacant else "hit", chosen)
+    if len(options) > 1:
+        return ("ambiguous", target)
     return ("miss_prov", target)
 
 
