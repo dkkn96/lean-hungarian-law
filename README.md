@@ -8,6 +8,23 @@ The check answers one question. Does this citation name a provision that is in t
 
 The public source is <https://github.com/szilagyipal/lean-hungarian-law>.
 
+## Reproduce the numbered-point review
+
+This integration branch combines the numbered-point, chapter-heading and decree-reference changes with support for mixed point lists and the official short name `Avt.`. Its generated files use the snapshot in `REPRODUCE.md`. The two ownership changes can be reviewed separately upstream. [Numbered points](https://github.com/szilagyipal/lean-hungarian-law/pull/2) · [Chapter headings](https://github.com/szilagyipal/lean-hungarian-law/pull/3) · [Decree references](https://github.com/szilagyipal/lean-hungarian-law/pull/4)
+
+With the pinned input available locally, run:
+
+```sh
+python3 tools/generate.py golden
+python3 tools/check_reference_owners.py
+python3 tools/generate.py emit
+python3 tools/check_keys.py
+git diff --exit-code -- HuLaw HuLaw.lean results data
+sh tools/build-sequential.sh
+```
+
+The snapshot test checks all 28 point references in § 76 of Act `2017-CL` and 14 control references in § 74/A against the indexed targets in Act `2017-CLIII`. It also checks all 19 selected points in three provisions that cite Government Decree 179/2023. Those references fall outside the Acts-only index.
+
 ## Röviden, magyarul
 
 Ez a tároló a magyar törvények **szerkezetét** írja le Lean 4-ben: minden rendelkezésnek van azonosítója, és a felismert hivatkozásokról Lean ellenőrzi, hogy a megnevezett rendelkezés szerepel-e a pillanatképben. A szöveg nincs a tárolóban. A nyilvános tároló: <https://github.com/szilagyipal/lean-hungarian-law>. Nem állítjuk, hogy egy rendelkezés mit jelent, kire vonatkozik, vagy hogy hatályos-e egy későbbi napon. A számok a lexifina/hungary-law `b98b5f0` commitjából készültek, amely a Nemzeti Jogszabálytár egységes szerkezetű szövegére hivatkozik. A NJT felhasználási feltételei a szöveg tömeges letöltését és adatbázis építését nem engedik, ezért innen a szöveget nem másoltuk.
@@ -30,15 +47,16 @@ Two public pipelines were the models:
 |---|---:|
 | Acts, including the Fundamental Law | 2,048 |
 | Provisions (sections, articles, paragraphs, points, chapters, annexes as one node) | 434,187 |
-| References the parser kept | 247,707 |
-| Resolved to a provision | 216,478 |
-| of which the provision is vacant or only a repeal placeholder | 11,834 |
-| Named provision is not in that Act | 22,957 |
-| Named Act is not in the snapshot | 6,352 |
+| References the parser kept | 248,882 |
+| Resolved to a provision | 216,925 |
+| of which the provision is vacant or only a repeal placeholder | 11,811 |
+| Named provision is not in that Act | 23,346 |
+| Named Act is not in the snapshot | 6,355 |
+| References in section groups of a government decree (outside the Act snapshot) | 336 |
 | Structural label that matches more than one provision (set aside) | 35 |
 | Citations inside a quoted treaty text (set aside) | 1,885 |
 
-Lean checks the 245,787 references that are in scope (resolved, vacant, missing provision, missing Act). Each Act's theorem states the unresolved ones exactly. The build fails if that list disagrees with the index. The 35 ambiguous labels and the 1,885 quoted-treaty citations are counted in `results/summary.json` and are not faults in those theorems.
+Lean checks the 246,626 references that are in scope (resolved, vacant, missing provision, missing Act). Each Act's theorem states the unresolved ones exactly. The build fails if that list disagrees with the index. The summary also counts 336 references to government decrees, 35 ambiguous labels and 1,885 citations in quoted treaty text.
 
 The generated theorems use `native_decide`: Lean's compiler runs the comparison, and the kernel accepts the result. Kernel `decide`, which reduces the comparison inside the proof, is what `HuLaw/Smoke.lean` uses. On a long citation list the kernel reduction does not fit in one process, so the statute-book theorems use the compiler.
 
@@ -92,7 +110,7 @@ The code in this repository (the parser, the Lean checker, the docs) is under th
 
 `CORRECTIONS.md` records what was read. The short version: the citations that looked, on the pilot Acts, like holes in the current text were either a repealed Act that the snapshot does not contain (1987. évi XI. törvény, cited from Jat. 34. §; 1949. évi XX. törvény, cited from the Fundamental Law's closing provisions; 1952. évi III. törvény, cited from Pp. 630) or a same-Act citation the first parser had given to the wrong Act (Btk. 83. § (1) cites Btk. 82. § (2), which is there).
 
-No defect in the live wording is reported from this pass. The unresolved file is the list a later reader can sample. In the pinned Tpvt. edition, 43/G. § (2) b) cites point 10 of 63. § (8). That reference now resolves to `63/(8)/n:10`. A separate group of unresolved references remains at 34/A. §, where the parser assigns several chapter citations to 2019. évi CVII. törvény.
+No defect in the live wording is reported from this pass. The unresolved file is the list a later reader can sample. In the pinned Tpvt. edition, 43/G. § (2) b) cites point 10 of 63. § (8). That reference now resolves to `63/(8)/n:10`. At § 34/A(a), the two chapters belong to the former Criminal Code, which is absent from the snapshot. All nine chapters cited in § 34/A(b) resolve in the current Criminal Code.
 
 The person to read them first is Pál Szilágyi, who this library is for. The Ministry of Justice is the body that can amend an Act, and it should be told only after a person has confirmed that a miss survives the statute as published and that someone would be treated differently because of it. This pass does not make that report.
 

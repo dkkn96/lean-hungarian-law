@@ -23,9 +23,11 @@ from tools.hu_law import (  # noqa: E402
     apply_headings,
     build_provisions,
     cap_text,
+    cite_act,
     cite_text,
     classify_heading,
     classify_ref,
+    explode_ranges,
     load_corpus,
     normalize,
     parse_roman,
@@ -156,6 +158,40 @@ def golden() -> None:
             ["5/n:1", "5/n:2", "5/n:3"],
         ),
     ]
+    # Synthetic tails on one paragraph. A rejected tail leaves the paragraph citation intact.
+    point_list_cases = [
+        ("2–4., 7. és a 9–10. pontja", [2, 3, 4, 7, 9, 10]),
+        ("1 vagy az 5–7. pontja", [1, 5, 6, 7]),
+        ("2–33., 8–5. pontja", [2, 33, 8, 5]),
+        ("1, 3–5 pontot", []),
+        ("1,5–2,5 pontot", []),
+        ("1., 3– és 8. pontja", []),
+        ("1., 2024-06-03. pontja", []),
+        ("1., +3–5. pontja", []),
+        ("1., -3–5. pontja", []),
+    ]
+    for tail, points in point_list_cases:
+        expected = [f"5/(2)/n:{number}" for number in points] or ["5/(2)"]
+        cases.append(("2099-I", "6", None, f"5. § (2) bekezdés {tail}", expected))
+    # Invented examples. Each point has a parent that names a different Act.
+    host, parent, named = "2099-I", "2098-II", "2097-III"
+    act_name = "a 2097. évi III. törvény"
+    parallel = act_name + " IV. Fejezetében foglalt régi minta, "
+    actions = act_name + " szerinti ellenőrzött mintával végzett mérés, műhelyben végzett adatgyűjtés, "
+    remote = act_name + " alapján végzett előzetes vizsgálat eredményét figyelembe véve "
+    chapter_cases = [
+        (parallel + "V. Fejezetében foglalt új minta", [named, named]),
+        (actions + "VI–VIII. Fejezetében foglalt minta", [named] * 3),
+        (remote + "a bevezető részben megjelölt törvény VI. Fejezetében foglalt minta", [parent]),
+        (actions + "a bevezető részben megjelölt törvény VI. Fejezetében foglalt minta", [parent]),
+        (actions + "VI. Fejezetben foglalt minta", [parent]),
+        (parallel + "V. Fejezetében foglalt új adat", [named, parent]),
+        (parallel + "e törvény V. Fejezetében foglalt új minta", [named, host]),
+        (parallel + "a Ptk. V. Fejezetében foglalt új minta", [named, abbrev["Ptk"]]),
+        (actions + "a 8. § alapján a VI. Fejezetében foglalt minta", [parent]),
+        (actions.rstrip(", ") + ". A VI. Fejezetében foglalt minta", [parent]),
+        (actions.rstrip(", ") + "; a VI. Fejezetében foglalt minta", [parent]),
+    ]
     heading_cases = [
         (
             "Addig is tehát, mig a háború törvényeiről kimeritőbb törvénykönyv lesz alkotható, a magas szerződő Felek helyénvalónak tartják megállapítani ezt.",
@@ -184,6 +220,12 @@ def golden() -> None:
         ("2001. évi XC. törvény módosítása", "aside"),
     ]
     failed = 0
+    for text, expected in chapter_cases:
+        refs = cite_text(normalize(text), host, "9/a", "9", abbrev, False, False, inherited=parent)
+        got = [ref.target_act for ref in refs if ref.target.startswith("fejezet:")]
+        if got != expected:
+            failed += 1
+            print("FAIL chapter owners", text, got, "expected", expected)
     for text, kind in heading_cases:
         got = classify_heading(normalize(text))[0]
         if got != kind:
@@ -349,11 +391,111 @@ def golden() -> None:
             print("FAIL", text)
             print("  got     ", got)
             print("  expected", expected)
+    def synthetic_act(key: str, text: str) -> Act:
+        year, roman = key.split("-", 1)
+        return Act(
+            key=key, year=int(year), roman=roman, title="", edition_date="", edition_njt="",
+            amended_by="", njt_url="", path="", provs=build_provisions(read_units(text, False), key, False),
+        )
+
+    # Provide real index collisions, including an interior key for the suffixed range.
+    host = synthetic_act("2099-I", "23. §\n(1) Alfa\na) Alfa\n24. § Alfa\n25. § Alfa\n"
+                                    "63/A. § Alfa\n63/B. § Alfa\n63/C. § Alfa")
+    other = synthetic_act("2099-II", "2. § Alfa\n24. § Beta")
+    ptk = synthetic_act("2013-V", "24. § Gamma")
+    decree_acts = {act.key: act for act in (host, other, ptk)}
+    decree_cases = [
+        ("Korm. rendelet 23. § (1) bekezdés a) pontja", False, [("outside", "23/(1)/a")]),
+        ("kOrM.\tRENDELET 63/A . §", False, [("outside", "63/A")]),
+        ("Korm. rendelet 23. és 24. §", False, [("outside", "23"), ("outside", "24")]),
+        ("Korm. rendelet 23-25. §", False, [("outside", "23"), ("outside", "24"), ("outside", "25")]),
+        ("Korm. rendelet 63/A-63/C. §", False, [("outside", "63/A"), ("outside", "63/C")]),
+        ("Korm. rendelet 23. §, a 2099. évi II. törvény 2. §", False, [("outside", "23"), (other.key, "2")]),
+        ("Korm. rendelet 23. § és e törvény 24. §", False, [("outside", "23"), (host.key, "24")]),
+        ("A Korm. rendelethez kapcsolódik e törvény 24. §-a", False, [(host.key, "24")]),
+        ("Korm. rendelet 23. §", True, [("quoted", "23")]),
+    ]
+    for text, quoted, expected in decree_cases:
+        host.refs = cite_text(normalize(text), host.key, "1", "1", {}, quoted, False)
+        explode_ranges([host, other])
+        got = []
+        for ref in host.refs:
+            status, key = classify_ref(ref, decree_acts, {})
+            got.append((ref.target_act if status == "hit" else status, key))
+        if got != expected:
+            failed += 1
+            print("FAIL decree", text)
+            print("  got     ", got)
+            print("  expected", expected)
+
+    # Mixed point lists can leave a later paragraph to the bare-paragraph pass.
+    # Its owner and source snippet must still come from the listed decree section.
+    lists = [
+        ("11. § 2-3. pontja szerinti, 12. § (1) bekezdése szerinti, "
+         "13. § (4) bekezdés 2-3. pontja szerinti példa.",
+         ["11/n:2", "11/n:3", "12/(1)", "13/(4)/n:2", "13/(4)/n:3"]),
+        ("11. § (1) bekezdése szerinti, 13. § (4) bekezdés 2-3. pontja, "
+         "4. pont b) alpontja, (5) bekezdés 2-4. pontja és (6) bekezdése szerinti példa.",
+         ["11/(1)", "13/(4)/n:2", "13/(4)/n:3", "13/(5)/n:2", "13/(5)/n:3", "13/(5)/n:4", "13/(6)"]),
+    ]
+    for tail, expected in lists:
+        refs = cite_text(normalize("Korm. rendelet " + tail), host.key, "1", "1", abbrev, False, False)
+        got = [classify_ref(ref, decree_acts, {}) for ref in refs]
+        if got != [("outside", key) for key in expected] or any(
+            "Korm." in ref.raw for ref in refs if not ref.target.startswith("11/")
+        ):
+            failed += 1
+            print("FAIL decree list", tail, got)
+
+    # The second section belongs to the decree only across a complete citation list.
+    stops = [
+        ("alapján dönt a hatóság a kérelem szerinti,", host.key),
+        ("szerinti, a 2099. évi II. törvény", other.key),
+        ("szerinti, Ptk.", ptk.key),
+        ("szerinti.", host.key), ("szerinti;", host.key), (",", host.key),
+    ]
+    for bridge, expected_act in stops:
+        text = f"Korm. rendelet 23. § {bridge} 24. § szerinti példa."
+        refs = cite_text(normalize(text), host.key, "1", "1", abbrev, False, False)
+        got = [(r.target_act, classify_ref(r, decree_acts, {})) for r in refs]
+        if got != [("", ("outside", "23")), (expected_act, ("hit", "24"))]:
+            failed += 1
+            print("FAIL decree list boundary", text, got)
+
+    # Only the name immediately before a section number supplies this owner.
+    avt_cases = [
+        ("Avt. 29. § (1) bekezdés", {}, [("2017-CLIII", "29/(1)")]),
+        ("Avt. 4–6. §", {}, [("2017-CLIII", str(n)) for n in (4, 5, 6)]),
+        ("Avt. 4. és 6. §", {}, [("2017-CLIII", "4"), ("2017-CLIII", "6")]),
+        ("Rövid név: Avt.", {}, []),
+        ("a kitalált törvény (a továbbiakban: Avt.) 17. §", {}, [("2099-I", "17")]),
+        ("az Avt. szerint alkalmazandó 17. §", {}, [("2099-I", "17")]),
+        ("Mavt. 29. §", {}, [("2099-I", "29")]),
+        ("Avt. 29. §", {"Avt": "2099-II"}, [("2099-II", "29")]),
+    ]
+    for text, names, expected in avt_cases:
+        refs = cite_text(normalize(text), "2099-I", "1", "1", names, False, False)
+        got = [(r.target_act, r.target) for r in refs]
+        if got != expected:
+            failed += 1
+            print("FAIL Avt citation", text, got, expected)
+
+    text = "1. § A 2099. évi II. törvény (a továbbiakban: Avt.).\n2. § Az Avt. 29. §-a."
+    host = Act(key="2099-I", title="", year=2099, roman="I", edition_date="", edition_njt="",
+               amended_by="", njt_url="", path="", provs=build_provisions(read_units(text, False), "2099-I", False))
+    # With a conflict in this Act, the official fallback must remain inactive.
+    cite_act(host, {})
+    local_refs = [r for r in host.refs if r.site == "2" and r.target == "29"]
+    if len(local_refs) != 1 or local_refs[0].target_act == "2017-CLIII":
+        failed += 1
+        print("FAIL local declaration did not suppress the official short name")
     if failed:
         raise SystemExit(f"{failed} golden cases failed")
     print(
         f"golden ok ({len(cases)} citation cases, {len(resolution_cases)} resolution cases, "
-        f"{len(numbering_cases)} numbering cases, {len(heading_cases)} heading cases)"
+        f"{len(numbering_cases)} numbering cases, {len(chapter_cases)} chapter cases, "
+        f"{len(heading_cases)} heading cases, {len(decree_cases) + len(lists) + len(stops)} decree cases, "
+        f"{len(avt_cases) + 1} Avt cases)"
     )
 
 
