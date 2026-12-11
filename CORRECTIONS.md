@@ -30,6 +30,14 @@ The guide this project follows says that a reference which looks dead is often o
 
 12. **An annex printed after the last § of a file was read as headings.** 64 section files print `## Melléklet …` and the annex below it, in the file of the last section. Each row of that annex was a heading candidate, so definition rows, table cells and the Parts and Chapters of an annexed agreement became keys. The lines after such a heading are now set aside until the next § or cikk line, as the inside of a `melleklet-N.md` file is. 32 provisions went. 7 citations that had landed on a heading inside such an annex now miss: 5 in the 2003. évi CX. törvény (`a melléklet II. része`), 1 in the 2005. évi CVII. törvény and 1 in the 2010. évi XLI. törvény.
 
+## Avt. in references to tax enforcement proceedings
+
+Act `2017-CLIII` designates `Avt.` as its short name for use in other legislation in § 132. Act `2017-CL`, § 74/A(1), also defines it immediately after the year and number of the tax enforcement Act. In contrast, Act `2013-XXXVII`, § 27(3), introduces the same short name after the title alone. The parser inferred the host Act for this last declaration and dropped the abbreviation on merging the conflicting targets. [Official short name, § 132](https://github.com/lexifina/hungary-law/blob/b98b5f0ff1ffe560ff4118562596db1bd5062677/torvenyek/2017/2017-evi-cliii-torveny/132-paragrafus.md) · [Numbered declaration, § 74/A](https://github.com/lexifina/hungary-law/blob/b98b5f0ff1ffe560ff4118562596db1bd5062677/torvenyek/2017/2017-evi-cl-torveny-art/74-a-paragrafus.md) · [Title-only declaration, § 27](https://github.com/lexifina/hungary-law/blob/b98b5f0ff1ffe560ff4118562596db1bd5062677/torvenyek/2013/2013-evi-xxxvii-torveny/27-paragrafus.md)
+
+In Act `2017-CL`, both § 76(2) and § 76(2a) refer to § 29(1) of `2017-CLIII`. Each list names point 6 and points 9–21. This branch's citation grammar emits the paragraph-level target for each list. The individual numbered points are present in the source snapshot. [Source provision, § 76](https://github.com/lexifina/hungary-law/blob/b98b5f0ff1ffe560ff4118562596db1bd5062677/torvenyek/2017/2017-evi-cl-torveny-art/76-paragrafus.md) · [Target provision, § 29](https://github.com/lexifina/hungary-law/blob/b98b5f0ff1ffe560ff4118562596db1bd5062677/torvenyek/2017/2017-evi-cliii-torveny/29-paragrafus.md)
+
+Across six source provisions, 29 emitted references now name the tax enforcement Act. Three additional references resolve. A reference to a historical lettered point can still miss when the snapshot has a different point structure. Restricting the short name to an immediately following section also preserves four internal references in Act `2007-CXXIX`, § 17/D(1), and avoids adding a citation at the § 132 declaration itself.
+
 ## Read by hand, and what they were
 
 The samples below were read in the snapshot. Two of them were also read on the NJT page named. They are not counted as defects in the Acts.
