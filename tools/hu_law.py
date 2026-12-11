@@ -72,7 +72,7 @@ NUM_PONT_RE = re.compile(
     re.IGNORECASE,
 )
 NUM_PONT_SEQUENCE_RE = re.compile(
-    r"\s*(?P<body>\d+\.?(?:\s*(?:,|és\b|vagy\b)\s*(?:a |az )?\d+\.?)+)\s*pont\w*",
+    r"\s*(?P<body>(?:\d+\.?\s*(?:,|és\b|vagy\b)\s*(?:a |az )?)+\d+)\.\s*pont\w*",
     re.IGNORECASE,
 )
 ALPONT_RE = re.compile(
