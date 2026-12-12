@@ -1180,9 +1180,9 @@ def refs_a_1998_LXXXIV_c1 : Array Ref :=
   { site := "35/(1)/b", targetAct := "1998-LXXXIV", target := "35/(1)/a", actPos := 381, provPos := 233 },
   { site := "35/(1)/b", targetAct := "1998-LXXXIV", target := "35/(1)/b", actPos := 381, provPos := 234 },
   { site := "35/A", targetAct := "2016-LXXIII", target := "act", actPos := 1394, provPos := 0 },
-  { site := "35/B", targetAct := "1998-LXXXIV", target := "5", actPos := 381, provPos := 35 },
+  { site := "35/B", targetAct := "1998-LXXXIV", target := "5/a", actPos := 381, provPos := 36 },
+  { site := "35/B", targetAct := "1998-LXXXIV", target := "5/b", actPos := 381, provPos := 39 },
   { site := "35/B", targetAct := "2016-LXXIII", target := "act", actPos := 1394, provPos := 0 },
-  { site := "35/B", targetAct := "1998-LXXXIV", target := "35/B/b", actPos := 381, provPos := 430 },
   { site := "36/A/(1)/a", targetAct := "2011-CXC", target := "19/(3)", actPos := 1089, provPos := 320 },
   { site := "36/A/(1)/c", targetAct := "2011-CCIV", target := "6/(5)/a", actPos := 1097, provPos := 61 },
   { site := "36/A/(2)", targetAct := "1998-LXXXIV", target := "36/A/(1)", actPos := 381, provPos := 247 },
@@ -1251,7 +1251,6 @@ def refs_a_1998_LXXXIV : Array Ref :=
 def faults_a_1998_LXXXIV_c0 : Array Ref :=
 #[
   { site := "12/(2)/c", targetAct := "1998-LXXXIV", target := "fejezet:D", actPos := 381, provPos := 430 },
-  { site := "35/B", targetAct := "1998-LXXXIV", target := "35/B/b", actPos := 381, provPos := 430 },
   { site := "49/D", targetAct := "2022-XXI", target := "19/p", actPos := 1824, provPos := 1634 },
   { site := "50/B/(4)", targetAct := "2023-LIII", target := "45", actPos := 2048, provPos := 0 },
   { site := "50/B/(4)", targetAct := "2023-LIII", target := "50/B/(1)", actPos := 2048, provPos := 0 },

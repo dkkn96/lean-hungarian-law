@@ -898,6 +898,47 @@ def golden() -> None:
     if [r.target for r in example.refs] != ["76/A/a", "76/A/b", "76/A/c"]:
         failed += 1
         print("FAIL relative points under suffixed section", [r.target for r in example.refs])
+    # A comma may introduce a conjunction between labels before the point noun.
+    joined = [
+        ("a), illetve b) pontja", ["a", "b"]),
+        ("a), valamint c) pontja", ["a", "c"]),
+        ("c), továbbá d) pontja", ["c", "d"]),
+        ("a), illetve a b) pontja", ["a", "b"]),
+        ("a)-c), illetve f)-h) pontjában", ["a", "b", "c", "f", "g", "h"]),
+        ("a), b), illetve d) és e) pontja", ["a", "b", "d", "e"]),
+        ("a), vagy c) pontja", ["a", "c"]),
+        ("a), és a c) pontja", ["a", "c"]),
+        ("a) pont aa), illetve ab) alpontja", ["a/aa", "a/ab"]),
+        ("a) pont aa)-ab), valamint ad) alpontja", ["a/aa", "a/ab", "a/ad"]),
+    ]
+    for body, labels in joined:
+        text = "12. § (2) bekezdés " + body
+        refs = cite_text(text, "2099-I", "1", "1", {}, False, False)
+        if [r.target for r in refs] != ["12/(2)/" + key for key in labels]:
+            failed += 1
+            print("FAIL letter connector", body, [r.target for r in refs])
+    boundaries = [
+        "a), a szöveg b) pontja",
+        "a); illetve b) pontja",
+        "a). A b) pontja",
+        "a), illetve\nb) pontja",
+        "a), illetve az előző b) pontja",
+    ]
+    for body in boundaries:
+        text = "12. § (2) bekezdés " + body
+        refs = cite_text(text, "2099-I", "1", "1", {}, False, False)
+        if [r.target for r in refs] != ["12/(2)", "1/b"]:
+            failed += 1
+            print("FAIL letter boundary", body, [r.target for r in refs])
+    # Do not let the last character of a parenthesized word swallow
+    # a real point after the comma.
+    for body, label in (("(szakasz), valamint a b) pontban", "b"),
+                        ("(hely), és a d) pont", "d"),
+                        ("(tétel), illetve az e) pont", "e")):
+        refs = cite_text(body, "2099-I", "1", "1", {}, False, False)
+        if [r.target for r in refs] != ["1/" + label]:
+            failed += 1
+            print("FAIL word ending before point", body, [r.target for r in refs])
     # Synthetic decimal definition rows can be typeset as Markdown headings.
     dotted_cases = [
         ("5. §\n1. Első\n## 1.1. Rész\n## 1.2. Másik\n2. Második",
@@ -959,7 +1000,7 @@ def golden() -> None:
         f"{len(numbering_cases)} numbering cases, {len(chapter_cases)} chapter cases, "
         f"{len(heading_cases)} heading cases, {len(decree_cases) + len(lists) + len(stops)} decree cases, "
         f"{len(avt_cases) + 1} Avt cases, {len(local_cases)} local short name cases, "
-        f"{len(dotted_cases) + 1} dotted list cases, 2 year cases, {len(short_subpoints)} short subpoint cases, 4 abbreviation checks, {len(long_lists)} long list cases, {len(short_points)} short point cases, {len(local_names)} local name cases, {len(children)} explicit subpoint cases, {len(local_lists)} selection lists, {len(qualified_lists)} abbreviated lists, 4 titleless heading cases, {len(siblings)} sibling cases, {len(title_cases) + 1} amending titles, {len(source_sites)+1} source sections)"
+        f"{len(dotted_cases) + 1} dotted list cases, 2 year cases, {len(short_subpoints)} short subpoint cases, 4 abbreviation checks, {len(long_lists)} long list cases, {len(short_points)} short point cases, {len(local_names)} local name cases, {len(children)} explicit subpoint cases, {len(local_lists)} selection lists, {len(qualified_lists)} abbreviated lists, 4 titleless heading cases, {len(siblings)} sibling cases, {len(title_cases) + 1} amending titles, {len(source_sites)+1} source sections, {len(joined)+len(boundaries)+3} point connectors)"
     )
 
 

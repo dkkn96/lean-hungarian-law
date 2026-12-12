@@ -277,7 +277,10 @@
 {"act": "1949-XIII", "site": "2", "targetAct": "1949-XIII", "target": "fejezet:I", "status": "miss_prov", "raw": "I. Fejezet", "edition": "2011-01-01"}
 {"act": "1949-XIII", "site": "cikk:4", "targetAct": "1949-XIII", "target": "fejezet:II", "status": "miss_prov", "raw": "II. Fejezet", "edition": "2011-01-01"}
 {"act": "1949-XIII", "site": "cikk:4", "targetAct": "1949-XIII", "target": "resz:I", "status": "miss_prov", "raw": "I. Rész", "edition": "2011-01-01"}
-{"act": "1949-XIII", "site": "cikk:12", "targetAct": "1949-XIII", "target": "cikk:12/g", "status": "miss_prov", "raw": "g) pontjaiban", "edition": "2011-01-01"}
+{"act": "1949-XIII", "site": "cikk:12", "targetAct": "1949-XIII", "target": "cikk:12/b", "status": "miss_prov", "raw": "b), c), f), és g) pontjaiban", "edition": "2011-01-01"}
+{"act": "1949-XIII", "site": "cikk:12", "targetAct": "1949-XIII", "target": "cikk:12/c", "status": "miss_prov", "raw": "b), c), f), és g) pontjaiban", "edition": "2011-01-01"}
+{"act": "1949-XIII", "site": "cikk:12", "targetAct": "1949-XIII", "target": "cikk:12/f", "status": "miss_prov", "raw": "b), c), f), és g) pontjaiban", "edition": "2011-01-01"}
+{"act": "1949-XIII", "site": "cikk:12", "targetAct": "1949-XIII", "target": "cikk:12/g", "status": "miss_prov", "raw": "b), c), f), és g) pontjaiban", "edition": "2011-01-01"}
 {"act": "1949-XIII", "site": "cikk:19", "targetAct": "1949-XIII", "target": "resz:II", "status": "miss_prov", "raw": "II. Rész", "edition": "2011-01-01"}
 {"act": "1949-XIII", "site": "cikk:22", "targetAct": "1949-XIII", "target": "fejezet:III", "status": "miss_prov", "raw": "III. Fejezet", "edition": "2011-01-01"}
 {"act": "1949-XIII", "site": "cikk:22", "targetAct": "1949-XIII", "target": "resz:I", "status": "miss_prov", "raw": "I. Rész", "edition": "2011-01-01"}
@@ -737,10 +740,10 @@
 {"act": "1991-IV", "site": "57/A/(3)/c", "targetAct": "1991-IV", "target": "57/A/(3)/g", "status": "miss_prov", "raw": "a)-d) és f)-h) pontjai", "edition": "2026-10-01"}
 {"act": "1991-IV", "site": "57/A/(3)/c", "targetAct": "1991-IV", "target": "57/A/(3)/h", "status": "miss_prov", "raw": "a)-d) és f)-h) pontjai", "edition": "2026-10-01"}
 {"act": "1991-IV", "site": "57/A/(3)/d", "targetAct": "1991-IV", "target": "57/A/(3)/g", "status": "miss_prov", "raw": "a), c), d), e) és g) pontjai", "edition": "2026-10-01"}
-{"act": "1991-IV", "site": "57/A/(3)/e", "targetAct": "1991-IV", "target": "57/A/(3)/f", "status": "miss_prov", "raw": "c)-i) pontjai", "edition": "2026-10-01"}
-{"act": "1991-IV", "site": "57/A/(3)/e", "targetAct": "1991-IV", "target": "57/A/(3)/g", "status": "miss_prov", "raw": "c)-i) pontjai", "edition": "2026-10-01"}
-{"act": "1991-IV", "site": "57/A/(3)/e", "targetAct": "1991-IV", "target": "57/A/(3)/h", "status": "miss_prov", "raw": "c)-i) pontjai", "edition": "2026-10-01"}
-{"act": "1991-IV", "site": "57/A/(3)/e", "targetAct": "1991-IV", "target": "57/A/(3)/i", "status": "miss_prov", "raw": "c)-i) pontjai", "edition": "2026-10-01"}
+{"act": "1991-IV", "site": "57/A/(3)/e", "targetAct": "1991-IV", "target": "57/A/(3)/f", "status": "miss_prov", "raw": "a), valamint c)-i) pontjai", "edition": "2026-10-01"}
+{"act": "1991-IV", "site": "57/A/(3)/e", "targetAct": "1991-IV", "target": "57/A/(3)/g", "status": "miss_prov", "raw": "a), valamint c)-i) pontjai", "edition": "2026-10-01"}
+{"act": "1991-IV", "site": "57/A/(3)/e", "targetAct": "1991-IV", "target": "57/A/(3)/h", "status": "miss_prov", "raw": "a), valamint c)-i) pontjai", "edition": "2026-10-01"}
+{"act": "1991-IV", "site": "57/A/(3)/e", "targetAct": "1991-IV", "target": "57/A/(3)/i", "status": "miss_prov", "raw": "a), valamint c)-i) pontjai", "edition": "2026-10-01"}
 {"act": "1991-IV", "site": "57/A/(4)", "targetAct": "1991-IV", "target": "57/A/(4)/d", "status": "miss_prov", "raw": "d) és f) pontjában", "edition": "2026-10-01"}
 {"act": "1991-IV", "site": "57/A/(4)", "targetAct": "1991-IV", "target": "57/A/(4)/f", "status": "miss_prov", "raw": "d) és f) pontjában", "edition": "2026-10-01"}
 {"act": "1991-IV", "site": "57/A/(13)", "targetAct": "1991-IV", "target": "57/A/(13)/n", "status": "miss_prov", "raw": "n) pont", "edition": "2026-10-01"}
@@ -864,8 +867,6 @@
 {"act": "1991-XLI", "site": "49/C/(1)", "targetAct": "1991-XLI", "target": "49/C/(1)/h", "status": "miss_prov", "raw": "h) és i) pontban", "edition": "2026-09-27"}
 {"act": "1991-XLI", "site": "49/C/(1)", "targetAct": "1991-XLI", "target": "49/C/(1)/i", "status": "miss_prov", "raw": "h) és i) pontban", "edition": "2026-09-27"}
 {"act": "1991-XLI", "site": "54/(1)/o", "targetAct": "1991-XLI", "target": "3/(1)/b", "status": "miss_prov", "raw": "3. § (1) bekezdés b) pont", "edition": "2026-09-27"}
-{"act": "1991-XLI", "site": "110/(1)", "targetAct": "1991-XLI", "target": "110/(1)/g", "status": "miss_prov", "raw": "g) pontjában", "edition": "2026-09-27"}
-{"act": "1991-XLI", "site": "110/(3)", "targetAct": "1991-XLI", "target": "110/(3)/g", "status": "miss_prov", "raw": "g) pontjában", "edition": "2026-09-27"}
 {"act": "1991-XLI", "site": "161/B/(3)", "targetAct": "1991-XLI", "target": "7:44", "status": "miss_prov", "raw": "7:44. §-ában", "edition": "2026-09-27"}
 {"act": "1991-XLI", "site": "161/B/(3)", "targetAct": "1991-XLI", "target": "7:17/(1)/c", "status": "miss_prov", "raw": "7:17. § (1) bekezdés c) pontjában", "edition": "2026-09-27"}
 {"act": "1991-XLI", "site": "177/(1)", "targetAct": "2011-CCI", "target": "act", "status": "miss_act", "raw": "2011. évi CCI. törvény", "edition": "2026-09-27"}
@@ -1457,7 +1458,6 @@
 {"act": "1993-III", "site": "19/(4)", "targetAct": "1993-III", "target": "19/(4)/d", "status": "miss_prov", "raw": "d) és e) pontjában", "edition": "2026-11-25"}
 {"act": "1993-III", "site": "19/(4)", "targetAct": "1993-III", "target": "19/(4)/e", "status": "miss_prov", "raw": "d) és e) pontjában", "edition": "2026-11-25"}
 {"act": "1993-III", "site": "19/(4)", "targetAct": "1993-III", "target": "19/(4)/l", "status": "miss_prov", "raw": "l) pont", "edition": "2026-11-25"}
-{"act": "1993-III", "site": "34/(2)/a", "targetAct": "1993-III", "target": "34/(2)/i", "status": "miss_prov", "raw": "i) pontja", "edition": "2026-11-25"}
 {"act": "1993-III", "site": "36/(3)", "targetAct": "1993-III", "target": "36/(3)/e", "status": "miss_prov", "raw": "e) pont", "edition": "2026-11-25"}
 {"act": "1993-III", "site": "42/(1a)", "targetAct": "1993-III", "target": "66/E/(3)", "status": "miss_prov", "raw": "66/E. § (3) bekezdése", "edition": "2026-11-25"}
 {"act": "1993-III", "site": "63/(12)", "targetAct": "1993-III", "target": "fejezet:V", "status": "miss_prov", "raw": "V. Fejezet", "edition": "2026-11-25"}
@@ -1924,7 +1924,6 @@
 {"act": "1994-XXXIV", "site": "10/E/a", "targetAct": "1994-XXXIV", "target": "10/E/(5)", "status": "miss_prov", "raw": "(5) bekezdése", "edition": "2026-10-01"}
 {"act": "1994-XXXIV", "site": "10/E/b", "targetAct": "1994-XXXIV", "target": "10/E/(4)", "status": "miss_prov", "raw": "(4) bekezdése", "edition": "2026-10-01"}
 {"act": "1994-XXXIV", "site": "29/A/(1)", "targetAct": "1994-XXXIV", "target": "29/A/(2a)", "status": "miss_prov", "raw": "(2a) bekezdése", "edition": "2026-10-01"}
-{"act": "1994-XXXIV", "site": "38/A/(4)", "targetAct": "1994-XXXIV", "target": "38/A/(4)/c", "status": "miss_prov", "raw": "c) pontja", "edition": "2026-10-01"}
 {"act": "1994-XXXIV", "site": "46/B/(1)/a/aa", "targetAct": "1994-XXXIV", "target": "melleklet:1", "status": "miss_prov", "raw": "1. számú melléklete", "edition": "2026-10-01"}
 {"act": "1994-XXXIV", "site": "46/I/(4)", "targetAct": "1994-XXXIV", "target": "46/I/(1)/d", "status": "miss_prov", "raw": "(1) bekezdés d) vagy e) pontja", "edition": "2026-10-01"}
 {"act": "1994-XXXIV", "site": "46/I/(4)", "targetAct": "1994-XXXIV", "target": "46/I/(1)/e", "status": "miss_prov", "raw": "(1) bekezdés d) vagy e) pontja", "edition": "2026-10-01"}
@@ -1981,12 +1980,12 @@
 {"act": "1994-LIII", "site": "57/A/(3)", "targetAct": "1994-LIII", "target": "101/(4)", "status": "miss_prov", "raw": "101. § (4) bekezdése", "edition": "2026-10-01"}
 {"act": "1994-LIII", "site": "57/A/(5)", "targetAct": "1994-LIII", "target": "57/A/(5)/d", "status": "miss_prov", "raw": "d) pontjában", "edition": "2026-10-01"}
 {"act": "1994-LIII", "site": "79/B/(5)", "targetAct": "1994-LIII", "target": "79/B/(7)", "status": "miss_prov", "raw": "(7) bekezdésében", "edition": "2026-10-01"}
-{"act": "1994-LIII", "site": "90/(3)", "targetAct": "1994-LIII", "target": "90/(3)/h", "status": "miss_prov", "raw": "h) és i) pontban", "edition": "2026-10-01"}
-{"act": "1994-LIII", "site": "90/(3)", "targetAct": "1994-LIII", "target": "90/(3)/i", "status": "miss_prov", "raw": "h) és i) pontban", "edition": "2026-10-01"}
+{"act": "1994-LIII", "site": "90/(3)", "targetAct": "1994-LIII", "target": "90/(3)/a", "status": "miss_prov", "raw": "a), valamint a h) és i) pontban", "edition": "2026-10-01"}
+{"act": "1994-LIII", "site": "90/(3)", "targetAct": "1994-LIII", "target": "90/(3)/h", "status": "miss_prov", "raw": "a), valamint a h) és i) pontban", "edition": "2026-10-01"}
+{"act": "1994-LIII", "site": "90/(3)", "targetAct": "1994-LIII", "target": "90/(3)/i", "status": "miss_prov", "raw": "a), valamint a h) és i) pontban", "edition": "2026-10-01"}
 {"act": "1994-LIII", "site": "159/(1)", "targetAct": "1994-LIII", "target": "155/(1)/a", "status": "miss_prov", "raw": "155. § (1) bekezdés a) vagy b) pontja", "edition": "2026-10-01"}
 {"act": "1994-LIII", "site": "159/(1)", "targetAct": "1994-LIII", "target": "155/(1)/b", "status": "miss_prov", "raw": "155. § (1) bekezdés a) vagy b) pontja", "edition": "2026-10-01"}
 {"act": "1994-LIII", "site": "162/(3)/b", "targetAct": "1994-LIII", "target": "143/l", "status": "miss_prov", "raw": "143. § l) pont", "edition": "2026-10-01"}
-{"act": "1994-LIII", "site": "208", "targetAct": "1994-LIII", "target": "208/d", "status": "miss_prov", "raw": "d) pontjában", "edition": "2026-10-01"}
 {"act": "1994-LIII", "site": "210/C/(3)", "targetAct": "1994-LIII", "target": "54/d", "status": "miss_prov", "raw": "54. § d) pontját", "edition": "2026-10-01"}
 {"act": "1994-LIII", "site": "226/(4)", "targetAct": "1994-LIII", "target": "226/(4)/b", "status": "miss_prov", "raw": "b) pontja", "edition": "2026-10-01"}
 {"act": "1994-LIII", "site": "239/(3)/b", "targetAct": "1994-LIII", "target": "239/(3)/i", "status": "miss_prov", "raw": "c), d) vagy i) pontjában", "edition": "2026-10-01"}
@@ -2216,7 +2215,6 @@
 {"act": "1994-XCVI", "site": "4", "targetAct": "1994-XCVI", "target": "3/(2)", "status": "miss_prov", "raw": "3. § (2) bekezdésében", "edition": "1996-11-05"}
 {"act": "1994-XCVI", "site": "6/(5)", "targetAct": "1992-XXXVIII", "target": "121/(3)", "status": "miss_act", "raw": "121. § (3) bekezdése", "edition": "1996-11-05"}
 {"act": "1994-XCVI", "site": "6/(5)", "targetAct": "1994-XCVI", "target": "6/(5)/b", "status": "miss_prov", "raw": "b) pontban", "edition": "1996-11-05"}
-{"act": "1994-XCVI", "site": "6/(5)", "targetAct": "1994-XCVI", "target": "6/(5)/b", "status": "miss_prov", "raw": "b) pontjában", "edition": "1996-11-05"}
 {"act": "1994-XCVI", "site": "6/(6)", "targetAct": "1994-XCVI", "target": "19/(8)", "status": "miss_prov", "raw": "19. § (8) bekezdése", "edition": "1996-11-05"}
 {"act": "1994-XCVI", "site": "6/(6)", "targetAct": "1992-XXXVIII", "target": "121/(3)", "status": "miss_act", "raw": "121. § (3) bekezdése", "edition": "1996-11-05"}
 {"act": "1994-XCVI", "site": "6/(6)", "targetAct": "1994-XCVI", "target": "alcim:5", "status": "miss_prov", "raw": "5. alcím", "edition": "1996-11-05"}
@@ -2421,7 +2419,6 @@
 {"act": "1995-XXVIII", "site": "8/(2)", "targetAct": "1995-XXVIII", "target": "8/(1)/c", "status": "miss_prov", "raw": "(1) bekezdés a), b), c) pontjaiban", "edition": "2018-12-21"}
 {"act": "1995-XXXII", "site": "4/(3)", "targetAct": "1995-XXXII", "target": "4/(10)", "status": "miss_prov", "raw": "(10)-(11) bekezdéseit", "edition": "2026-09-27"}
 {"act": "1995-XXXII", "site": "4/(3)", "targetAct": "1995-XXXII", "target": "4/(11)", "status": "miss_prov", "raw": "(10)-(11) bekezdéseit", "edition": "2026-09-27"}
-{"act": "1995-XXXII", "site": "9/(3)", "targetAct": "1995-XXXII", "target": "9/(3)/c", "status": "miss_prov", "raw": "c) pontjában", "edition": "2026-09-27"}
 {"act": "1995-XXXII", "site": "23/B/(1)", "targetAct": "1995-XXXII", "target": "23/B/(1)/c", "status": "miss_prov", "raw": "c) pont", "edition": "2026-09-27"}
 {"act": "1995-XXXII", "site": "24/(2)", "targetAct": "1995-XXXII", "target": "24/(2)/a", "status": "miss_prov", "raw": "a)-b) és d)-f) pontok", "edition": "2026-09-27"}
 {"act": "1995-XXXII", "site": "24/(2)", "targetAct": "1995-XXXII", "target": "24/(2)/b", "status": "miss_prov", "raw": "a)-b) és d)-f) pontok", "edition": "2026-09-27"}
@@ -2472,9 +2469,7 @@
 {"act": "1995-LIII", "site": "48/(5)/b", "targetAct": "1995-LIII", "target": "48/(5)/e", "status": "miss_prov", "raw": "d)-f) pont", "edition": "2026-11-14"}
 {"act": "1995-LIII", "site": "48/(5)/b", "targetAct": "1995-LIII", "target": "48/(5)/f", "status": "miss_prov", "raw": "d)-f) pont", "edition": "2026-11-14"}
 {"act": "1995-LIII", "site": "64/A/(1)/a", "targetAct": "1995-LIII", "target": "4/i", "status": "miss_prov", "raw": "4. § i) pont", "edition": "2026-11-14"}
-{"act": "1995-LIII", "site": "66/(6)", "targetAct": "1995-LIII", "target": "66/(6)/b", "status": "miss_prov", "raw": "b) pontja", "edition": "2026-11-14"}
 {"act": "1995-LIII", "site": "100", "targetAct": "1995-LIII", "target": "100/(3)", "status": "miss_prov", "raw": "(3) bekezdése", "edition": "2026-11-14"}
-{"act": "1995-LIII", "site": "101/(3)", "targetAct": "1995-LIII", "target": "101/(3)/e", "status": "miss_prov", "raw": "e) pontjában", "edition": "2026-11-14"}
 {"act": "1995-LIII", "site": "111/c", "targetAct": "1995-LIII", "target": "111/(3)", "status": "miss_prov", "raw": "(3) bekezdése", "edition": "2026-11-14"}
 {"act": "1995-LIII", "site": "111/j", "targetAct": "1995-LIII", "target": "111/(2)", "status": "miss_prov", "raw": "(2) bekezdése", "edition": "2026-11-14"}
 {"act": "1995-LIII", "site": "111/j", "targetAct": "1995-LIII", "target": "111/(1)", "status": "miss_prov", "raw": "(1) bekezdése", "edition": "2026-11-14"}
@@ -2714,7 +2709,6 @@
 {"act": "1995-XCVII", "site": "63/F/(1)", "targetAct": "1995-XCVII", "target": "61/A/(3)/j", "status": "miss_prov", "raw": "61/A. § (3) bekezdés j) pontja", "edition": "2026-10-01"}
 {"act": "1995-XCVII", "site": "64/A/(1)", "targetAct": "1995-XCVII", "target": "64/A/(12)", "status": "miss_prov", "raw": "(12) bekezdésével", "edition": "2026-10-01"}
 {"act": "1995-XCVII", "site": "64/A/(1)", "targetAct": "1995-XCVII", "target": "64/A/(4)", "status": "miss_prov", "raw": "(4) bekezdésével", "edition": "2026-10-01"}
-{"act": "1995-XCVII", "site": "66/A/(4)", "targetAct": "1995-XCVII", "target": "66/A/(4)/j", "status": "miss_prov", "raw": "j) pontjában", "edition": "2026-10-01"}
 {"act": "1995-XCVII", "site": "67/(22)", "targetAct": "1995-XCVII", "target": "fejezet:6", "status": "miss_prov", "raw": "6. fejezetében", "edition": "2026-10-01"}
 {"act": "1995-XCVII", "site": "71/n:34", "targetAct": "1995-XCVII", "target": "71/j", "status": "miss_prov", "raw": "j) pontjában", "edition": "2026-10-01"}
 {"act": "1995-XCVII", "site": "71/n:70", "targetAct": "1995-XCVII", "target": "71/(8)/a", "status": "miss_prov", "raw": "(8) bekezdés a) pontjában", "edition": "2026-10-01"}
@@ -2756,7 +2750,6 @@
 {"act": "1995-CIV", "site": "5/(7)", "targetAct": "1995-CIV", "target": "19/(5)", "status": "miss_prov", "raw": "19. §-ának (1), (3) és (5) bekezdései", "edition": "1995-12-28"}
 {"act": "1995-CIV", "site": "5/(8)", "targetAct": "1995-CIV", "target": "19/(3)", "status": "miss_prov", "raw": "19. §-ának (1), (3) és (5) bekezdései", "edition": "1995-12-28"}
 {"act": "1995-CIV", "site": "5/(8)", "targetAct": "1995-CIV", "target": "19/(5)", "status": "miss_prov", "raw": "19. §-ának (1), (3) és (5) bekezdései", "edition": "1995-12-28"}
-{"act": "1995-CIV", "site": "5/(8)", "targetAct": "1995-CIV", "target": "5/(8)/b", "status": "miss_prov", "raw": "b) pontjaiban", "edition": "1995-12-28"}
 {"act": "1995-CIV", "site": "6/(1)", "targetAct": "1995-CIV", "target": "melleklet:4", "status": "miss_prov", "raw": "4. számú melléklet", "edition": "1995-12-28"}
 {"act": "1995-CIV", "site": "6/(2)", "targetAct": "1995-CIV", "target": "melleklet:5", "status": "miss_prov", "raw": "5. számú melléklet", "edition": "1995-12-28"}
 {"act": "1995-CIV", "site": "6/(3)", "targetAct": "1995-CIV", "target": "melleklet:6", "status": "miss_prov", "raw": "6. számú melléklet", "edition": "1995-12-28"}
@@ -2811,7 +2804,6 @@
 {"act": "1995-CXVII", "site": "67/A/(9)", "targetAct": "1995-CXVII", "target": "67/A/(9)/c", "status": "miss_prov", "raw": "c) pontja", "edition": "2026-10-01"}
 {"act": "1995-CXVII", "site": "67/A/(9)", "targetAct": "1995-CXVII", "target": "67/A/(9)/d", "status": "miss_prov", "raw": "d)-e) pontja", "edition": "2026-10-01"}
 {"act": "1995-CXVII", "site": "67/A/(9)", "targetAct": "1995-CXVII", "target": "67/A/(9)/e", "status": "miss_prov", "raw": "d)-e) pontja", "edition": "2026-10-01"}
-{"act": "1995-CXVII", "site": "67/B/(2)", "targetAct": "1995-CXVII", "target": "67/B/(2)/b", "status": "miss_prov", "raw": "b) pontjában", "edition": "2026-10-01"}
 {"act": "1995-CXVII", "site": "74/A/(4)/a", "targetAct": "1995-CXVII", "target": "74/(1)", "status": "miss_prov", "raw": "74. §-ának (1) bekezdése", "edition": "2026-10-01"}
 {"act": "1995-CXVII", "site": "77/B/(6)", "targetAct": "1995-CXVII", "target": "77/B/(6)/a", "status": "miss_prov", "raw": "a) pontjában", "edition": "2026-10-01"}
 {"act": "1995-CXVII", "site": "77/C/(24)/c", "targetAct": "1995-CXVII", "target": "76/D", "status": "miss_prov", "raw": "76/D. §-ában", "edition": "2026-10-01"}
@@ -3162,7 +3154,7 @@
 {"act": "1995-CXXV", "site": "9/B/(2)/b/ba", "targetAct": "1995-CXXV", "target": "fejezet:XX", "status": "miss_prov", "raw": "XX. fejezetében", "edition": "2026-11-20"}
 {"act": "1995-CXXV", "site": "9/B/(2)/b/ba", "targetAct": "1978-IV", "target": "act", "status": "miss_act", "raw": "1978. évi IV. törvény", "edition": "2026-11-20"}
 {"act": "1995-CXXV", "site": "41/A/(2)", "targetAct": "1995-CXXV", "target": "41/A/(4)", "status": "miss_prov", "raw": "(4) bekezdése", "edition": "2026-11-20"}
-{"act": "1995-CXXV", "site": "72/B/(5)/b", "targetAct": "1995-CXXV", "target": "72/B/(5)/d", "status": "miss_prov", "raw": "d) pontjában", "edition": "2026-11-20"}
+{"act": "1995-CXXV", "site": "72/B/(5)/b", "targetAct": "1995-CXXV", "target": "72/B/(5)/d", "status": "miss_prov", "raw": "b), vagy d) pontjában", "edition": "2026-11-20"}
 {"act": "1995-CXXV", "site": "74/r", "targetAct": "1995-CXXV", "target": "74/(1)", "status": "miss_prov", "raw": "(1) bekezdése", "edition": "2026-11-20"}
 {"act": "1995-CXXV", "site": "76/(3)", "targetAct": "1995-CXXV", "target": "89/(3)", "status": "miss_prov", "raw": "89. § (3) bekezdése", "edition": "2026-11-20"}
 {"act": "1995-CXXV", "site": "76/(5)", "targetAct": "1995-LXV", "target": "16/(2)", "status": "miss_act", "raw": "16. §-ának (2) bekezdése", "edition": "2026-11-20"}
@@ -3350,7 +3342,6 @@
 {"act": "1996-LV", "site": "115", "targetAct": "2024-XIX", "target": "act", "status": "miss_act", "raw": "2024. évi XIX. törvény", "edition": "2026-03-01"}
 {"act": "1996-LV", "site": "116/(1)", "targetAct": "2024-XIX", "target": "act", "status": "miss_act", "raw": "2024. évi XIX. törvény", "edition": "2026-03-01"}
 {"act": "1996-LV", "site": "117/(1)", "targetAct": "2024-XIX", "target": "act", "status": "miss_act", "raw": "2024. évi XIX. törvény", "edition": "2026-03-01"}
-{"act": "1996-LVII", "site": "13/(2b)", "targetAct": "1996-LVII", "target": "13/(2b)/b", "status": "miss_prov", "raw": "b) pontja", "edition": "2026-09-27"}
 {"act": "1996-LVII", "site": "34/A/a", "targetAct": "1978-IV", "target": "fejezet:XVII", "status": "miss_act", "raw": "XVII. Fejezetében", "edition": "2026-09-27"}
 {"act": "1996-LVII", "site": "34/A/a", "targetAct": "1978-IV", "target": "fejezet:XVIII", "status": "miss_act", "raw": "XVIII. Fejezetében", "edition": "2026-09-27"}
 {"act": "1996-LVII", "site": "34/A/a", "targetAct": "1978-IV", "target": "act", "status": "miss_act", "raw": "1978. évi IV. törvényben", "edition": "2026-09-27"}
@@ -3358,12 +3349,8 @@
 {"act": "1996-LVII", "site": "34/A/a", "targetAct": "1978-IV", "target": "act", "status": "miss_act", "raw": "1978. évi IV. törvény", "edition": "2026-09-27"}
 {"act": "1996-LVII", "site": "55/B/(3)", "targetAct": "1996-LVII", "target": "55/B/(3)/e", "status": "miss_prov", "raw": "e) pontjában", "edition": "2026-09-27"}
 {"act": "1996-LVII", "site": "62/A/(4)", "targetAct": "1996-LVII", "target": "62/A/(4)/d", "status": "miss_prov", "raw": "d) pontjában", "edition": "2026-09-27"}
-{"act": "1996-LVII", "site": "63/(8)/n:16", "targetAct": "1996-LVII", "target": "63/(8)/b", "status": "miss_prov", "raw": "b) pontja", "edition": "2026-09-27"}
-{"act": "1996-LVII", "site": "63/A/(1)", "targetAct": "1996-LVII", "target": "63/A/(1)/b", "status": "miss_prov", "raw": "b) pontja", "edition": "2026-09-27"}
 {"act": "1996-LVII", "site": "67/(2a)", "targetAct": "1996-LVII", "target": "67/(2a)/b", "status": "miss_prov", "raw": "b) pontjában", "edition": "2026-09-27"}
 {"act": "1996-LVII", "site": "67/(2a)", "targetAct": "1996-LVII", "target": "67/(2a)/c", "status": "miss_prov", "raw": "c) pontjában", "edition": "2026-09-27"}
-{"act": "1996-LVII", "site": "67/(8)", "targetAct": "1996-LVII", "target": "67/(8)/b", "status": "miss_prov", "raw": "b) pontja", "edition": "2026-09-27"}
-{"act": "1996-LVII", "site": "67/(8)", "targetAct": "1996-LVII", "target": "67/(8)/c", "status": "miss_prov", "raw": "c) pontja", "edition": "2026-09-27"}
 {"act": "1996-LVII", "site": "77/(6)/c/cc", "targetAct": "1996-LVII", "target": "77/(6a)", "status": "miss_prov", "raw": "(6a) bekezdése", "edition": "2026-09-27"}
 {"act": "1996-LVII", "site": "80/A/(1)", "targetAct": "1996-LVII", "target": "fejezet:C", "status": "miss_prov", "raw": "C. Fejezetben", "edition": "2026-09-27"}
 {"act": "1996-LVII", "site": "86/(2a)", "targetAct": "2015-CXLIII", "target": "93/B", "status": "miss_prov", "raw": "93/B. §-sal", "edition": "2026-09-27"}
@@ -4030,7 +4017,6 @@
 {"act": "1996-CXXIV", "site": "45/(12)", "targetAct": "1996-CXXIV", "target": "alcim:4", "status": "miss_prov", "raw": "4. alcím", "edition": "2011-07-01"}
 {"act": "1996-CXXIV", "site": "45/(13)", "targetAct": "1996-CXXIV", "target": "alcim:5", "status": "miss_prov", "raw": "5. alcím", "edition": "2011-07-01"}
 {"act": "1996-CXXIV", "site": "45/(13)", "targetAct": "1996-CXXIV", "target": "alcim:6", "status": "miss_prov", "raw": "6. alcím", "edition": "2011-07-01"}
-{"act": "1996-CXXIV", "site": "46/(4)", "targetAct": "1996-CXXIV", "target": "46/(4)/f", "status": "miss_prov", "raw": "f) pontja", "edition": "2011-07-01"}
 {"act": "1996-CXXIV", "site": "47", "targetAct": "1992-XXIII", "target": "43/(1)", "status": "miss_act", "raw": "43. §-ának (1) bekezdésében", "edition": "2011-07-01"}
 {"act": "1996-CXXIV", "site": "48", "targetAct": "1993-CX", "target": "5/(1)/c", "status": "miss_act", "raw": "5. § (1) bekezdése c) pontjában", "edition": "2011-07-01"}
 {"act": "1996-CXXIV", "site": "51", "targetAct": "1996-CXXIV", "target": "alcim:2", "status": "miss_prov", "raw": "2. alcím", "edition": "2011-07-01"}
@@ -4329,7 +4315,6 @@
 {"act": "1997-XI", "site": "71/(3)", "targetAct": "1997-XI", "target": "71/(3)/a", "status": "miss_prov", "raw": "a) pont", "edition": "2026-01-01"}
 {"act": "1997-XI", "site": "76/A/b", "targetAct": "1997-XI", "target": "76/A/(1)", "status": "miss_prov", "raw": "(1) bekezdésében", "edition": "2026-01-01"}
 {"act": "1997-XI", "site": "76/I/(3)", "targetAct": "1997-XI", "target": "fejezet:C", "status": "miss_prov", "raw": "C. fejezetekben", "edition": "2026-01-01"}
-{"act": "1997-XI", "site": "76/K/(2)", "targetAct": "1997-XI", "target": "76/K/(2)/f", "status": "miss_prov", "raw": "f) pontjaiban", "edition": "2026-01-01"}
 {"act": "1997-XI", "site": "76/S", "targetAct": "1997-XI", "target": "76/S/(6)", "status": "miss_prov", "raw": "(6) bekezdésében", "edition": "2026-01-01"}
 {"act": "1997-XI", "site": "116/F/(1)/d", "targetAct": "1997-XI", "target": "116/E/(1)", "status": "miss_prov", "raw": "116/E. § (1) bekezdésében", "edition": "2026-01-01"}
 {"act": "1997-XI", "site": "116/J/(2)", "targetAct": "1997-XI", "target": "116/J/(3)", "status": "miss_prov", "raw": "(3) bekezdése", "edition": "2026-01-01"}
@@ -4382,9 +4367,6 @@
 {"act": "1997-XXXI", "site": "81/(1a)", "targetAct": "2013-V", "target": "4", "status": "miss_prov", "raw": "4:187-189. §", "edition": "2026-11-20"}
 {"act": "1997-XXXI", "site": "81/(1a)", "targetAct": "2013-V", "target": "187:189", "status": "miss_prov", "raw": "4:187-189. §", "edition": "2026-11-20"}
 {"act": "1997-XXXI", "site": "85/(2a)", "targetAct": "1997-XXXI", "target": "85/(2a)/b", "status": "miss_prov", "raw": "b) pont", "edition": "2026-11-20"}
-{"act": "1997-XXXI", "site": "93/(7)", "targetAct": "1997-XXXI", "target": "93/(7)/e", "status": "miss_prov", "raw": "e)-g) pontjában", "edition": "2026-11-20"}
-{"act": "1997-XXXI", "site": "93/(7)", "targetAct": "1997-XXXI", "target": "93/(7)/f", "status": "miss_prov", "raw": "e)-g) pontjában", "edition": "2026-11-20"}
-{"act": "1997-XXXI", "site": "93/(7)", "targetAct": "1997-XXXI", "target": "93/(7)/g", "status": "miss_prov", "raw": "e)-g) pontjában", "edition": "2026-11-20"}
 {"act": "1997-XXXI", "site": "101/(2b)", "targetAct": "1997-XXXI", "target": "101/(2b)/a", "status": "miss_prov", "raw": "a) pont", "edition": "2026-11-20"}
 {"act": "1997-XXXI", "site": "135/(2a)", "targetAct": "1997-XXXI", "target": "fejezet:XXIX", "status": "miss_prov", "raw": "XXIX. Fejezetében", "edition": "2026-11-20"}
 {"act": "1997-XXXI", "site": "135/(2a)", "targetAct": "1997-XXXI", "target": "fejezet:XXX", "status": "miss_prov", "raw": "XXX. Fejezetében", "edition": "2026-11-20"}
@@ -4431,8 +4413,6 @@
 {"act": "1997-XLVII", "site": "19/A/(1)", "targetAct": "1997-XLVII", "target": "4/(2)/zs", "status": "miss_prov", "raw": "4. § (2) bekezdés zs) pontja", "edition": "2026-10-01"}
 {"act": "1997-XLVII", "site": "19/A/(2)", "targetAct": "1997-XLVII", "target": "4/(2)/zs", "status": "miss_prov", "raw": "4. § (2) bekezdés zs) pontjában", "edition": "2026-10-01"}
 {"act": "1997-XLVII", "site": "19/A/(4)", "targetAct": "1997-XLVII", "target": "4/(2)/zs", "status": "miss_prov", "raw": "4. § (2) bekezdés zs) pontjában", "edition": "2026-10-01"}
-{"act": "1997-XLVII", "site": "24/B/(2)", "targetAct": "1997-XLVII", "target": "24/B/(2)/b", "status": "miss_prov", "raw": "b) pontja", "edition": "2026-10-01"}
-{"act": "1997-XLVII", "site": "24/B/(3)", "targetAct": "1997-XLVII", "target": "24/B/(3)/b", "status": "miss_prov", "raw": "b) pontja", "edition": "2026-10-01"}
 {"act": "1997-XLVII", "site": "35/E/(1)", "targetAct": "1997-XLVII", "target": "35/E/(5)", "status": "miss_prov", "raw": "(5) bekezdésének", "edition": "2026-10-01"}
 {"act": "1997-XLVII", "site": "35/T/(3)/c", "targetAct": "1997-XLVII", "target": "35/T/(1)/c", "status": "miss_prov", "raw": "(1) bekezdés c)-j) pontjában", "edition": "2026-10-01"}
 {"act": "1997-XLVII", "site": "35/T/(3)/c", "targetAct": "1997-XLVII", "target": "35/T/(1)/d", "status": "miss_prov", "raw": "(1) bekezdés c)-j) pontjában", "edition": "2026-10-01"}
@@ -4452,7 +4432,6 @@
 {"act": "1997-LXVIII", "site": "5/(3)", "targetAct": "1997-LXVIII", "target": "5/(3)/d", "status": "miss_prov", "raw": "d) pont", "edition": "2026-09-27"}
 {"act": "1997-LXVIII", "site": "22/(5)", "targetAct": "1997-LXXXI", "target": "18/(2a)/a", "status": "miss_prov", "raw": "18. § (2a) bekezdés a) pontjában", "edition": "2026-09-27"}
 {"act": "1997-LXVIII", "site": "44/A/(3)/b", "targetAct": "1997-LXVIII", "target": "49/(6)", "status": "miss_prov", "raw": "49. § (6) bekezdése", "edition": "2026-09-27"}
-{"act": "1997-LXVIII", "site": "48/(8)", "targetAct": "1997-LXVIII", "target": "48/(8)/e", "status": "miss_prov", "raw": "e) pontjában", "edition": "2026-09-27"}
 {"act": "1997-LXVIII", "site": "70/(3a)", "targetAct": "2012-I", "target": "103/A", "status": "miss_prov", "raw": "103/A. §-ban", "edition": "2026-09-27"}
 {"act": "1997-LXVIII", "site": "121/A/(6)", "targetAct": "1997-LXVIII", "target": "121/A/(6)/c", "status": "miss_prov", "raw": "c) pontja", "edition": "2026-09-27"}
 {"act": "1997-LXVIII", "site": "121/A/(6)", "targetAct": "1997-LXVIII", "target": "121/A/(6)/d", "status": "miss_prov", "raw": "d)-g) pontjai", "edition": "2026-09-27"}
@@ -4546,7 +4525,6 @@
 {"act": "1997-LXXXI", "site": "22/(3)", "targetAct": "2004-CXXII", "target": "act", "status": "miss_act", "raw": "Péptv.", "edition": "2026-09-27"}
 {"act": "1997-LXXXI", "site": "43/(3)", "targetAct": "1997-LXXXI", "target": "77/(5)", "status": "miss_prov", "raw": "77. § (5) bekezdése", "edition": "2026-09-27"}
 {"act": "1997-LXXXI", "site": "44/C/(2)", "targetAct": "1997-LXXXI", "target": "29/(9)/b", "status": "miss_prov", "raw": "29. § (9) bekezdés b) pontja", "edition": "2026-09-27"}
-{"act": "1997-LXXXI", "site": "59/(1)", "targetAct": "1997-LXXXI", "target": "59/(1)/b", "status": "miss_prov", "raw": "b) pontja", "edition": "2026-09-27"}
 {"act": "1997-LXXXI", "site": "61/A/(1)", "targetAct": "1997-LXXXI", "target": "24/(15)", "status": "miss_prov", "raw": "24. § (15) bekezdése", "edition": "2026-09-27"}
 {"act": "1997-LXXXI", "site": "89/(7)", "targetAct": "1997-LXXXI", "target": "resz:1", "status": "miss_prov", "raw": "első részletet", "edition": "2026-09-27"}
 {"act": "1997-LXXXI", "site": "101/(4)", "targetAct": "1996-LIX", "target": "21/(7)", "status": "miss_act", "raw": "21. § (7) bekezdése", "edition": "2026-09-27"}
@@ -4606,7 +4584,6 @@
 {"act": "1997-LXXXIII", "site": "8/B/(1)", "targetAct": "1997-LXXXIII", "target": "fejezet:II", "status": "miss_prov", "raw": "II. fejezet", "edition": "2026-10-01"}
 {"act": "1997-LXXXIII", "site": "8/B/(2)/a", "targetAct": "1997-LXXXIII", "target": "fejezet:II", "status": "miss_prov", "raw": "II. fejezet", "edition": "2026-10-01"}
 {"act": "1997-LXXXIII", "site": "9/A", "targetAct": "2013-V", "target": "30/(2)", "status": "miss_prov", "raw": "30. § (2) bekezdése", "edition": "2026-10-01"}
-{"act": "1997-LXXXIII", "site": "18/(3)", "targetAct": "1997-LXXXIII", "target": "18/(3)/b", "status": "miss_prov", "raw": "b) pontja", "edition": "2026-10-01"}
 {"act": "1997-LXXXIII", "site": "18/(6)/a/ab", "targetAct": "1997-LXXXIII", "target": "18/(3)/c", "status": "miss_prov", "raw": "(3) bekezdésének c)-i) pontjában", "edition": "2026-10-01"}
 {"act": "1997-LXXXIII", "site": "18/(6)/a/ab", "targetAct": "1997-LXXXIII", "target": "18/(3)/d", "status": "miss_prov", "raw": "(3) bekezdésének c)-i) pontjában", "edition": "2026-10-01"}
 {"act": "1997-LXXXIII", "site": "18/(6)/a/ab", "targetAct": "1997-LXXXIII", "target": "18/(3)/e", "status": "miss_prov", "raw": "(3) bekezdésének c)-i) pontjában", "edition": "2026-10-01"}
@@ -4617,7 +4594,6 @@
 {"act": "1997-LXXXIII", "site": "27/(6)", "targetAct": "1997-LXXXIII", "target": "fejezet:II", "status": "miss_prov", "raw": "II. fejezet", "edition": "2026-10-01"}
 {"act": "1997-LXXXIII", "site": "33/(6)", "targetAct": "1997-LXXXIII", "target": "33/(3a)", "status": "miss_prov", "raw": "(3a) bekezdése", "edition": "2026-10-01"}
 {"act": "1997-LXXXIII", "site": "40/(4)/b", "targetAct": "1997-XXXI", "target": "5/sz", "status": "miss_prov", "raw": "5. § sz) pontja", "edition": "2026-10-01"}
-{"act": "1997-LXXXIII", "site": "42/E/(6)", "targetAct": "1997-LXXXIII", "target": "42/E/(6)/b", "status": "miss_prov", "raw": "b) pontjában", "edition": "2026-10-01"}
 {"act": "1997-LXXXIII", "site": "61/(12)", "targetAct": "1997-LXXXIII", "target": "26/(6)", "status": "miss_prov", "raw": "26. § (1)-(6) bekezdésében", "edition": "2026-10-01"}
 {"act": "1997-LXXXIII", "site": "68/A/(5)", "targetAct": "2016-CL", "target": "18/(8)", "status": "miss_prov", "raw": "18. § (8) bekezdésében", "edition": "2026-10-01"}
 {"act": "1997-LXXXIII", "site": "79/A/(1)", "targetAct": "1997-LXXXIII", "target": "4/(2)/g", "status": "miss_prov", "raw": "4. §-a (2) bekezdésének g) pontjában", "edition": "2026-10-01"}
@@ -4797,9 +4773,6 @@
 {"act": "1997-CXXXII", "site": "11/(3)", "targetAct": "1997-CXXXII", "target": "62/G/(2)", "status": "miss_prov", "raw": "62/G. § (2) bekezdésében", "edition": "2026-10-01"}
 {"act": "1997-CXXXII", "site": "22/(1)/d", "targetAct": "1997-CXXXII", "target": "8/(1)", "status": "miss_prov", "raw": "8. §-ának (1) bekezdése", "edition": "2026-10-01"}
 {"act": "1997-CXXXII", "site": "22/(3)", "targetAct": "1997-CXXXII", "target": "55", "status": "miss_prov", "raw": "55. §", "edition": "2026-10-01"}
-{"act": "1997-CXL", "site": "37/B/(2)", "targetAct": "1997-CXL", "target": "37/B/(2)/g", "status": "miss_prov", "raw": "g), h) és j) pontja", "edition": "2026-10-01"}
-{"act": "1997-CXL", "site": "37/B/(2)", "targetAct": "1997-CXL", "target": "37/B/(2)/h", "status": "miss_prov", "raw": "g), h) és j) pontja", "edition": "2026-10-01"}
-{"act": "1997-CXL", "site": "37/B/(2)", "targetAct": "1997-CXL", "target": "37/B/(2)/j", "status": "miss_prov", "raw": "g), h) és j) pontja", "edition": "2026-10-01"}
 {"act": "1997-CXL", "site": "96/(3)", "targetAct": "1997-CXL", "target": "92/(5)/b", "status": "miss_prov", "raw": "92. §-a (5) bekezdésének b) pontja", "edition": "2026-10-01"}
 {"act": "1997-CXL", "site": "96/(3)", "targetAct": "1997-CXL", "target": "96/(5)/a", "status": "miss_prov", "raw": "(5) bekezdés a) pontja", "edition": "2026-10-01"}
 {"act": "1997-CXL", "site": "99/B", "targetAct": "2017-CLXXX", "target": "87/A/(2)", "status": "miss_act", "raw": "87/A. § (2) bekezdésében", "edition": "2026-10-01"}
@@ -5240,7 +5213,8 @@
 {"act": "1997-CLIV", "site": "101/B/(2)/a", "targetAct": "1997-CLIV", "target": "101/B/(1)/p", "status": "miss_prov", "raw": "(1) bekezdés a) és g)-p) pontja", "edition": "2026-10-22"}
 {"act": "1997-CLIV", "site": "104/(4)", "targetAct": "1997-CLIV", "target": "fejezet:II", "status": "miss_prov", "raw": "II. és VI. fejezetekben", "edition": "2026-10-22"}
 {"act": "1997-CLIV", "site": "106/B/(1)", "targetAct": "2015-CLXXXVIII", "target": "alcim:9/B", "status": "miss_prov", "raw": "9/B. alcíme", "edition": "2026-10-22"}
-{"act": "1997-CLIV", "site": "110/(14)", "targetAct": "1997-CLIV", "target": "110/(14)/e", "status": "miss_prov", "raw": "e) pontjai", "edition": "2026-10-22"}
+{"act": "1997-CLIV", "site": "110/(14)", "targetAct": "1997-CLIV", "target": "113/(1)/d", "status": "miss_prov", "raw": "113. § (1) bekezdés d), illetve e) pontjai", "edition": "2026-10-22"}
+{"act": "1997-CLIV", "site": "110/(14)", "targetAct": "1997-CLIV", "target": "113/(1)/e", "status": "miss_prov", "raw": "113. § (1) bekezdés d), illetve e) pontjai", "edition": "2026-10-22"}
 {"act": "1997-CLIV", "site": "110/(20)/a", "targetAct": "1997-CLIV", "target": "fejezet:I", "status": "miss_prov", "raw": "I. Fejezetét", "edition": "2026-10-22"}
 {"act": "1997-CLIV", "site": "110/(20)/b", "targetAct": "1997-CLIV", "target": "fejezet:IV", "status": "miss_prov", "raw": "IV. Fejezetét", "edition": "2026-10-22"}
 {"act": "1997-CLIV", "site": "110/(22)", "targetAct": "1997-CLIV", "target": "fejezet:IV", "status": "miss_prov", "raw": "IV. Fejezete", "edition": "2026-10-22"}
@@ -5287,11 +5261,6 @@
 {"act": "1997-CLV", "site": "43/B", "targetAct": "1997-CLV", "target": "43/B/(1)", "status": "miss_prov", "raw": "(1) bekezdése", "edition": "2026-10-01"}
 {"act": "1997-CLV", "site": "43/B", "targetAct": "1997-CLV", "target": "43/B/(1)", "status": "miss_prov", "raw": "(1) és (3) bekezdése", "edition": "2026-10-01"}
 {"act": "1997-CLV", "site": "43/B", "targetAct": "1997-CLV", "target": "43/B/(3)", "status": "miss_prov", "raw": "(1) és (3) bekezdése", "edition": "2026-10-01"}
-{"act": "1997-CLV", "site": "46/(2)/b", "targetAct": "1997-CLV", "target": "46/(2)/h", "status": "miss_prov", "raw": "h)-k) pontjában", "edition": "2026-10-01"}
-{"act": "1997-CLV", "site": "46/(2)/b", "targetAct": "1997-CLV", "target": "46/(2)/i", "status": "miss_prov", "raw": "h)-k) pontjában", "edition": "2026-10-01"}
-{"act": "1997-CLV", "site": "46/(2)/b", "targetAct": "1997-CLV", "target": "46/(2)/j", "status": "miss_prov", "raw": "h)-k) pontjában", "edition": "2026-10-01"}
-{"act": "1997-CLV", "site": "46/(2)/b", "targetAct": "1997-CLV", "target": "46/(2)/k", "status": "miss_prov", "raw": "h)-k) pontjában", "edition": "2026-10-01"}
-{"act": "1997-CLV", "site": "47/(8)", "targetAct": "1997-CLV", "target": "47/(8)/h", "status": "miss_prov", "raw": "h) pontja", "edition": "2026-10-01"}
 {"act": "1997-CLV", "site": "47/C/(8)", "targetAct": "1997-CLV", "target": "9/(3)/c", "status": "miss_prov", "raw": "9. § (3) bekezdés c) pontjának", "edition": "2026-10-01"}
 {"act": "1997-CLV", "site": "48/(1)", "targetAct": "1997-CLV", "target": "10/(1)", "status": "miss_prov", "raw": "10. § (1) bekezdésében", "edition": "2026-10-01"}
 {"act": "1997-CLV", "site": "48/(2)/b", "targetAct": "1997-CLV", "target": "9/(3)/a", "status": "miss_prov", "raw": "9. § (3) bekezdés a)-c) pontja", "edition": "2026-10-01"}
@@ -5300,7 +5269,6 @@
 {"act": "1997-CLV", "site": "48/(2)/e", "targetAct": "1997-CLV", "target": "9/(3)/a", "status": "miss_prov", "raw": "9. § (3) bekezdés a)-c) pontja", "edition": "2026-10-01"}
 {"act": "1997-CLV", "site": "48/(2)/e", "targetAct": "1997-CLV", "target": "9/(3)/b", "status": "miss_prov", "raw": "9. § (3) bekezdés a)-c) pontja", "edition": "2026-10-01"}
 {"act": "1997-CLV", "site": "48/(2)/e", "targetAct": "1997-CLV", "target": "9/(3)/c", "status": "miss_prov", "raw": "9. § (3) bekezdés a)-c) pontja", "edition": "2026-10-01"}
-{"act": "1997-CLV", "site": "49/(1)", "targetAct": "1997-CLV", "target": "49/(1)/g", "status": "miss_prov", "raw": "g) pontjában", "edition": "2026-10-01"}
 {"act": "1997-CLV", "site": "56/B", "targetAct": "1997-CLV", "target": "39/(2)", "status": "miss_prov", "raw": "39. § (2) bekezdésében", "edition": "2026-10-01"}
 {"act": "1997-CLV", "site": "57/(2)/a", "targetAct": "1997-CLV", "target": "57/(4)/g", "status": "miss_prov", "raw": "(4) bekezdés g) pont", "edition": "2026-10-01"}
 {"act": "1997-CLV", "site": "58", "targetAct": "1997-CLV", "target": "58/(5)", "status": "miss_prov", "raw": "(5) bekezdése", "edition": "2026-10-01"}
@@ -5383,12 +5351,7 @@
 {"act": "1998-XII", "site": "16/D/(1)/b", "targetAct": "1978-IV", "target": "261/(6)", "status": "miss_act", "raw": "261. § (1)-(7) és (9) bekezdésében", "edition": "2026-10-01"}
 {"act": "1998-XII", "site": "16/D/(1)/b", "targetAct": "1978-IV", "target": "261/(7)", "status": "miss_act", "raw": "261. § (1)-(7) és (9) bekezdésében", "edition": "2026-10-01"}
 {"act": "1998-XII", "site": "16/D/(1)/b", "targetAct": "1978-IV", "target": "261/(9)", "status": "miss_act", "raw": "261. § (1)-(7) és (9) bekezdésében", "edition": "2026-10-01"}
-{"act": "1998-XII", "site": "24/A/(2)", "targetAct": "1998-XII", "target": "24/A/(2)/j", "status": "miss_prov", "raw": "j) és k) pontjában", "edition": "2026-10-01"}
-{"act": "1998-XII", "site": "24/A/(2)", "targetAct": "1998-XII", "target": "24/A/(2)/k", "status": "miss_prov", "raw": "j) és k) pontjában", "edition": "2026-10-01"}
 {"act": "1998-XII", "site": "24/B/(5)", "targetAct": "1998-XII", "target": "24/B/(5)/d", "status": "miss_prov", "raw": "d) pont", "edition": "2026-10-01"}
-{"act": "1998-XII", "site": "27/(4)", "targetAct": "1998-XII", "target": "27/(4)/e", "status": "miss_prov", "raw": "e) és f) pontjában", "edition": "2026-10-01"}
-{"act": "1998-XII", "site": "27/(4)", "targetAct": "1998-XII", "target": "27/(4)/f", "status": "miss_prov", "raw": "e) és f) pontjában", "edition": "2026-10-01"}
-{"act": "1998-XII", "site": "27/(4a)", "targetAct": "1998-XII", "target": "27/(4a)/e", "status": "miss_prov", "raw": "e) pontjában", "edition": "2026-10-01"}
 {"act": "1998-XII", "site": "32/A/(1)/b", "targetAct": "1998-XII", "target": "32/A/(3)", "status": "miss_prov", "raw": "(3) bekezdésében", "edition": "2026-10-01"}
 {"act": "1998-XII", "site": "41/(4)", "targetAct": "1998-XII", "target": "41/(4)/b", "status": "miss_prov", "raw": "b) pontjában", "edition": "2026-10-01"}
 {"act": "1998-XII", "site": "41/B/(1)", "targetAct": "2020-XXXI", "target": "act", "status": "miss_act", "raw": "2020. évi XXXI. törvény", "edition": "2026-10-01"}
@@ -5474,7 +5437,6 @@
 {"act": "1998-LXX", "site": "18/(2)", "targetAct": "1998-LXX", "target": "alcim:1", "status": "miss_prov", "raw": "1. alcím", "edition": "1998-12-24"}
 {"act": "1998-LXXV", "site": "2", "targetAct": "1998-LXXV", "target": "136", "status": "miss_prov", "raw": "136. §-ában", "edition": "1998-12-19"}
 {"act": "1998-LXXXIV", "site": "12/(2)/c", "targetAct": "1998-LXXXIV", "target": "fejezet:D", "status": "miss_prov", "raw": "D. Fejezetében", "edition": "2026-10-01"}
-{"act": "1998-LXXXIV", "site": "35/B", "targetAct": "1998-LXXXIV", "target": "35/B/b", "status": "miss_prov", "raw": "b) pontja", "edition": "2026-10-01"}
 {"act": "1998-LXXXIV", "site": "49/D", "targetAct": "2022-XXI", "target": "19/p", "status": "miss_prov", "raw": "19. § p) pontjában", "edition": "2026-10-01"}
 {"act": "1998-LXXXIV", "site": "50/B/(4)", "targetAct": "2023-LIII", "target": "45", "status": "miss_act", "raw": "45. §-ával", "edition": "2026-10-01"}
 {"act": "1998-LXXXIV", "site": "50/B/(4)", "targetAct": "2023-LIII", "target": "50/B/(1)", "status": "miss_act", "raw": "50/B. § (1) bekezdése", "edition": "2026-10-01"}
@@ -6238,25 +6200,15 @@
 {"act": "1999-LXXXII", "site": "2/(6)", "targetAct": "1999-LXXXII", "target": "2/(1)/a", "status": "miss_prov", "raw": "(1) bekezdés a) pontjának", "edition": "2007-01-01"}
 {"act": "1999-LXXXII", "site": "2/(8)/b", "targetAct": "1999-LXXXII", "target": "2/(8)/a", "status": "miss_prov", "raw": "a) pontban", "edition": "2007-01-01"}
 {"act": "1999-LXXXII", "site": "2/(8)/b", "targetAct": "1999-LXXXII", "target": "2/(8)/a", "status": "miss_prov", "raw": "a) pontban", "edition": "2007-01-01"}
-{"act": "1999-LXXXIV", "site": "8/A/(2)", "targetAct": "1999-LXXXIV", "target": "8/A/(2)/e", "status": "miss_prov", "raw": "e)-k) pontjában", "edition": "2026-10-01"}
-{"act": "1999-LXXXIV", "site": "8/A/(2)", "targetAct": "1999-LXXXIV", "target": "8/A/(2)/f", "status": "miss_prov", "raw": "e)-k) pontjában", "edition": "2026-10-01"}
-{"act": "1999-LXXXIV", "site": "8/A/(2)", "targetAct": "1999-LXXXIV", "target": "8/A/(2)/g", "status": "miss_prov", "raw": "e)-k) pontjában", "edition": "2026-10-01"}
-{"act": "1999-LXXXIV", "site": "8/A/(2)", "targetAct": "1999-LXXXIV", "target": "8/A/(2)/h", "status": "miss_prov", "raw": "e)-k) pontjában", "edition": "2026-10-01"}
-{"act": "1999-LXXXIV", "site": "8/A/(2)", "targetAct": "1999-LXXXIV", "target": "8/A/(2)/i", "status": "miss_prov", "raw": "e)-k) pontjában", "edition": "2026-10-01"}
-{"act": "1999-LXXXIV", "site": "8/A/(2)", "targetAct": "1999-LXXXIV", "target": "8/A/(2)/j", "status": "miss_prov", "raw": "e)-k) pontjában", "edition": "2026-10-01"}
-{"act": "1999-LXXXIV", "site": "8/A/(2)", "targetAct": "1999-LXXXIV", "target": "8/A/(2)/k", "status": "miss_prov", "raw": "e)-k) pontjában", "edition": "2026-10-01"}
 {"act": "1999-LXXXIV", "site": "9/(5)/a", "targetAct": "1999-LXXXIV", "target": "9/(5)/d", "status": "miss_prov", "raw": "d) pont", "edition": "2026-10-01"}
 {"act": "1999-LXXXIV", "site": "9/(5)/b", "targetAct": "1999-LXXXIV", "target": "9/(5)/d", "status": "miss_prov", "raw": "d) pont", "edition": "2026-10-01"}
 {"act": "1999-LXXXIV", "site": "9/(6)", "targetAct": "1999-LXXXIV", "target": "9/(6)/d", "status": "miss_prov", "raw": "d) pont", "edition": "2026-10-01"}
 {"act": "1999-LXXXIV", "site": "15/A/(1)", "targetAct": "1999-LXXXIV", "target": "15/A/(1)/d", "status": "miss_prov", "raw": "d) pont", "edition": "2026-10-01"}
 {"act": "1999-LXXXIV", "site": "15/A/(1)", "targetAct": "1999-LXXXIV", "target": "15/A/(1)/e", "status": "miss_prov", "raw": "e) pontjában", "edition": "2026-10-01"}
-{"act": "1999-LXXXIV", "site": "16/(4)", "targetAct": "1999-LXXXIV", "target": "16/(4)/f", "status": "miss_prov", "raw": "f) pontjában", "edition": "2026-10-01"}
 {"act": "1999-LXXXIV", "site": "19/(1)/n", "targetAct": "2011-CLXXXIX", "target": "8/A/(1)/g", "status": "miss_prov", "raw": "8/A. § (1) bekezdés g), h) és k) pontjában", "edition": "2026-10-01"}
 {"act": "1999-LXXXIV", "site": "19/(1)/n", "targetAct": "2011-CLXXXIX", "target": "8/A/(1)/h", "status": "miss_prov", "raw": "8/A. § (1) bekezdés g), h) és k) pontjában", "edition": "2026-10-01"}
 {"act": "1999-LXXXIV", "site": "19/(1)/n", "targetAct": "2011-CLXXXIX", "target": "8/A/(1)/k", "status": "miss_prov", "raw": "8/A. § (1) bekezdés g), h) és k) pontjában", "edition": "2026-10-01"}
 {"act": "1999-LXXXIV", "site": "24/(5)", "targetAct": "1999-LXXXIV", "target": "24/(5)/b", "status": "miss_prov", "raw": "b) pont", "edition": "2026-10-01"}
-{"act": "1999-LXXXIV", "site": "27/E/(1)/a", "targetAct": "1999-LXXXIV", "target": "27/E/(1)/g", "status": "miss_prov", "raw": "g) pontjában", "edition": "2026-10-01"}
-{"act": "1999-LXXXIV", "site": "27/E/(1)/b", "targetAct": "1999-LXXXIV", "target": "27/E/(1)/g", "status": "miss_prov", "raw": "g) pontjában", "edition": "2026-10-01"}
 {"act": "1999-LXXXIV", "site": "32/B/(5)", "targetAct": "1999-LXXXIV", "target": "32/B/(5)/d", "status": "miss_prov", "raw": "d) pont", "edition": "2026-10-01"}
 {"act": "1999-LXXXIV", "site": "33/B/(1)/a", "targetAct": "1978-IV", "target": "act", "status": "miss_act", "raw": "1978. évi IV. törvényben", "edition": "2026-10-01"}
 {"act": "1999-LXXXIV", "site": "35/(3)", "targetAct": "1999-LXXXIV", "target": "8/h", "status": "miss_prov", "raw": "8. §-ának h) pontja", "edition": "2026-10-01"}
@@ -7236,7 +7188,8 @@
 {"act": "2000-LXXXII", "site": "3", "targetAct": "2000-LXXXII", "target": "3/b", "status": "miss_prov", "raw": "b) pontja", "edition": "2000-06-19"}
 {"act": "2000-LXXXIV", "site": "18/(3)", "targetAct": "2000-LXXXIV", "target": "18/(3)/b", "status": "miss_prov", "raw": "b) és c) pontok", "edition": "2026-10-01"}
 {"act": "2000-LXXXIV", "site": "18/(3)", "targetAct": "2000-LXXXIV", "target": "18/(3)/c", "status": "miss_prov", "raw": "b) és c) pontok", "edition": "2026-10-01"}
-{"act": "2000-C", "site": "3/(8)/n:11", "targetAct": "2000-C", "target": "3/(8)/b", "status": "miss_prov", "raw": "b) pontban", "edition": "2026-02-28"}
+{"act": "2000-C", "site": "3/(8)/n:11", "targetAct": "2000-C", "target": "3/(8)/a", "status": "miss_prov", "raw": "a), illetve a b) pontban", "edition": "2026-02-28"}
+{"act": "2000-C", "site": "3/(8)/n:11", "targetAct": "2000-C", "target": "3/(8)/b", "status": "miss_prov", "raw": "a), illetve a b) pontban", "edition": "2026-02-28"}
 {"act": "2000-C", "site": "3/(13)/n:1", "targetAct": "2000-C", "target": "4/(5)/b", "status": "miss_prov", "raw": "4. § (5) bekezdésének b) pontja", "edition": "2026-02-28"}
 {"act": "2000-C", "site": "68/(5)/b", "targetAct": "2000-C", "target": "48/(7)/c", "status": "miss_prov", "raw": "48. § (7) bekezdésének c) pontja", "edition": "2026-02-28"}
 {"act": "2000-C", "site": "85/(3)/s", "targetAct": "2000-C", "target": "85/(7)/t", "status": "miss_prov", "raw": "(7) bekezdés t) pontja", "edition": "2026-02-28"}
@@ -7266,7 +7219,6 @@
 {"act": "2000-C", "site": "95/G/(2)", "targetAct": "2000-C", "target": "95/G/(2)/g", "status": "miss_prov", "raw": "b)-h) pontja", "edition": "2026-02-28"}
 {"act": "2000-C", "site": "95/G/(2)", "targetAct": "2000-C", "target": "95/G/(2)/h", "status": "miss_prov", "raw": "b)-h) pontja", "edition": "2026-02-28"}
 {"act": "2000-C", "site": "95/G/(2)", "targetAct": "2000-C", "target": "95/G/(2)/j", "status": "miss_prov", "raw": "j) pontja", "edition": "2026-02-28"}
-{"act": "2000-C", "site": "96/(4)", "targetAct": "2000-C", "target": "96/(4)/g", "status": "miss_prov", "raw": "g) pontja", "edition": "2026-02-28"}
 {"act": "2000-C", "site": "114/I/(5)", "targetAct": "2000-C", "target": "fejezet:C", "status": "miss_prov", "raw": "C. Fejezet", "edition": "2026-02-28"}
 {"act": "2000-C", "site": "134/F/(3)", "targetAct": "2000-C", "target": "resz:C", "status": "miss_prov", "raw": "C. részében", "edition": "2026-02-28"}
 {"act": "2000-C", "site": "141/(5)", "targetAct": "2013-CLXXVI", "target": "140/(3)", "status": "miss_prov", "raw": "140. § (3) bekezdése", "edition": "2026-02-28"}
@@ -7713,8 +7665,8 @@
 {"act": "2000-CXXXIII", "site": "13/(24)", "targetAct": "1992-LXXXIX", "target": "16/(2)", "status": "miss_act", "raw": "16. §-ának (2) bekezdésében", "edition": "2010-04-01"}
 {"act": "2000-CXXXIII", "site": "13/(25)", "targetAct": "1992-LXXXIX", "target": "19", "status": "miss_act", "raw": "19. §-a", "edition": "2010-04-01"}
 {"act": "2000-CXXXIII", "site": "19/(26)", "targetAct": "1992-LXXXIX", "target": "20/(2)", "status": "miss_act", "raw": "20. §-ának (2) bekezdése", "edition": "2010-04-01"}
-{"act": "2000-CXXXIII", "site": "19/(27)", "targetAct": "1992-LXXXIX", "target": "23", "status": "miss_act", "raw": "23. §-ának", "edition": "2010-04-01"}
-{"act": "2000-CXXXIII", "site": "19/(27)", "targetAct": "2000-CXXXIII", "target": "19/(27)/g", "status": "miss_prov", "raw": "g) pontja", "edition": "2010-04-01"}
+{"act": "2000-CXXXIII", "site": "19/(27)", "targetAct": "1992-LXXXIX", "target": "23/c", "status": "miss_act", "raw": "23. §-ának c), valamint g) pontja", "edition": "2010-04-01"}
+{"act": "2000-CXXXIII", "site": "19/(27)", "targetAct": "1992-LXXXIX", "target": "23/g", "status": "miss_act", "raw": "23. §-ának c), valamint g) pontja", "edition": "2010-04-01"}
 {"act": "2000-CXXXIII", "site": "19/(27)", "targetAct": "2000-CXXXIII", "target": "19/(27)/t", "status": "miss_prov", "raw": "t), u) pontokkal", "edition": "2010-04-01"}
 {"act": "2000-CXXXIII", "site": "19/(27)", "targetAct": "2000-CXXXIII", "target": "19/(27)/u", "status": "miss_prov", "raw": "t), u) pontokkal", "edition": "2010-04-01"}
 {"act": "2000-CXXXIII", "site": "19/(27)", "targetAct": "2000-CXXXIII", "target": "19/(27)/m", "status": "miss_prov", "raw": "m) pont", "edition": "2010-04-01"}
@@ -8020,13 +7972,6 @@
 {"act": "2001-LXIV", "site": "71/(1a)", "targetAct": "2001-LXIV", "target": "71/(1)/e", "status": "miss_prov", "raw": "71. § (1) bekezdés a), c)-e) pontok", "edition": "2026-10-01"}
 {"act": "2001-LXIV", "site": "72/(1)", "targetAct": "2001-LXIV", "target": "72/(2)/a", "status": "miss_prov", "raw": "(2) bekezdés a) és f) pontja", "edition": "2026-10-01"}
 {"act": "2001-LXIV", "site": "72/(1)", "targetAct": "2001-LXIV", "target": "72/(2)/f", "status": "miss_prov", "raw": "(2) bekezdés a) és f) pontja", "edition": "2026-10-01"}
-{"act": "2001-LXIV", "site": "82/(1a)", "targetAct": "2001-LXIV", "target": "82/(1a)/d", "status": "miss_prov", "raw": "d)-j) pontjában", "edition": "2026-10-01"}
-{"act": "2001-LXIV", "site": "82/(1a)", "targetAct": "2001-LXIV", "target": "82/(1a)/e", "status": "miss_prov", "raw": "d)-j) pontjában", "edition": "2026-10-01"}
-{"act": "2001-LXIV", "site": "82/(1a)", "targetAct": "2001-LXIV", "target": "82/(1a)/f", "status": "miss_prov", "raw": "d)-j) pontjában", "edition": "2026-10-01"}
-{"act": "2001-LXIV", "site": "82/(1a)", "targetAct": "2001-LXIV", "target": "82/(1a)/g", "status": "miss_prov", "raw": "d)-j) pontjában", "edition": "2026-10-01"}
-{"act": "2001-LXIV", "site": "82/(1a)", "targetAct": "2001-LXIV", "target": "82/(1a)/h", "status": "miss_prov", "raw": "d)-j) pontjában", "edition": "2026-10-01"}
-{"act": "2001-LXIV", "site": "82/(1a)", "targetAct": "2001-LXIV", "target": "82/(1a)/i", "status": "miss_prov", "raw": "d)-j) pontjában", "edition": "2026-10-01"}
-{"act": "2001-LXIV", "site": "82/(1a)", "targetAct": "2001-LXIV", "target": "82/(1a)/j", "status": "miss_prov", "raw": "d)-j) pontjában", "edition": "2026-10-01"}
 {"act": "2001-LXIV", "site": "92/E", "targetAct": "2001-LXIV", "target": "61/B/(3)", "status": "miss_prov", "raw": "61/B. § (3) bekezdésre", "edition": "2026-10-01"}
 {"act": "2001-LXIV", "site": "92/J", "targetAct": "2023-XXXVIII", "target": "23/G", "status": "miss_prov", "raw": "23/G. §-át", "edition": "2026-10-01"}
 {"act": "2001-LXIV", "site": "92/K", "targetAct": "2025-LVIII", "target": "act", "status": "miss_act", "raw": "2025. évi LVIII. törvény", "edition": "2026-10-01"}
@@ -8414,7 +8359,6 @@
 {"act": "2001-CXX", "site": "296/A", "targetAct": "2001-CXX", "target": "6/(1)/n:40/b", "status": "miss_prov", "raw": "6. § (1) bekezdés 40. pont b) pont", "edition": "2026-10-01"}
 {"act": "2001-CXX", "site": "298/(1)/c", "targetAct": "2001-CXX", "target": "5/(1)/h", "status": "miss_prov", "raw": "5. § (1) bekezdés h) és i) pontja", "edition": "2026-10-01"}
 {"act": "2001-CXX", "site": "298/(1)/c", "targetAct": "2001-CXX", "target": "5/(1)/i", "status": "miss_prov", "raw": "5. § (1) bekezdés h) és i) pontja", "edition": "2026-10-01"}
-{"act": "2001-CXX", "site": "303/(3)", "targetAct": "2001-CXX", "target": "303/(3)/c", "status": "miss_prov", "raw": "c) pontja", "edition": "2026-10-01"}
 {"act": "2001-CXX", "site": "316/B/(4)", "targetAct": "2001-CXX", "target": "316/B/(1)/a", "status": "miss_prov", "raw": "(1) bekezdés a) pontjában", "edition": "2026-10-01"}
 {"act": "2001-CXX", "site": "317/(2)", "targetAct": "2001-CXX", "target": "317/(2)/d", "status": "miss_prov", "raw": "d) pontban", "edition": "2026-10-01"}
 {"act": "2001-CXX", "site": "317/(13)", "targetAct": "2001-CXX", "target": "39/(1)/c", "status": "miss_prov", "raw": "39. § (1) bekezdés c), i), l) és m) pontja", "edition": "2026-10-01"}
@@ -10037,7 +9981,8 @@
 {"act": "2004-I", "site": "13/(4)", "targetAct": "2004-I", "target": "13/(4)/p", "status": "miss_prov", "raw": "c), d), m) és p) pontban", "edition": "2026-10-01"}
 {"act": "2004-I", "site": "13/(4)", "targetAct": "2004-I", "target": "13/(4)/g", "status": "miss_prov", "raw": "g) és h) pontban", "edition": "2026-10-01"}
 {"act": "2004-I", "site": "13/(4)", "targetAct": "2004-I", "target": "13/(4)/h", "status": "miss_prov", "raw": "g) és h) pontban", "edition": "2026-10-01"}
-{"act": "2004-I", "site": "13/(4)", "targetAct": "2004-I", "target": "13/(4)/j", "status": "miss_prov", "raw": "j) pontban", "edition": "2026-10-01"}
+{"act": "2004-I", "site": "13/(4)", "targetAct": "2004-I", "target": "13/(4)/i", "status": "miss_prov", "raw": "i), illetve j) pontban", "edition": "2026-10-01"}
+{"act": "2004-I", "site": "13/(4)", "targetAct": "2004-I", "target": "13/(4)/j", "status": "miss_prov", "raw": "i), illetve j) pontban", "edition": "2026-10-01"}
 {"act": "2004-I", "site": "19/(7a)", "targetAct": "2004-I", "target": "53/A", "status": "miss_prov", "raw": "53/A. §-a", "edition": "2026-10-01"}
 {"act": "2004-I", "site": "22/(2)/f/fc", "targetAct": "2004-I", "target": "22/(9a)", "status": "miss_prov", "raw": "(9a) bekezdés", "edition": "2026-10-01"}
 {"act": "2004-I", "site": "22/(2)/f/fm", "targetAct": "1996-LXXXI", "target": "51/(2)/g", "status": "miss_prov", "raw": "51. § (2) bekezdés g) pontjában", "edition": "2026-10-01"}
@@ -10211,7 +10156,6 @@
 {"act": "2004-XXIV", "site": "3/A/(2)/b/bc", "targetAct": "2004-XXIV", "target": "3/A/(3)/a", "status": "miss_prov", "raw": "(3) bekezdés a)-b) pontja", "edition": "2026-10-01"}
 {"act": "2004-XXIV", "site": "3/A/(2)/b/bc", "targetAct": "2004-XXIV", "target": "3/A/(3)/b", "status": "miss_prov", "raw": "(3) bekezdés a)-b) pontja", "edition": "2026-10-01"}
 {"act": "2004-XXIV", "site": "4/K", "targetAct": "2004-XXIV", "target": "4/K/(1)", "status": "miss_prov", "raw": "(1) bekezdése", "edition": "2026-10-01"}
-{"act": "2004-XXIV", "site": "4/L/(2)", "targetAct": "2004-XXIV", "target": "4/L/(2)/c", "status": "miss_prov", "raw": "c) pontjában", "edition": "2026-10-01"}
 {"act": "2004-XXIV", "site": "5/b/ba", "targetAct": "2004-XXIV", "target": "5/a", "status": "miss_prov", "raw": "a) pont", "edition": "2026-10-01"}
 {"act": "2004-XXIV", "site": "5/b/bb", "targetAct": "2004-XXIV", "target": "5/a", "status": "miss_prov", "raw": "a) pont", "edition": "2026-10-01"}
 {"act": "2004-XXIV", "site": "5/b/bc", "targetAct": "2004-XXIV", "target": "5/a", "status": "miss_prov", "raw": "a) pont", "edition": "2026-10-01"}
@@ -10380,7 +10324,6 @@
 {"act": "2004-XXXIV", "site": "20/(1)", "targetAct": "2004-XXXIV", "target": "20/(3)", "status": "miss_prov", "raw": "(3)-(5) bekezdésben", "edition": "2024-01-01"}
 {"act": "2004-XXXIV", "site": "20/(1)", "targetAct": "2004-XXXIV", "target": "20/(4)", "status": "miss_prov", "raw": "(3)-(5) bekezdésben", "edition": "2024-01-01"}
 {"act": "2004-XLIV", "site": "1", "targetAct": "2004-XLIV", "target": "1/(1)", "status": "miss_prov", "raw": "(1) bekezdése", "edition": "2007-01-01"}
-{"act": "2004-XLV", "site": "16/(3)", "targetAct": "2004-XLV", "target": "16/(3)/c", "status": "miss_prov", "raw": "c) pontjában", "edition": "2020-04-01"}
 {"act": "2004-XLV", "site": "18/(6)", "targetAct": "2004-XLV", "target": "18/(5)/a", "status": "miss_prov", "raw": "(5) bekezdésének a) és c) pontja", "edition": "2020-04-01"}
 {"act": "2004-XLV", "site": "18/(6)", "targetAct": "2004-XLV", "target": "18/(5)/c", "status": "miss_prov", "raw": "(5) bekezdésének a) és c) pontja", "edition": "2020-04-01"}
 {"act": "2004-XLIX", "site": "cikk:4/(2)", "targetAct": "2004-XLIX", "target": "fejezet:II", "status": "miss_prov", "raw": "II. FEJEZET", "edition": "2004-06-12"}
@@ -10929,8 +10872,6 @@
 {"act": "2005-XVIII", "site": "37/(8)", "targetAct": "2005-XVIII", "target": "37/(8)/b", "status": "miss_prov", "raw": "b) pont", "edition": "2026-01-01"}
 {"act": "2005-XVIII", "site": "39/c", "targetAct": "2005-XVIII", "target": "39/(4)", "status": "miss_prov", "raw": "(4) bekezdésben", "edition": "2026-01-01"}
 {"act": "2005-XVIII", "site": "49/(2)/g", "targetAct": "2005-XVIII", "target": "49/(5)", "status": "miss_prov", "raw": "(5) bekezdésében", "edition": "2026-01-01"}
-{"act": "2005-XVIII", "site": "51/(2)", "targetAct": "2005-XVIII", "target": "51/(2)/f", "status": "miss_prov", "raw": "f)-g) pontjaiban", "edition": "2026-01-01"}
-{"act": "2005-XVIII", "site": "51/(2)", "targetAct": "2005-XVIII", "target": "51/(2)/g", "status": "miss_prov", "raw": "f)-g) pontjaiban", "edition": "2026-01-01"}
 {"act": "2005-XVIII", "site": "59/A/(1)", "targetAct": "2011-XXIX", "target": "223", "status": "miss_act", "raw": "223. §-ával", "edition": "2026-01-01"}
 {"act": "2005-XVIII", "site": "59/A/(2)", "targetAct": "2011-XXIX", "target": "223", "status": "miss_act", "raw": "223. §-ának", "edition": "2026-01-01"}
 {"act": "2005-XVIII", "site": "59/B/(1)", "targetAct": "2011-XXIX", "target": "223", "status": "miss_act", "raw": "223. §-ának", "edition": "2026-01-01"}
@@ -11503,7 +11444,6 @@
 {"act": "2005-CXXXV", "site": "8/n:6", "targetAct": "1978-IV", "target": "243", "status": "miss_act", "raw": "243. §", "edition": "2026-10-01"}
 {"act": "2005-CXXXV", "site": "8/n:7", "targetAct": "1978-IV", "target": "244", "status": "miss_act", "raw": "244. §", "edition": "2026-10-01"}
 {"act": "2005-CXXXV", "site": "8/n:8", "targetAct": "1978-IV", "target": "249", "status": "miss_act", "raw": "249. §", "edition": "2026-10-01"}
-{"act": "2005-CXXXV", "site": "32/(5)", "targetAct": "2005-CXXXV", "target": "32/(5)/c", "status": "miss_prov", "raw": "c) pontja", "edition": "2026-10-01"}
 {"act": "2005-CXXXV", "site": "43/A/(1)", "targetAct": "1978-IV", "target": "201", "status": "miss_act", "raw": "201-202/A. §", "edition": "2026-10-01"}
 {"act": "2005-CXXXV", "site": "43/A/(1)", "targetAct": "1978-IV", "target": "202/A", "status": "miss_act", "raw": "201-202/A. §", "edition": "2026-10-01"}
 {"act": "2005-CXXXV", "site": "43/A/(1)", "targetAct": "1978-IV", "target": "137/n:17", "status": "miss_act", "raw": "137. § 17. pontja", "edition": "2026-10-01"}
@@ -11923,7 +11863,6 @@
 {"act": "2005-CLXXXIII", "site": "82/A/(2)/a/aa", "targetAct": "2005-CLXXXIII", "target": "80/B/(1)", "status": "miss_prov", "raw": "80/B. § (1) bekezdésében", "edition": "2026-09-27"}
 {"act": "2005-CLXXXIII", "site": "82/A/(2)/b/ba", "targetAct": "2005-CLXXXIII", "target": "80/B/(1)", "status": "miss_prov", "raw": "80/B. § (1) bekezdésében", "edition": "2026-09-27"}
 {"act": "2005-CLXXXIII", "site": "82/A/(5)", "targetAct": "2005-CLXXXIII", "target": "82/A/(5)/f", "status": "miss_prov", "raw": "f) pont", "edition": "2026-09-27"}
-{"act": "2005-CLXXXIII", "site": "84/I/(3)", "targetAct": "2005-CLXXXIII", "target": "84/I/(3)/c", "status": "miss_prov", "raw": "c) pontja", "edition": "2026-09-27"}
 {"act": "2005-CLXXXIII", "site": "84/P/(1)", "targetAct": "2005-CLXXXIII", "target": "84/J/(1)/a", "status": "miss_prov", "raw": "84/J. § (1) bekezdés a) pontjában", "edition": "2026-09-27"}
 {"act": "2005-CLXXXIII", "site": "84/P/(2)", "targetAct": "2005-CLXXXIII", "target": "84/J/(1)/a", "status": "miss_prov", "raw": "84/J. § (1) bekezdés a) pontjában", "edition": "2026-09-27"}
 {"act": "2005-CLXXXIII", "site": "84/P/(3)", "targetAct": "2005-CLXXXIII", "target": "84/J/(1)/a", "status": "miss_prov", "raw": "84/J. § (1) bekezdés a) pontjában", "edition": "2026-09-27"}
@@ -11967,7 +11906,6 @@
 {"act": "2005-CLXXXIV", "site": "23/(2)/d", "targetAct": "2005-CLXXXIV", "target": "23/(4)", "status": "miss_prov", "raw": "(4) bekezdése", "edition": "2026-09-27"}
 {"act": "2006-V", "site": "preambulum", "targetAct": "2006-V", "target": "fejezet:I", "status": "miss_prov", "raw": "I. Fejezet", "edition": "2026-10-01"}
 {"act": "2006-V", "site": "9/F/(5)", "targetAct": "2006-V", "target": "32/(5)", "status": "miss_prov", "raw": "32. § (3)-(5) bekezdésétől", "edition": "2026-10-01"}
-{"act": "2006-V", "site": "20/(6)", "targetAct": "2006-V", "target": "20/(6)/i", "status": "miss_prov", "raw": "i) pontjában", "edition": "2026-10-01"}
 {"act": "2006-V", "site": "20/(6)", "targetAct": "2006-V", "target": "20/(6)/g", "status": "miss_prov", "raw": "g)-h) pontban", "edition": "2026-10-01"}
 {"act": "2006-V", "site": "20/(6)", "targetAct": "2006-V", "target": "20/(6)/h", "status": "miss_prov", "raw": "g)-h) pontban", "edition": "2026-10-01"}
 {"act": "2006-V", "site": "29/(3)", "targetAct": "2006-V", "target": "25/a", "status": "miss_prov", "raw": "25. § a)-b) pontjában", "edition": "2026-10-01"}
@@ -11980,7 +11918,6 @@
 {"act": "2006-V", "site": "52/(3)", "targetAct": "2006-V", "target": "52/(3)/d", "status": "miss_prov", "raw": "d) pont", "edition": "2026-10-01"}
 {"act": "2006-V", "site": "52/(3)", "targetAct": "2006-V", "target": "52/(3)/d", "status": "miss_prov", "raw": "d) pont", "edition": "2026-10-01"}
 {"act": "2006-V", "site": "55/(1)", "targetAct": "2006-V", "target": "fejezet:VIII", "status": "miss_prov", "raw": "VIII. Fejezet", "edition": "2026-10-01"}
-{"act": "2006-V", "site": "75/(2)", "targetAct": "2006-V", "target": "75/(2)/c", "status": "miss_prov", "raw": "c) pontja", "edition": "2026-10-01"}
 {"act": "2006-V", "site": "116/(6)", "targetAct": "2006-V", "target": "cim:3", "status": "miss_prov", "raw": "3. Címe", "edition": "2026-10-01"}
 {"act": "2006-V", "site": "125/(2)", "targetAct": "2006-V", "target": "89/(1)", "status": "miss_prov", "raw": "89. § (1) és (3) bekezdésében", "edition": "2026-10-01"}
 {"act": "2006-V", "site": "125/(2)", "targetAct": "2006-V", "target": "89/(3)", "status": "miss_prov", "raw": "89. § (1) és (3) bekezdésében", "edition": "2026-10-01"}
@@ -12128,7 +12065,6 @@
 {"act": "2006-LXV", "site": "1/(2)/a", "targetAct": "2006-LXV", "target": "8:2", "status": "miss_prov", "raw": "8:2. §", "edition": "2025-06-20"}
 {"act": "2006-LXV", "site": "13/(4)", "targetAct": "2006-LXV", "target": "121/(1)", "status": "miss_prov", "raw": "121. §-a (1) bekezdésének", "edition": "2025-06-20"}
 {"act": "2006-LXIX", "site": "3", "targetAct": "2006-LXIX", "target": "3/(2)", "status": "miss_prov", "raw": "(2) bekezdésében", "edition": "2020-04-01"}
-{"act": "2006-LXIX", "site": "17/(3)", "targetAct": "2006-LXIX", "target": "17/(3)/c", "status": "miss_prov", "raw": "c) pontjában", "edition": "2020-04-01"}
 {"act": "2006-LXIX", "site": "32/(2)/c/cb", "targetAct": "2006-LXIX", "target": "32/(3)", "status": "miss_prov", "raw": "(3) bekezdése", "edition": "2020-04-01"}
 {"act": "2006-LXIX", "site": "52/(6)", "targetAct": "2006-LXIX", "target": "52/(5)/a", "status": "miss_prov", "raw": "(5) bekezdésének a) és c) pontja", "edition": "2020-04-01"}
 {"act": "2006-LXIX", "site": "52/(6)", "targetAct": "2006-LXIX", "target": "52/(5)/c", "status": "miss_prov", "raw": "(5) bekezdésének a) és c) pontja", "edition": "2020-04-01"}
@@ -12437,7 +12373,6 @@
 {"act": "2006-CXXVII", "site": "94", "targetAct": "1992-XXXVIII", "target": "95/(4)", "status": "miss_act", "raw": "95. §-ának (4) bekezdése", "edition": "2008-01-01"}
 {"act": "2006-CXXVII", "site": "95", "targetAct": "1992-XXXVIII", "target": "12/B/(2)", "status": "miss_act", "raw": "12/B. §-ának (2) bekezdése", "edition": "2008-01-01"}
 {"act": "2006-CXXVII", "site": "95", "targetAct": "1992-XXXVIII", "target": "12/B/(2)", "status": "miss_act", "raw": "12/B. §-ának (2) bekezdése", "edition": "2008-01-01"}
-{"act": "2006-CXXXII", "site": "1/A/(5)", "targetAct": "2006-CXXXII", "target": "1/A/(5)/c", "status": "miss_prov", "raw": "c) pontja", "edition": "2026-01-01"}
 {"act": "2006-CXXXII", "site": "1/B/(1)/a", "targetAct": "2011-CXCVI", "target": "1/A/(11)", "status": "miss_prov", "raw": "1/A. § (11) bekezdése", "edition": "2026-01-01"}
 {"act": "2006-CXXXII", "site": "1/D/(1)", "targetAct": "2011-CXCIV", "target": "3/(1)/a", "status": "miss_prov", "raw": "3. § (1) bekezdés a) és b) pontjában", "edition": "2026-01-01"}
 {"act": "2006-CXXXII", "site": "1/D/(1)", "targetAct": "2011-CXCIV", "target": "3/(1)/b", "status": "miss_prov", "raw": "3. § (1) bekezdés a) és b) pontjában", "edition": "2026-01-01"}
@@ -12464,9 +12399,10 @@
 {"act": "2007-I", "site": "87/(3)", "targetAct": "2007-I", "target": "87/(3)/a", "status": "miss_prov", "raw": "a), c) és e) pontjában", "edition": "2026-10-01"}
 {"act": "2007-I", "site": "87/(3)", "targetAct": "2007-I", "target": "87/(3)/c", "status": "miss_prov", "raw": "a), c) és e) pontjában", "edition": "2026-10-01"}
 {"act": "2007-I", "site": "87/(3)", "targetAct": "2007-I", "target": "87/(3)/e", "status": "miss_prov", "raw": "a), c) és e) pontjában", "edition": "2026-10-01"}
-{"act": "2007-I", "site": "87/(3)", "targetAct": "2007-I", "target": "87/(3)/c", "status": "miss_prov", "raw": "c)-e) pontjában", "edition": "2026-10-01"}
-{"act": "2007-I", "site": "87/(3)", "targetAct": "2007-I", "target": "87/(3)/d", "status": "miss_prov", "raw": "c)-e) pontjában", "edition": "2026-10-01"}
-{"act": "2007-I", "site": "87/(3)", "targetAct": "2007-I", "target": "87/(3)/e", "status": "miss_prov", "raw": "c)-e) pontjában", "edition": "2026-10-01"}
+{"act": "2007-I", "site": "87/(3)", "targetAct": "2007-I", "target": "87/(3)/a", "status": "miss_prov", "raw": "a), valamint c)-e) pontjában", "edition": "2026-10-01"}
+{"act": "2007-I", "site": "87/(3)", "targetAct": "2007-I", "target": "87/(3)/c", "status": "miss_prov", "raw": "a), valamint c)-e) pontjában", "edition": "2026-10-01"}
+{"act": "2007-I", "site": "87/(3)", "targetAct": "2007-I", "target": "87/(3)/d", "status": "miss_prov", "raw": "a), valamint c)-e) pontjában", "edition": "2026-10-01"}
+{"act": "2007-I", "site": "87/(3)", "targetAct": "2007-I", "target": "87/(3)/e", "status": "miss_prov", "raw": "a), valamint c)-e) pontjában", "edition": "2026-10-01"}
 {"act": "2007-I", "site": "90/(1)", "targetAct": "1989-III", "target": "5", "status": "miss_act", "raw": "5. §-a", "edition": "2026-10-01"}
 {"act": "2007-I", "site": "90/(1)", "targetAct": "1989-III", "target": "5", "status": "miss_act", "raw": "5. §", "edition": "2026-10-01"}
 {"act": "2007-I", "site": "91/(1)", "targetAct": "1992-LXIII", "target": "2/n:20", "status": "miss_act", "raw": "2. § 20. pontja", "edition": "2026-10-01"}
@@ -12488,16 +12424,11 @@
 {"act": "2007-XVII", "site": "27/(3)", "targetAct": "2007-XVII", "target": "fejezet:II", "status": "miss_prov", "raw": "II. fejezete", "edition": "2026-10-01"}
 {"act": "2007-XVII", "site": "27/(3)", "targetAct": "2007-XVII", "target": "cim:VII", "status": "miss_prov", "raw": "VII. Cím", "edition": "2026-10-01"}
 {"act": "2007-XVII", "site": "27/A", "targetAct": "2007-XVII", "target": "27/A/(1)/c", "status": "miss_prov", "raw": "(1) bekezdés c) pontjának", "edition": "2026-10-01"}
-{"act": "2007-XVII", "site": "41/(6)", "targetAct": "2007-XVII", "target": "41/(6)/g", "status": "miss_prov", "raw": "g) pontjaiban", "edition": "2026-10-01"}
 {"act": "2007-XVII", "site": "43/A", "targetAct": "2007-XVII", "target": "43/A/(3)/n:1", "status": "miss_prov", "raw": "(3) bekezdés 1-42. pontjában", "edition": "2026-10-01"}
 {"act": "2007-XVII", "site": "43/A", "targetAct": "2007-XVII", "target": "43/A/(3)/n:42", "status": "miss_prov", "raw": "(3) bekezdés 1-42. pontjában", "edition": "2026-10-01"}
 {"act": "2007-XVII", "site": "43/A", "targetAct": "2007-XVII", "target": "43/A/(3)/n:1", "status": "miss_prov", "raw": "(3) bekezdés 1-42. pontjában", "edition": "2026-10-01"}
 {"act": "2007-XVII", "site": "43/A", "targetAct": "2007-XVII", "target": "43/A/(3)/n:42", "status": "miss_prov", "raw": "(3) bekezdés 1-42. pontjában", "edition": "2026-10-01"}
 {"act": "2007-XVII", "site": "44/(4)", "targetAct": "2007-XVII", "target": "44/(4)/e", "status": "miss_prov", "raw": "e) pontja", "edition": "2026-10-01"}
-{"act": "2007-XVII", "site": "48/(3)", "targetAct": "2007-XVII", "target": "48/(3)/e", "status": "miss_prov", "raw": "e)-h) pontjaiban", "edition": "2026-10-01"}
-{"act": "2007-XVII", "site": "48/(3)", "targetAct": "2007-XVII", "target": "48/(3)/f", "status": "miss_prov", "raw": "e)-h) pontjaiban", "edition": "2026-10-01"}
-{"act": "2007-XVII", "site": "48/(3)", "targetAct": "2007-XVII", "target": "48/(3)/g", "status": "miss_prov", "raw": "e)-h) pontjaiban", "edition": "2026-10-01"}
-{"act": "2007-XVII", "site": "48/(3)", "targetAct": "2007-XVII", "target": "48/(3)/h", "status": "miss_prov", "raw": "e)-h) pontjaiban", "edition": "2026-10-01"}
 {"act": "2007-XVII", "site": "53", "targetAct": "2007-XVII", "target": "53/(4)", "status": "miss_prov", "raw": "(4) bekezdése", "edition": "2026-10-01"}
 {"act": "2007-XVII", "site": "55/(4c)", "targetAct": "2007-XVII", "target": "55/(4c)/d", "status": "miss_prov", "raw": "d) pont", "edition": "2026-10-01"}
 {"act": "2007-XVII", "site": "55/(4c)", "targetAct": "2007-XVII", "target": "55/(4c)/e", "status": "miss_prov", "raw": "e) pont", "edition": "2026-10-01"}
@@ -12579,8 +12510,6 @@
 {"act": "2007-LXXV", "site": "67/C", "targetAct": "2007-LXXV", "target": "67/C/(5)", "status": "miss_prov", "raw": "(4) és (5) bekezdését", "edition": "2026-09-27"}
 {"act": "2007-LXXV", "site": "68/(2)/a", "targetAct": "2007-LXXV", "target": "68/(1)/c", "status": "miss_prov", "raw": "(1) bekezdés c) pontja", "edition": "2026-09-27"}
 {"act": "2007-LXXV", "site": "68/(2)/b", "targetAct": "2007-LXXV", "target": "68/(1)/c", "status": "miss_prov", "raw": "(1) bekezdés c) pontja", "edition": "2026-09-27"}
-{"act": "2007-LXXV", "site": "72/(1)/c", "targetAct": "2007-LXXV", "target": "72/(1)/n", "status": "miss_prov", "raw": "n) és o) pontja", "edition": "2026-09-27"}
-{"act": "2007-LXXV", "site": "72/(1)/c", "targetAct": "2007-LXXV", "target": "72/(1)/o", "status": "miss_prov", "raw": "n) és o) pontja", "edition": "2026-09-27"}
 {"act": "2007-LXXV", "site": "173/A/(3)", "targetAct": "2007-LXXV", "target": "112/(1)/h", "status": "miss_prov", "raw": "112. § (1) bekezdés h) pontja", "edition": "2026-09-27"}
 {"act": "2007-LXXV", "site": "196/(1a)", "targetAct": "2007-LXXV", "target": "196/(1a)/c", "status": "miss_prov", "raw": "c) pontjában", "edition": "2026-09-27"}
 {"act": "2007-LXXV", "site": "203/(1)", "targetAct": "1997-LV", "target": "act", "status": "miss_act", "raw": "1997. évi LV. törvény", "edition": "2026-09-27"}
@@ -12652,13 +12581,9 @@
 {"act": "2007-LXXV", "site": "227/(1)/e", "targetAct": "2005-CXII", "target": "31", "status": "miss_act", "raw": "31. §-a", "edition": "2026-09-27"}
 {"act": "2007-LXXV", "site": "227/(2)/a", "targetAct": "2003-LX", "target": "150", "status": "miss_act", "raw": "150. §-a", "edition": "2026-09-27"}
 {"act": "2007-LXXV", "site": "227/(2)/b", "targetAct": "1996-CXII", "target": "133/A", "status": "miss_act", "raw": "133/A. §-a", "edition": "2026-09-27"}
-{"act": "2007-LXXX", "site": "31/A/(9)", "targetAct": "2007-LXXX", "target": "31/A/(9)/f", "status": "miss_prov", "raw": "f) pontja", "edition": "2026-10-01"}
 {"act": "2007-LXXX", "site": "53/(6)", "targetAct": "2007-LXXX", "target": "53/(7)/h", "status": "miss_prov", "raw": "és (7) bekezdés h) pontja", "edition": "2026-10-01"}
 {"act": "2007-LXXX", "site": "85/(7)", "targetAct": "1993-XXVI", "target": "act", "status": "miss_act", "raw": "1993. évi XXVI. törvény", "edition": "2026-10-01"}
 {"act": "2007-LXXX", "site": "85/(7)", "targetAct": "1997-CXXXIX", "target": "act", "status": "miss_act", "raw": "1997. évi CXXXIX. törvény", "edition": "2026-10-01"}
-{"act": "2007-LXXX", "site": "87/(4)/b", "targetAct": "2007-LXXX", "target": "87/(4)/j", "status": "miss_prov", "raw": "j)-l) pontjában", "edition": "2026-10-01"}
-{"act": "2007-LXXX", "site": "87/(4)/b", "targetAct": "2007-LXXX", "target": "87/(4)/k", "status": "miss_prov", "raw": "j)-l) pontjában", "edition": "2026-10-01"}
-{"act": "2007-LXXX", "site": "87/(4)/b", "targetAct": "2007-LXXX", "target": "87/(4)/l", "status": "miss_prov", "raw": "j)-l) pontjában", "edition": "2026-10-01"}
 {"act": "2007-LXXX", "site": "89/A/(1)", "targetAct": "2007-LXXX", "target": "89/A/(1)/a", "status": "miss_prov", "raw": "(1) bekezdés a) pontjában", "edition": "2026-10-01"}
 {"act": "2007-LXXX", "site": "89/B/(1)", "targetAct": "2007-LXXX", "target": "89/B/(1)/e", "status": "miss_prov", "raw": "(1) bekezdés e) pontjában", "edition": "2026-10-01"}
 {"act": "2007-LXXX", "site": "90/(3)/a", "targetAct": "1997-CXXXIX", "target": "act", "status": "miss_act", "raw": "1997. évi CXXXIX. törvény", "edition": "2026-10-01"}
@@ -12893,7 +12818,6 @@
 {"act": "2007-CXXIII", "site": "24/(4)", "targetAct": "2007-CXXIII", "target": "24/(4)/l", "status": "miss_prov", "raw": "l) pont", "edition": "2026-10-01"}
 {"act": "2007-CXXIII", "site": "32/A/(5)", "targetAct": "2007-CXXIII", "target": "32/A/(5)/e", "status": "miss_prov", "raw": "e) pont", "edition": "2026-10-01"}
 {"act": "2007-CXXIII", "site": "35/(4)", "targetAct": "2007-CXXIII", "target": "35/(4)/l", "status": "miss_prov", "raw": "l) pont", "edition": "2026-10-01"}
-{"act": "2007-CXXIII", "site": "36/(2)/b", "targetAct": "2007-CXXIII", "target": "36/(2)/o", "status": "miss_prov", "raw": "o) pont", "edition": "2026-10-01"}
 {"act": "2007-CXXIII", "site": "41/(2)", "targetAct": "2007-CXXIII", "target": "42/(2)/m", "status": "miss_prov", "raw": "42. § (2) bekezdésnek m) pontja", "edition": "2026-10-01"}
 {"act": "2007-CXXIII", "site": "44/(1)", "targetAct": "2015-LXXIX", "target": "act", "status": "miss_act", "raw": "2015. évi LXXIX. törvény", "edition": "2026-10-01"}
 {"act": "2007-CXXIII", "site": "44/(1)", "targetAct": "2015-LXXIX", "target": "act", "status": "miss_act", "raw": "2015. évi LXXIX. törvény", "edition": "2026-10-01"}
@@ -12910,7 +12834,6 @@
 {"act": "2007-CXXVII", "site": "20/(2)/a", "targetAct": "2007-CXXVII", "target": "20/(2)/d", "status": "miss_prov", "raw": "d) pontban", "edition": "2026-09-15"}
 {"act": "2007-CXXVII", "site": "29/c", "targetAct": "2007-CXXVII", "target": "fejezet:6", "status": "miss_prov", "raw": "6. fejezet", "edition": "2026-09-15"}
 {"act": "2007-CXXVII", "site": "88/(3)", "targetAct": "2007-CXXVII", "target": "88/(3)/b", "status": "miss_prov", "raw": "b) pontja", "edition": "2026-09-15"}
-{"act": "2007-CXXVII", "site": "88/(6)", "targetAct": "2007-CXXVII", "target": "88/(6)/b", "status": "miss_prov", "raw": "b) pontja", "edition": "2026-09-15"}
 {"act": "2007-CXXVII", "site": "90/(3)", "targetAct": "2007-CXXVII", "target": "90/(4)", "status": "miss_prov", "raw": "(3) és (4) bekezdése", "edition": "2026-09-15"}
 {"act": "2007-CXXVII", "site": "93/(1)/o", "targetAct": "2007-CXXVII", "target": "fejezet:6", "status": "miss_prov", "raw": "6. fejezet", "edition": "2026-09-15"}
 {"act": "2007-CXXVII", "site": "94/(2)/k", "targetAct": "2007-CXXVII", "target": "fejezet:XXVI", "status": "miss_prov", "raw": "XXVI. fejezetében", "edition": "2026-09-15"}
@@ -13211,13 +13134,18 @@
 {"act": "2007-CXXXVIII", "site": "4/(2)/n:51", "targetAct": "2007-CXXXVIII", "target": "4/(1)/n:14", "status": "miss_prov", "raw": "(1) bekezdés 14. pontjában", "edition": "2026-11-26"}
 {"act": "2007-CXXXVIII", "site": "4/(2)/n:58", "targetAct": "2007-CXXXVIII", "target": "6/(1)/n:8", "status": "miss_prov", "raw": "6. § (1) bekezdés 8. pontjában", "edition": "2026-11-26"}
 {"act": "2007-CXXXVIII", "site": "6/A", "targetAct": "2007-CXXXVIII", "target": "6/A/(3)", "status": "miss_prov", "raw": "(3) bekezdésében", "edition": "2026-11-26"}
-{"act": "2007-CXXXVIII", "site": "8/(1a)", "targetAct": "2007-CXXXVIII", "target": "8/(1a)/i", "status": "miss_prov", "raw": "i) pontjában", "edition": "2026-11-26"}
 {"act": "2007-CXXXVIII", "site": "8/(5)/d", "targetAct": "2007-CXXXVIII", "target": "3/(1)/i", "status": "miss_prov", "raw": "3. § (1) bekezdésének i) pontja", "edition": "2026-11-26"}
 {"act": "2007-CXXXVIII", "site": "8/(5)/h", "targetAct": "2007-CXXXVIII", "target": "6/(1)", "status": "miss_prov", "raw": "6. § (1) bekezdésében", "edition": "2026-11-26"}
-{"act": "2007-CXXXVIII", "site": "8/(6)/a", "targetAct": "2007-CXXXVIII", "target": "8/(6)/j", "status": "miss_prov", "raw": "j) és k) pontjában", "edition": "2026-11-26"}
-{"act": "2007-CXXXVIII", "site": "8/(6)/a", "targetAct": "2007-CXXXVIII", "target": "8/(6)/k", "status": "miss_prov", "raw": "j) és k) pontjában", "edition": "2026-11-26"}
-{"act": "2007-CXXXVIII", "site": "8/(6)/b", "targetAct": "2007-CXXXVIII", "target": "8/(6)/j", "status": "miss_prov", "raw": "j) és k) pontjában", "edition": "2026-11-26"}
-{"act": "2007-CXXXVIII", "site": "8/(6)/b", "targetAct": "2007-CXXXVIII", "target": "8/(6)/k", "status": "miss_prov", "raw": "j) és k) pontjában", "edition": "2026-11-26"}
+{"act": "2007-CXXXVIII", "site": "8/(6)/a", "targetAct": "2007-LXXXVI", "target": "6/e", "status": "miss_prov", "raw": "6. § e)-g), valamint j) és k) pontjában", "edition": "2026-11-26"}
+{"act": "2007-CXXXVIII", "site": "8/(6)/a", "targetAct": "2007-LXXXVI", "target": "6/f", "status": "miss_prov", "raw": "6. § e)-g), valamint j) és k) pontjában", "edition": "2026-11-26"}
+{"act": "2007-CXXXVIII", "site": "8/(6)/a", "targetAct": "2007-LXXXVI", "target": "6/g", "status": "miss_prov", "raw": "6. § e)-g), valamint j) és k) pontjában", "edition": "2026-11-26"}
+{"act": "2007-CXXXVIII", "site": "8/(6)/a", "targetAct": "2007-LXXXVI", "target": "6/j", "status": "miss_prov", "raw": "6. § e)-g), valamint j) és k) pontjában", "edition": "2026-11-26"}
+{"act": "2007-CXXXVIII", "site": "8/(6)/a", "targetAct": "2007-LXXXVI", "target": "6/k", "status": "miss_prov", "raw": "6. § e)-g), valamint j) és k) pontjában", "edition": "2026-11-26"}
+{"act": "2007-CXXXVIII", "site": "8/(6)/b", "targetAct": "2008-XL", "target": "6/e", "status": "miss_prov", "raw": "6. § e)-g), valamint j) és k) pontjában", "edition": "2026-11-26"}
+{"act": "2007-CXXXVIII", "site": "8/(6)/b", "targetAct": "2008-XL", "target": "6/f", "status": "miss_prov", "raw": "6. § e)-g), valamint j) és k) pontjában", "edition": "2026-11-26"}
+{"act": "2007-CXXXVIII", "site": "8/(6)/b", "targetAct": "2008-XL", "target": "6/g", "status": "miss_prov", "raw": "6. § e)-g), valamint j) és k) pontjában", "edition": "2026-11-26"}
+{"act": "2007-CXXXVIII", "site": "8/(6)/b", "targetAct": "2008-XL", "target": "6/j", "status": "miss_prov", "raw": "6. § e)-g), valamint j) és k) pontjában", "edition": "2026-11-26"}
+{"act": "2007-CXXXVIII", "site": "8/(6)/b", "targetAct": "2008-XL", "target": "6/k", "status": "miss_prov", "raw": "6. § e)-g), valamint j) és k) pontjában", "edition": "2026-11-26"}
 {"act": "2007-CXXXVIII", "site": "8/A/(1)", "targetAct": "2007-CXXXVIII", "target": "8/A/(1)/n:1", "status": "miss_prov", "raw": "(1) bekezdés 1. pont", "edition": "2026-11-26"}
 {"act": "2007-CXXXVIII", "site": "8/A/(4)", "targetAct": "2007-CXXXVIII", "target": "8/A/(1)/n:1", "status": "miss_prov", "raw": "(1) bekezdés 1. pont", "edition": "2026-11-26"}
 {"act": "2007-CXXXVIII", "site": "8/A/(4)", "targetAct": "2007-CXXXVIII", "target": "8/A/(1)/n:1", "status": "miss_prov", "raw": "(1) bekezdés 1. pont", "edition": "2026-11-26"}
@@ -13247,12 +13175,7 @@
 {"act": "2007-CXXXVIII", "site": "22/(5)/a", "targetAct": "1978-IV", "target": "act", "status": "miss_act", "raw": "1978. évi IV. törvény", "edition": "2026-11-26"}
 {"act": "2007-CXXXVIII", "site": "22/(5)/a", "targetAct": "1978-IV", "target": "act", "status": "miss_act", "raw": "1978. évi IV. törvény", "edition": "2026-11-26"}
 {"act": "2007-CXXXVIII", "site": "22/(5)/a", "targetAct": "1978-IV", "target": "act", "status": "miss_act", "raw": "1978. évi IV. törvény", "edition": "2026-11-26"}
-{"act": "2007-CXXXVIII", "site": "24/(1a)/b", "targetAct": "2007-CXXXVIII", "target": "24/(1a)/j", "status": "miss_prov", "raw": "j) és k) pontban", "edition": "2026-11-26"}
-{"act": "2007-CXXXVIII", "site": "24/(1a)/b", "targetAct": "2007-CXXXVIII", "target": "24/(1a)/k", "status": "miss_prov", "raw": "j) és k) pontban", "edition": "2026-11-26"}
 {"act": "2007-CXXXVIII", "site": "26/C/(2)", "targetAct": "2007-CXXXVIII", "target": "316/A", "status": "miss_prov", "raw": "316/A. §-ának", "edition": "2026-11-26"}
-{"act": "2007-CXXXVIII", "site": "27/(4a)", "targetAct": "2007-CXXXVIII", "target": "27/(4a)/k", "status": "miss_prov", "raw": "k) pontja", "edition": "2026-11-26"}
-{"act": "2007-CXXXVIII", "site": "27/(7a)", "targetAct": "2007-CXXXVIII", "target": "27/(7a)/k", "status": "miss_prov", "raw": "k) pontja", "edition": "2026-11-26"}
-{"act": "2007-CXXXVIII", "site": "51/(3)", "targetAct": "2007-CXXXVIII", "target": "51/(3)/c", "status": "miss_prov", "raw": "c) pontjában", "edition": "2026-11-26"}
 {"act": "2007-CXXXVIII", "site": "117/(10)", "targetAct": "2007-CXXXVIII", "target": "57/(1)/c", "status": "miss_prov", "raw": "57. § (1) bekezdés c) pontjában", "edition": "2026-11-26"}
 {"act": "2007-CXXXVIII", "site": "120/n", "targetAct": "2007-CXXXVIII", "target": "161/D/(8)", "status": "miss_prov", "raw": "161/D. § (8) bekezdése", "edition": "2026-11-26"}
 {"act": "2007-CXXXVIII", "site": "120/v", "targetAct": "2007-CXXXVIII", "target": "15/A", "status": "miss_prov", "raw": "15/A. §", "edition": "2026-11-26"}
@@ -13656,8 +13579,6 @@
 {"act": "2008-XLVI", "site": "38/A/(3a)", "targetAct": "2013-CII", "target": "42/(1)", "status": "miss_prov", "raw": "42. § (1)-(2) bekezdésében", "edition": "2026-10-24"}
 {"act": "2008-XLVI", "site": "38/A/(3a)", "targetAct": "2013-CII", "target": "42/(2)", "status": "miss_prov", "raw": "42. § (1)-(2) bekezdésében", "edition": "2026-10-24"}
 {"act": "2008-XLVI", "site": "38/A/(4)/j", "targetAct": "2008-XLVI", "target": "10/(1)/n:21", "status": "miss_prov", "raw": "10. § (1) bekezdés 21. pontja", "edition": "2026-10-24"}
-{"act": "2008-XLVI", "site": "52/(2)", "targetAct": "2008-XLVI", "target": "52/(2)/s", "status": "miss_prov", "raw": "s) és t) pontjában", "edition": "2026-10-24"}
-{"act": "2008-XLVI", "site": "52/(2)", "targetAct": "2008-XLVI", "target": "52/(2)/t", "status": "miss_prov", "raw": "s) és t) pontjában", "edition": "2026-10-24"}
 {"act": "2008-XLVI", "site": "53/A/b", "targetAct": "2008-XLVI", "target": "53/A/(4)", "status": "miss_prov", "raw": "(4) bekezdése", "edition": "2026-10-24"}
 {"act": "2008-XLVI", "site": "57/y", "targetAct": "2008-XLVI", "target": "57/(2)", "status": "miss_prov", "raw": "(2) bekezdésében", "edition": "2026-10-24"}
 {"act": "2008-XLVI", "site": "75/a", "targetAct": "2000-XXXV", "target": "act", "status": "miss_act", "raw": "2000. évi XXXV. törvény", "edition": "2026-10-24"}
@@ -14287,7 +14208,6 @@
 {"act": "2009-XLVII", "site": "98/(2)/a", "targetAct": "2009-XLVII", "target": "resz:3", "status": "miss_prov", "raw": "Harmadik Része", "edition": "2026-10-24"}
 {"act": "2009-XLVII", "site": "98/(2)/b", "targetAct": "2009-XLVII", "target": "98/(1)/p", "status": "miss_prov", "raw": "(1) bekezdés p) pontja", "edition": "2026-10-24"}
 {"act": "2009-XLVII", "site": "100", "targetAct": "2015-CCXXII", "target": "108/(2)", "status": "miss_act", "raw": "108. § (2) bekezdése", "edition": "2026-10-24"}
-{"act": "2009-L", "site": "21/(1)", "targetAct": "2009-L", "target": "21/(1)/b", "status": "miss_prov", "raw": "b) pontja", "edition": "2026-09-27"}
 {"act": "2009-L", "site": "24/(1)/d", "targetAct": "2016-CXXX", "target": "36/(1)", "status": "miss_prov", "raw": "36. § (1) bekezdés", "edition": "2026-09-27"}
 {"act": "2009-L", "site": "27/(1)/b", "targetAct": "2009-L", "target": "27/(5)", "status": "miss_prov", "raw": "(4)-(7) bekezdésében", "edition": "2026-09-27"}
 {"act": "2009-L", "site": "27/(1)/b", "targetAct": "2009-L", "target": "27/(6)", "status": "miss_prov", "raw": "(4)-(7) bekezdésében", "edition": "2026-09-27"}
@@ -16219,7 +16139,10 @@
 {"act": "2010-CXXXV", "site": "28/(1)", "targetAct": "2010-CXXXV", "target": "76/A", "status": "miss_prov", "raw": "76/A. §-sal", "edition": "2010-12-24"}
 {"act": "2010-CXXXV", "site": "28/(1)", "targetAct": "2010-CXXXV", "target": "76/A", "status": "miss_prov", "raw": "76/A. §", "edition": "2010-12-24"}
 {"act": "2010-CXXXV", "site": "28/(1)", "targetAct": "2010-CXXXV", "target": "75/(1)/b", "status": "miss_prov", "raw": "75. § (1) bekezdésének b) pontja", "edition": "2010-12-24"}
-{"act": "2010-CXXXV", "site": "29/(1)", "targetAct": "2010-CXXXV", "target": "29/(1)/g", "status": "miss_prov", "raw": "g) pontjában", "edition": "2010-12-24"}
+{"act": "2010-CXXXV", "site": "29/(1)", "targetAct": "2010-CXXXV", "target": "75/(1)/a", "status": "miss_prov", "raw": "75. § (1) bekezdés a)-c), és g) pontjában", "edition": "2010-12-24"}
+{"act": "2010-CXXXV", "site": "29/(1)", "targetAct": "2010-CXXXV", "target": "75/(1)/b", "status": "miss_prov", "raw": "75. § (1) bekezdés a)-c), és g) pontjában", "edition": "2010-12-24"}
+{"act": "2010-CXXXV", "site": "29/(1)", "targetAct": "2010-CXXXV", "target": "75/(1)/c", "status": "miss_prov", "raw": "75. § (1) bekezdés a)-c), és g) pontjában", "edition": "2010-12-24"}
+{"act": "2010-CXXXV", "site": "29/(1)", "targetAct": "2010-CXXXV", "target": "75/(1)/g", "status": "miss_prov", "raw": "75. § (1) bekezdés a)-c), és g) pontjában", "edition": "2010-12-24"}
 {"act": "2010-CXXXV", "site": "29/(2)", "targetAct": "2010-CXXXV", "target": "75/(1)/a", "status": "miss_prov", "raw": "75. § (1) bekezdés a)-c) és g) pontjában", "edition": "2010-12-24"}
 {"act": "2010-CXXXV", "site": "29/(2)", "targetAct": "2010-CXXXV", "target": "75/(1)/b", "status": "miss_prov", "raw": "75. § (1) bekezdés a)-c) és g) pontjában", "edition": "2010-12-24"}
 {"act": "2010-CXXXV", "site": "29/(2)", "targetAct": "2010-CXXXV", "target": "75/(1)/c", "status": "miss_prov", "raw": "75. § (1) bekezdés a)-c) és g) pontjában", "edition": "2010-12-24"}
@@ -16408,7 +16331,6 @@
 {"act": "2010-CLXXXV", "site": "108/A/(1)", "targetAct": "2012-I", "target": "108/B", "status": "miss_prov", "raw": "108/B. §-ban", "edition": "2026-11-20"}
 {"act": "2010-CLXXXV", "site": "112/(3)/e", "targetAct": "1996-I", "target": "act", "status": "miss_act", "raw": "1996. évi I. törvény", "edition": "2026-11-20"}
 {"act": "2010-CLXXXV", "site": "124/(5)/e", "targetAct": "1996-I", "target": "act", "status": "miss_act", "raw": "1996. évi I. törvény", "edition": "2026-11-20"}
-{"act": "2010-CLXXXV", "site": "129/(4)", "targetAct": "2010-CLXXXV", "target": "129/(4)/f", "status": "miss_prov", "raw": "f) pont", "edition": "2026-11-20"}
 {"act": "2010-CLXXXV", "site": "136/(2)", "targetAct": "2010-CLXXXV", "target": "melleklet:4", "status": "miss_prov", "raw": "4. melléklete", "edition": "2026-11-20"}
 {"act": "2010-CLXXXV", "site": "137/(5)", "targetAct": "2010-CLXXXV", "target": "melleklet:5", "status": "miss_prov", "raw": "5. számú melléklete", "edition": "2026-11-20"}
 {"act": "2010-CLXXXV", "site": "139/(3)", "targetAct": "2010-CLXXXV", "target": "111/A/(2)", "status": "miss_prov", "raw": "111/A. § (2) és (2a) bekezdésében", "edition": "2026-11-20"}
@@ -16807,7 +16729,6 @@
 {"act": "2011-CXLIII", "site": "5/(3)", "targetAct": "2011-CXLIII", "target": "8", "status": "miss_prov", "raw": "8-10. §", "edition": "2022-05-25"}
 {"act": "2011-CXLIII", "site": "5/(3)", "targetAct": "2011-CXLIII", "target": "9", "status": "miss_prov", "raw": "8-10. §", "edition": "2022-05-25"}
 {"act": "2011-CXLIII", "site": "5/(3)", "targetAct": "2011-CXLIII", "target": "10", "status": "miss_prov", "raw": "8-10. §", "edition": "2022-05-25"}
-{"act": "2011-CLI", "site": "21/(5)", "targetAct": "2011-CLI", "target": "21/(5)/j", "status": "miss_prov", "raw": "j) pontjában", "edition": "2026-09-19"}
 {"act": "2011-CLI", "site": "23/A/(1)", "targetAct": "2011-CLI", "target": "23/A/(5)", "status": "miss_prov", "raw": "(5) bekezdése", "edition": "2026-09-19"}
 {"act": "2011-CLI", "site": "23/A/(1)", "targetAct": "2011-CLI", "target": "23/A/(5)/a", "status": "miss_prov", "raw": "(5) bekezdés a) pontjában", "edition": "2026-09-19"}
 {"act": "2011-CLI", "site": "24/A/(1)", "targetAct": "2011-CLI", "target": "24/A/(5)/b", "status": "miss_prov", "raw": "(5) bekezdés b) pontjában", "edition": "2026-09-19"}
@@ -17058,7 +16979,6 @@
 {"act": "2011-CLXXXI", "site": "62/(1)", "targetAct": "1992-XXXVIII", "target": "act", "status": "miss_act", "raw": "1992. évi XXXVIII. törvény", "edition": "2026-09-27"}
 {"act": "2011-CLXXXI", "site": "62/(4)", "targetAct": "2013-V", "target": "74/C/(7)", "status": "miss_prov", "raw": "74/C. § (7) bekezdése", "edition": "2026-09-27"}
 {"act": "2011-CLXXXI", "site": "70/A/(4)", "targetAct": "2011-CCVI", "target": "84/(5)", "status": "miss_prov", "raw": "84. § (5) bekezdésben", "edition": "2026-09-27"}
-{"act": "2011-CLXXXI", "site": "71/C/(2)", "targetAct": "2011-CLXXXI", "target": "71/C/(2)/c", "status": "miss_prov", "raw": "c) pontja", "edition": "2026-09-27"}
 {"act": "2011-CLXXXI", "site": "84/(2)", "targetAct": "2011-CLXXXI", "target": "83/(1)/i", "status": "miss_prov", "raw": "83. § (1) bekezdés i) pontjában", "edition": "2026-09-27"}
 {"act": "2011-CLXXXI", "site": "95/A/(1)", "targetAct": "2011-CCVI", "target": "91/(1)", "status": "miss_prov", "raw": "91. § (1) bekezdés", "edition": "2026-09-27"}
 {"act": "2011-CLXXXI", "site": "95/A/(1)", "targetAct": "2011-CCVI", "target": "92/(1)/a", "status": "miss_prov", "raw": "92. § (1) bekezdés a) és e)-p) pontja", "edition": "2026-09-27"}
@@ -17088,7 +17008,6 @@
 {"act": "2011-CLXXXIX", "site": "146/B/(1)", "targetAct": "2016-LIV", "target": "act", "status": "miss_act", "raw": "2016. évi LIV. törvény", "edition": "2026-10-01"}
 {"act": "2011-CLXXXIX", "site": "146/E/(1)", "targetAct": "2011-CLXXXIX", "target": "146/B/(2)/a", "status": "miss_prov", "raw": "146/B. § (1) bekezdése, (2) bekezdés a) pontja", "edition": "2026-10-01"}
 {"act": "2011-CLXXXIX", "site": "146/F", "targetAct": "2016-CLXXXV", "target": "72/(2)", "status": "miss_act", "raw": "72. § (2) bekezdése", "edition": "2026-10-01"}
-{"act": "2011-CXC", "site": "7/(1a)", "targetAct": "2011-CXC", "target": "7/(1a)/m", "status": "miss_prov", "raw": "m) pontja", "edition": "2026-10-24"}
 {"act": "2011-CXC", "site": "41/(11)", "targetAct": "2011-CXC", "target": "41/(11)/e", "status": "miss_prov", "raw": "e) pont", "edition": "2026-10-24"}
 {"act": "2011-CXC", "site": "46/(13)", "targetAct": "2011-CXC", "target": "2/n:3", "status": "miss_prov", "raw": "2. § 3. pontja", "edition": "2026-10-24"}
 {"act": "2011-CXC", "site": "46/(13)", "targetAct": "2011-CXC", "target": "16/(2)/a", "status": "miss_prov", "raw": "16. § (2) bekezdés a)-b) pontja", "edition": "2026-10-24"}
@@ -17211,10 +17130,6 @@
 {"act": "2011-CXCV", "site": "111/Q/(2)", "targetAct": "2023-CXIV", "target": "23/(2b)", "status": "miss_act", "raw": "23. § (2a) és (2b) bekezdése", "edition": "2026-10-01"}
 {"act": "2011-CXCV", "site": "111/R/(1)", "targetAct": "1997-CLIV", "target": "11/A/(1)", "status": "miss_prov", "raw": "11/A. § (1) bekezdése", "edition": "2026-10-01"}
 {"act": "2011-CXCV", "site": "111/T", "targetAct": "2023-XXXVIII", "target": "45/(5)", "status": "miss_prov", "raw": "45. § (5) bekezdését", "edition": "2026-10-01"}
-{"act": "2011-CXCVI", "site": "12/(3)", "targetAct": "2011-CXCVI", "target": "12/(3)/h", "status": "miss_prov", "raw": "h)-k) pontja", "edition": "2026-10-01"}
-{"act": "2011-CXCVI", "site": "12/(3)", "targetAct": "2011-CXCVI", "target": "12/(3)/i", "status": "miss_prov", "raw": "h)-k) pontja", "edition": "2026-10-01"}
-{"act": "2011-CXCVI", "site": "12/(3)", "targetAct": "2011-CXCVI", "target": "12/(3)/j", "status": "miss_prov", "raw": "h)-k) pontja", "edition": "2026-10-01"}
-{"act": "2011-CXCVI", "site": "12/(3)", "targetAct": "2011-CXCVI", "target": "12/(3)/k", "status": "miss_prov", "raw": "h)-k) pontja", "edition": "2026-10-01"}
 {"act": "2011-CXCVI", "site": "18/(10)", "targetAct": "2012-LXXXIV", "target": "act", "status": "miss_act", "raw": "2012. évi LXXXIV. törvény", "edition": "2026-10-01"}
 {"act": "2011-CXCVI", "site": "18/(13)", "targetAct": "2015-CCXVI", "target": "act", "status": "miss_act", "raw": "2015. évi CCXVI. törvény", "edition": "2026-10-01"}
 {"act": "2011-CXCVI", "site": "18/A", "targetAct": "2012-CCXVIII", "target": "act", "status": "miss_act", "raw": "2012. évi CCXVIII. törvény", "edition": "2026-10-01"}
@@ -17490,15 +17405,11 @@
 {"act": "2012-I", "site": "229/(8)", "targetAct": "2013-V", "target": "6", "status": "miss_prov", "raw": "6:186-189. §", "edition": "2026-11-14"}
 {"act": "2012-I", "site": "229/(8)", "targetAct": "2013-V", "target": "186:189", "status": "miss_prov", "raw": "6:186-189. §", "edition": "2026-11-14"}
 {"act": "2012-I", "site": "299/c", "targetAct": "2012-I", "target": "299/(1)", "status": "miss_prov", "raw": "(1) bekezdésének", "edition": "2026-11-14"}
-{"act": "2012-II", "site": "27/(2a)/a", "targetAct": "2012-II", "target": "27/(2a)/c", "status": "miss_prov", "raw": "c) pontjában", "edition": "2026-10-01"}
-{"act": "2012-II", "site": "27/(2a)/b", "targetAct": "2012-II", "target": "27/(2a)/c", "status": "miss_prov", "raw": "c) pontjában", "edition": "2026-10-01"}
-{"act": "2012-II", "site": "27/(2a)/b", "targetAct": "2012-II", "target": "27/(2a)/c", "status": "miss_prov", "raw": "c) pontjában", "edition": "2026-10-01"}
 {"act": "2012-II", "site": "29/(1)/l", "targetAct": "2012-II", "target": "resz:ÁLTALÁNOS", "status": "miss_prov", "raw": "általános részben", "edition": "2026-10-01"}
 {"act": "2012-II", "site": "29/(1)/l", "targetAct": "2012-II", "target": "resz:KÜLÖNÖS", "status": "miss_prov", "raw": "különös részi", "edition": "2026-10-01"}
 {"act": "2012-II", "site": "98/(5)", "targetAct": "2012-II", "target": "98/(5)/b", "status": "miss_prov", "raw": "b) pont", "edition": "2026-10-01"}
 {"act": "2012-II", "site": "99/A/(3)/a", "targetAct": "2012-II", "target": "99/A/(2a)", "status": "miss_prov", "raw": "(2a) bekezdésébe", "edition": "2026-10-01"}
 {"act": "2012-II", "site": "117/(2)", "targetAct": "2012-II", "target": "117/(2)/f", "status": "miss_prov", "raw": "f) pontja", "edition": "2026-10-01"}
-{"act": "2012-II", "site": "141/(7)", "targetAct": "2012-II", "target": "141/(7)/e", "status": "miss_prov", "raw": "e) pontjában", "edition": "2026-10-01"}
 {"act": "2012-II", "site": "153/(6)", "targetAct": "2017-XC", "target": "154/(3)", "status": "miss_prov", "raw": "154. § (3) bekezdése", "edition": "2026-10-01"}
 {"act": "2012-II", "site": "156/B/(2)", "targetAct": "2012-II", "target": "156/B/(2)/g", "status": "miss_prov", "raw": "g) pont", "edition": "2026-10-01"}
 {"act": "2012-II", "site": "157/(2a)/a", "targetAct": "2011-CVI", "target": "151/(2)/a", "status": "miss_prov", "raw": "151. § (2) bekezdés a) pontjában", "edition": "2026-10-01"}
@@ -17714,11 +17625,13 @@
 {"act": "2012-XXXVI", "site": "145/C/(2)", "targetAct": "2022-XVIII", "target": "act", "status": "miss_act", "raw": "2022. évi XVIII. törvény", "edition": "2026-10-01"}
 {"act": "2012-XXXVI", "site": "145/C/(3)", "targetAct": "2022-XVIII", "target": "act", "status": "miss_act", "raw": "2022. évi XVIII. törvény", "edition": "2026-10-01"}
 {"act": "2012-XXXVI", "site": "145/D/(2)", "targetAct": "2022-XXXI", "target": "act", "status": "miss_act", "raw": "2022. évi XXXI. törvény", "edition": "2026-10-01"}
-{"act": "2012-XXXVI", "site": "145/J/(2)/a", "targetAct": "2012-XXXVI", "target": "125/(2)", "status": "miss_prov", "raw": "125. § (2) bekezdés", "edition": "2026-10-01"}
-{"act": "2012-XXXVI", "site": "145/J/(2)/a", "targetAct": "2012-XXXVI", "target": "145/J/(2)/f", "status": "miss_prov", "raw": "f)-i) pontjában", "edition": "2026-10-01"}
-{"act": "2012-XXXVI", "site": "145/J/(2)/a", "targetAct": "2012-XXXVI", "target": "145/J/(2)/g", "status": "miss_prov", "raw": "f)-i) pontjában", "edition": "2026-10-01"}
-{"act": "2012-XXXVI", "site": "145/J/(2)/a", "targetAct": "2012-XXXVI", "target": "145/J/(2)/h", "status": "miss_prov", "raw": "f)-i) pontjában", "edition": "2026-10-01"}
-{"act": "2012-XXXVI", "site": "145/J/(2)/a", "targetAct": "2012-XXXVI", "target": "145/J/(2)/i", "status": "miss_prov", "raw": "f)-i) pontjában", "edition": "2026-10-01"}
+{"act": "2012-XXXVI", "site": "145/J/(2)/a", "targetAct": "2012-XXXVI", "target": "125/(2)/a", "status": "miss_prov", "raw": "125. § (2) bekezdés a)-c), valamint f)-i) pontjában", "edition": "2026-10-01"}
+{"act": "2012-XXXVI", "site": "145/J/(2)/a", "targetAct": "2012-XXXVI", "target": "125/(2)/b", "status": "miss_prov", "raw": "125. § (2) bekezdés a)-c), valamint f)-i) pontjában", "edition": "2026-10-01"}
+{"act": "2012-XXXVI", "site": "145/J/(2)/a", "targetAct": "2012-XXXVI", "target": "125/(2)/c", "status": "miss_prov", "raw": "125. § (2) bekezdés a)-c), valamint f)-i) pontjában", "edition": "2026-10-01"}
+{"act": "2012-XXXVI", "site": "145/J/(2)/a", "targetAct": "2012-XXXVI", "target": "125/(2)/f", "status": "miss_prov", "raw": "125. § (2) bekezdés a)-c), valamint f)-i) pontjában", "edition": "2026-10-01"}
+{"act": "2012-XXXVI", "site": "145/J/(2)/a", "targetAct": "2012-XXXVI", "target": "125/(2)/g", "status": "miss_prov", "raw": "125. § (2) bekezdés a)-c), valamint f)-i) pontjában", "edition": "2026-10-01"}
+{"act": "2012-XXXVI", "site": "145/J/(2)/a", "targetAct": "2012-XXXVI", "target": "125/(2)/h", "status": "miss_prov", "raw": "125. § (2) bekezdés a)-c), valamint f)-i) pontjában", "edition": "2026-10-01"}
+{"act": "2012-XXXVI", "site": "145/J/(2)/a", "targetAct": "2012-XXXVI", "target": "125/(2)/i", "status": "miss_prov", "raw": "125. § (2) bekezdés a)-c), valamint f)-i) pontjában", "edition": "2026-10-01"}
 {"act": "2012-XXXVI", "site": "145/J/(2)/b", "targetAct": "2012-XXXVI", "target": "125/(2)/d", "status": "miss_prov", "raw": "125. § (2) bekezdés d) pontjában", "edition": "2026-10-01"}
 {"act": "2012-XXXVI", "site": "146/(2)", "targetAct": "2012-XXXVI", "target": "160/(1)/a", "status": "miss_prov", "raw": "160. § (1) bekezdés a)-e) és g)-h) pontja", "edition": "2026-10-01"}
 {"act": "2012-XXXVI", "site": "146/(2)", "targetAct": "2012-XXXVI", "target": "160/(1)/b", "status": "miss_prov", "raw": "160. § (1) bekezdés a)-e) és g)-h) pontja", "edition": "2026-10-01"}
@@ -17850,7 +17763,6 @@
 {"act": "2012-XLI", "site": "51/(25)", "targetAct": "2012-XLI", "target": "36/(1)/f", "status": "miss_prov", "raw": "36. § (1) bekezdés f) pontja", "edition": "2026-10-01"}
 {"act": "2012-XLVI", "site": "6/(22)", "targetAct": "2012-XLVI", "target": "6/(22)/f", "status": "miss_prov", "raw": "f) pontjában", "edition": "2026-10-01"}
 {"act": "2012-XLVI", "site": "23/(1)/i", "targetAct": "2020-LXXI", "target": "alcim:15", "status": "miss_prov", "raw": "15. alcíme", "edition": "2026-10-01"}
-{"act": "2012-XLVI", "site": "31/(6)", "targetAct": "2012-XLVI", "target": "31/(6)/h", "status": "miss_prov", "raw": "h) pontjában", "edition": "2026-10-01"}
 {"act": "2012-LXXVIII", "site": "5/(2)", "targetAct": "2012-LXXVIII", "target": "5/(2)/c", "status": "miss_prov", "raw": "c) pontjában", "edition": "2024-12-21"}
 {"act": "2012-LXXXVI", "site": "1/(2)/c", "targetAct": "1992-XXII", "target": "act", "status": "miss_act", "raw": "1992. évi XXII. törvényt", "edition": "2026-11-14"}
 {"act": "2012-LXXXVI", "site": "2/(4)", "targetAct": "1992-XXII", "target": "act", "status": "miss_act", "raw": "1992. évi XXII. törvény", "edition": "2026-11-14"}
@@ -18087,14 +17999,12 @@
 {"act": "2012-C", "site": "204/A/(3)", "targetAct": "2012-C", "target": "204/A/(3)/b", "status": "miss_prov", "raw": "b) pontja", "edition": "2026-11-20"}
 {"act": "2012-C", "site": "241/A/(1)/a", "targetAct": "2012-C", "target": "241/A/(2)/a", "status": "miss_prov", "raw": "(2) bekezdés a) pontjában", "edition": "2026-11-20"}
 {"act": "2012-C", "site": "252/(3)", "targetAct": "2012-C", "target": "36/(1)", "status": "miss_prov", "raw": "36. § (1) bekezdése", "edition": "2026-11-20"}
-{"act": "2012-C", "site": "327/(7)", "targetAct": "2012-C", "target": "327/(7)/g", "status": "miss_prov", "raw": "g) pontja", "edition": "2026-11-20"}
-{"act": "2012-C", "site": "327/A/(3)/a", "targetAct": "2012-C", "target": "327/A/(3)/d", "status": "miss_prov", "raw": "d) pontja", "edition": "2026-11-20"}
 {"act": "2012-C", "site": "353/(4)/a", "targetAct": "2012-C", "target": "353/(4)/c", "status": "miss_prov", "raw": "b)-e) pontban", "edition": "2026-11-20"}
 {"act": "2012-C", "site": "353/(4)/a", "targetAct": "2012-C", "target": "353/(4)/d", "status": "miss_prov", "raw": "b)-e) pontban", "edition": "2026-11-20"}
 {"act": "2012-C", "site": "353/(4)/a", "targetAct": "2012-C", "target": "353/(4)/e", "status": "miss_prov", "raw": "b)-e) pontban", "edition": "2026-11-20"}
-{"act": "2012-C", "site": "353/(4)/b", "targetAct": "2012-C", "target": "353/(4)/c", "status": "miss_prov", "raw": "c)-e) pontban", "edition": "2026-11-20"}
-{"act": "2012-C", "site": "353/(4)/b", "targetAct": "2012-C", "target": "353/(4)/d", "status": "miss_prov", "raw": "c)-e) pontban", "edition": "2026-11-20"}
-{"act": "2012-C", "site": "353/(4)/b", "targetAct": "2012-C", "target": "353/(4)/e", "status": "miss_prov", "raw": "c)-e) pontban", "edition": "2026-11-20"}
+{"act": "2012-C", "site": "353/(4)/b", "targetAct": "2012-C", "target": "353/(4)/c", "status": "miss_prov", "raw": "a), illetve a c)-e) pontban", "edition": "2026-11-20"}
+{"act": "2012-C", "site": "353/(4)/b", "targetAct": "2012-C", "target": "353/(4)/d", "status": "miss_prov", "raw": "a), illetve a c)-e) pontban", "edition": "2026-11-20"}
+{"act": "2012-C", "site": "353/(4)/b", "targetAct": "2012-C", "target": "353/(4)/e", "status": "miss_prov", "raw": "a), illetve a c)-e) pontban", "edition": "2026-11-20"}
 {"act": "2012-C", "site": "388/A", "targetAct": "2012-C", "target": "388/A/(1)", "status": "miss_prov", "raw": "(1) bekezdése", "edition": "2026-11-20"}
 {"act": "2012-C", "site": "411/(5)", "targetAct": "2012-C", "target": "411/(2)/a", "status": "miss_prov", "raw": "(2) bekezdés a) és b) pontjában", "edition": "2026-11-20"}
 {"act": "2012-C", "site": "411/(5)", "targetAct": "2012-C", "target": "411/(2)/b", "status": "miss_prov", "raw": "(2) bekezdés a) és b) pontjában", "edition": "2026-11-20"}
@@ -18375,8 +18285,6 @@
 {"act": "2012-CLXXXI", "site": "30/(3)", "targetAct": "2012-CLXXXI", "target": "30/(6)", "status": "miss_prov", "raw": "(6) bekezdésében", "edition": "2026-10-01"}
 {"act": "2012-CLXXXI", "site": "30/(3)", "targetAct": "2012-CLXXXI", "target": "30/(5)", "status": "miss_prov", "raw": "(5) bekezdésében", "edition": "2026-10-01"}
 {"act": "2012-CLXXXI", "site": "30/(3)", "targetAct": "2012-CLXXXI", "target": "30/(5)", "status": "miss_prov", "raw": "(5) bekezdésében", "edition": "2026-10-01"}
-{"act": "2012-CLXXXI", "site": "33", "targetAct": "2012-CLXXXI", "target": "33/f", "status": "miss_prov", "raw": "f)-g) pontja", "edition": "2026-10-01"}
-{"act": "2012-CLXXXI", "site": "33", "targetAct": "2012-CLXXXI", "target": "33/g", "status": "miss_prov", "raw": "f)-g) pontja", "edition": "2026-10-01"}
 {"act": "2012-CLXXXI", "site": "35", "targetAct": "2012-CLXXXI", "target": "35/(5)", "status": "miss_prov", "raw": "(5) és (6) bekezdésében", "edition": "2026-10-01"}
 {"act": "2012-CLXXXI", "site": "35", "targetAct": "2012-CLXXXI", "target": "35/(6)", "status": "miss_prov", "raw": "(5) és (6) bekezdésében", "edition": "2026-10-01"}
 {"act": "2012-CLXXXI", "site": "35", "targetAct": "2012-CLXXXI", "target": "35/(5)", "status": "miss_prov", "raw": "(5) és (6) bekezdésében", "edition": "2026-10-01"}
@@ -18768,9 +18676,6 @@
 {"act": "2013-VIII", "site": "cikk:19/(3)", "targetAct": "2013-VIII", "target": "fejezet:V", "status": "miss_prov", "raw": "V. FEJEZET", "edition": "2013-05-01"}
 {"act": "2013-VIII", "site": "cikk:22/e", "targetAct": "2013-VIII", "target": "fejezet:VI", "status": "miss_prov", "raw": "VI. FEJEZET", "edition": "2013-05-01"}
 {"act": "2013-VIII", "site": "cikk:26/(7)", "targetAct": "2013-VIII", "target": "cikk:26/(7)/a", "status": "miss_prov", "raw": "a) pontjában", "edition": "2013-05-01"}
-{"act": "2013-XXII", "site": "5/B/(4a)", "targetAct": "2013-XXII", "target": "5/B/(4a)/h", "status": "miss_prov", "raw": "h)-j) pontjában", "edition": "2026-10-01"}
-{"act": "2013-XXII", "site": "5/B/(4a)", "targetAct": "2013-XXII", "target": "5/B/(4a)/i", "status": "miss_prov", "raw": "h)-j) pontjában", "edition": "2026-10-01"}
-{"act": "2013-XXII", "site": "5/B/(4a)", "targetAct": "2013-XXII", "target": "5/B/(4a)/j", "status": "miss_prov", "raw": "h)-j) pontjában", "edition": "2026-10-01"}
 {"act": "2013-XXII", "site": "5/G/(3)", "targetAct": "2008-XL", "target": "127/ly", "status": "miss_prov", "raw": "127. § ly) pontjában", "edition": "2026-10-01"}
 {"act": "2013-XXII", "site": "5/H/(1a)/e", "targetAct": "2013-XXII", "target": "15/D/(7)", "status": "miss_prov", "raw": "15/D. § (7) bekezdése", "edition": "2026-10-01"}
 {"act": "2013-XXIII", "site": "1/n:1", "targetAct": "2013-XXIII", "target": "fejezet:4", "status": "miss_prov", "raw": "4. fejezetében", "edition": "2026-10-01"}
@@ -18831,8 +18736,6 @@
 {"act": "2013-XXXVI", "site": "256/(5)", "targetAct": "2013-XXXVI", "target": "256/(5)/k", "status": "miss_prov", "raw": "a)-f) és k) pontja", "edition": "2026-10-24"}
 {"act": "2013-XXXVI", "site": "260/(2)", "targetAct": "2013-XXXVI", "target": "260/(2)/d", "status": "miss_prov", "raw": "d) pont", "edition": "2026-10-24"}
 {"act": "2013-XXXVI", "site": "268/(1)", "targetAct": "2013-XXXVI", "target": "268/(1)/c", "status": "miss_prov", "raw": "c) pont", "edition": "2026-10-24"}
-{"act": "2013-XXXVI", "site": "311/(2a)", "targetAct": "2013-XXXVI", "target": "311/(2a)/g", "status": "miss_prov", "raw": "g) és h) pontja", "edition": "2026-10-24"}
-{"act": "2013-XXXVI", "site": "311/(2a)", "targetAct": "2013-XXXVI", "target": "311/(2a)/h", "status": "miss_prov", "raw": "g) és h) pontja", "edition": "2026-10-24"}
 {"act": "2013-XXXVI", "site": "321/(3)", "targetAct": "2013-XXXVI", "target": "321/(3)/a", "status": "miss_prov", "raw": "a)-f) és k) pontja", "edition": "2026-10-24"}
 {"act": "2013-XXXVI", "site": "321/(3)", "targetAct": "2013-XXXVI", "target": "321/(3)/b", "status": "miss_prov", "raw": "a)-f) és k) pontja", "edition": "2026-10-24"}
 {"act": "2013-XXXVI", "site": "321/(3)", "targetAct": "2013-XXXVI", "target": "321/(3)/c", "status": "miss_prov", "raw": "a)-f) és k) pontja", "edition": "2026-10-24"}
@@ -18866,7 +18769,6 @@
 {"act": "2013-XXXVI", "site": "353/E/(2)", "targetAct": "2022-XXXI", "target": "act", "status": "miss_act", "raw": "2022. évi XXXI. törvény", "edition": "2026-10-24"}
 {"act": "2013-XXXVI", "site": "355/(3)", "targetAct": "AT", "target": "cikk:XXXIII/(2)", "status": "miss_prov", "raw": "Alaptörvény XXXIII. cikk (2) bekezdésével", "edition": "2026-10-24"}
 {"act": "2013-XXXVII", "site": "3/A", "targetAct": "2013-XXXVII", "target": "fejezet:VII", "status": "miss_prov", "raw": "II-VII. Fejezetében", "edition": "2026-10-01"}
-{"act": "2013-XXXVII", "site": "3/B/(2)", "targetAct": "2013-XXXVII", "target": "3/B/(2)/c", "status": "miss_prov", "raw": "c) pontjában", "edition": "2026-10-01"}
 {"act": "2013-XXXVII", "site": "3/C/(1)", "targetAct": "2013-XXXVII", "target": "15/(3)", "status": "miss_prov", "raw": "15. § (3) bekezdésében", "edition": "2026-10-01"}
 {"act": "2013-XXXVII", "site": "3/C/(3)", "targetAct": "2013-XXXVII", "target": "15/(3)", "status": "miss_prov", "raw": "15. § (3) bekezdésében", "edition": "2026-10-01"}
 {"act": "2013-XXXVII", "site": "3/C/(4)", "targetAct": "2013-XXXVII", "target": "15/(3a)", "status": "miss_prov", "raw": "15. § (3a) és (4) bekezdésében", "edition": "2026-10-01"}
@@ -18936,9 +18838,6 @@
 {"act": "2013-LIV", "site": "4/C/(1)", "targetAct": "2011-CCIX", "target": "4/A", "status": "miss_prov", "raw": "4/A. §", "edition": "2026-05-14"}
 {"act": "2013-LXVII", "site": "2/n:61", "targetAct": "2013-LXVII", "target": "resz:II", "status": "miss_prov", "raw": "II. részében", "edition": "2026-10-01"}
 {"act": "2013-LXVII", "site": "2/n:68", "targetAct": "2013-LXVII", "target": "2/(2)", "status": "miss_prov", "raw": "(2) bekezdésével", "edition": "2026-10-01"}
-{"act": "2013-LXVII", "site": "10/c", "targetAct": "2013-LXVII", "target": "10/h", "status": "miss_prov", "raw": "h), j) és k) pontjában", "edition": "2026-10-01"}
-{"act": "2013-LXVII", "site": "10/c", "targetAct": "2013-LXVII", "target": "10/j", "status": "miss_prov", "raw": "h), j) és k) pontjában", "edition": "2026-10-01"}
-{"act": "2013-LXVII", "site": "10/c", "targetAct": "2013-LXVII", "target": "10/k", "status": "miss_prov", "raw": "h), j) és k) pontjában", "edition": "2026-10-01"}
 {"act": "2013-LXVII", "site": "26/(5)", "targetAct": "2013-LXVII", "target": "cim:1", "status": "miss_prov", "raw": "1. Címében", "edition": "2026-10-01"}
 {"act": "2013-LXVII", "site": "32", "targetAct": "2013-LXVII", "target": "32/(1)/a", "status": "miss_prov", "raw": "(1) bekezdés a) pontja", "edition": "2026-10-01"}
 {"act": "2013-LXVII", "site": "32", "targetAct": "2013-LXVII", "target": "32/(3)", "status": "miss_prov", "raw": "és (3) bekezdése", "edition": "2026-10-01"}
@@ -18964,7 +18863,6 @@
 {"act": "2013-LXXXVII", "site": "2/A/(4)", "targetAct": "2013-LXXXVII", "target": "resz:2", "status": "miss_prov", "raw": "második részletével", "edition": "2025-06-27"}
 {"act": "2013-LXXXVII", "site": "6/(3)/a", "targetAct": "2013-LXXXVII", "target": "resz:1", "status": "miss_prov", "raw": "első részletét", "edition": "2025-06-27"}
 {"act": "2013-LXXXVII", "site": "6/(3)/b", "targetAct": "2013-LXXXVII", "target": "resz:2", "status": "miss_prov", "raw": "második részletét", "edition": "2025-06-27"}
-{"act": "2013-LXXXVIII", "site": "3/(3)", "targetAct": "2013-LXXXVIII", "target": "3/(3)/p", "status": "miss_prov", "raw": "p) pontjában", "edition": "2026-10-01"}
 {"act": "2013-LXXXVIII", "site": "3/(5)", "targetAct": "2013-LXXXVIII", "target": "3/(5)/d", "status": "miss_prov", "raw": "d)-h) pontjában", "edition": "2026-10-01"}
 {"act": "2013-LXXXVIII", "site": "3/(5)", "targetAct": "2013-LXXXVIII", "target": "3/(5)/e", "status": "miss_prov", "raw": "d)-h) pontjában", "edition": "2026-10-01"}
 {"act": "2013-LXXXVIII", "site": "3/(5)", "targetAct": "2013-LXXXVIII", "target": "3/(5)/f", "status": "miss_prov", "raw": "d)-h) pontjában", "edition": "2026-10-01"}
@@ -18978,9 +18876,6 @@
 {"act": "2013-LXXXVIII", "site": "4/(4)", "targetAct": "2013-LXXXVIII", "target": "4/(4)/e", "status": "miss_prov", "raw": "e), f) és h) pontjában", "edition": "2026-10-01"}
 {"act": "2013-LXXXVIII", "site": "4/(4)", "targetAct": "2013-LXXXVIII", "target": "4/(4)/f", "status": "miss_prov", "raw": "e), f) és h) pontjában", "edition": "2026-10-01"}
 {"act": "2013-LXXXVIII", "site": "4/(4)", "targetAct": "2013-LXXXVIII", "target": "4/(4)/h", "status": "miss_prov", "raw": "e), f) és h) pontjában", "edition": "2026-10-01"}
-{"act": "2013-LXXXVIII", "site": "5/(3)", "targetAct": "2013-LXXXVIII", "target": "5/(3)/f", "status": "miss_prov", "raw": "f)-h) pontjában", "edition": "2026-10-01"}
-{"act": "2013-LXXXVIII", "site": "5/(3)", "targetAct": "2013-LXXXVIII", "target": "5/(3)/g", "status": "miss_prov", "raw": "f)-h) pontjában", "edition": "2026-10-01"}
-{"act": "2013-LXXXVIII", "site": "5/(3)", "targetAct": "2013-LXXXVIII", "target": "5/(3)/h", "status": "miss_prov", "raw": "f)-h) pontjában", "edition": "2026-10-01"}
 {"act": "2013-LXXXVIII", "site": "5/(4)", "targetAct": "2013-LXXXVIII", "target": "5/(4)/c", "status": "miss_prov", "raw": "c) pontjában", "edition": "2026-10-01"}
 {"act": "2013-LXXXVIII", "site": "5/(4)", "targetAct": "2013-LXXXVIII", "target": "5/(4)/e", "status": "miss_prov", "raw": "e) pontjában", "edition": "2026-10-01"}
 {"act": "2013-LXXXVIII", "site": "8/(1)", "targetAct": "2013-LXXXVIII", "target": "8/(1)/b", "status": "miss_prov", "raw": "b), f), i) és j) pontjában", "edition": "2026-10-01"}
@@ -19541,12 +19436,6 @@
 {"act": "2013-CCXXXVII", "site": "6/(1)/n:112", "targetAct": "2013-CCXXXVII", "target": "6/(1a)", "status": "miss_prov", "raw": "(1a) bekezdésében", "edition": "2026-11-26"}
 {"act": "2013-CCXXXVII", "site": "6/(1)/n:114", "targetAct": "2013-CCXXXVII", "target": "fejezet:2", "status": "miss_prov", "raw": "2. fejezet", "edition": "2026-11-26"}
 {"act": "2013-CCXXXVII", "site": "6/(1)/n:114", "targetAct": "2013-CCXXXVII", "target": "resz:1", "status": "miss_prov", "raw": "Első Rész", "edition": "2026-11-26"}
-{"act": "2013-CCXXXVII", "site": "9/(3)", "targetAct": "2013-CCXXXVII", "target": "9/(3)/g", "status": "miss_prov", "raw": "g)-l) pontjában", "edition": "2026-11-26"}
-{"act": "2013-CCXXXVII", "site": "9/(3)", "targetAct": "2013-CCXXXVII", "target": "9/(3)/h", "status": "miss_prov", "raw": "g)-l) pontjában", "edition": "2026-11-26"}
-{"act": "2013-CCXXXVII", "site": "9/(3)", "targetAct": "2013-CCXXXVII", "target": "9/(3)/i", "status": "miss_prov", "raw": "g)-l) pontjában", "edition": "2026-11-26"}
-{"act": "2013-CCXXXVII", "site": "9/(3)", "targetAct": "2013-CCXXXVII", "target": "9/(3)/j", "status": "miss_prov", "raw": "g)-l) pontjában", "edition": "2026-11-26"}
-{"act": "2013-CCXXXVII", "site": "9/(3)", "targetAct": "2013-CCXXXVII", "target": "9/(3)/k", "status": "miss_prov", "raw": "g)-l) pontjában", "edition": "2026-11-26"}
-{"act": "2013-CCXXXVII", "site": "9/(3)", "targetAct": "2013-CCXXXVII", "target": "9/(3)/l", "status": "miss_prov", "raw": "g)-l) pontjában", "edition": "2026-11-26"}
 {"act": "2013-CCXXXVII", "site": "9/(4)/a", "targetAct": "2013-CCXXXVII", "target": "9/(4)/g", "status": "miss_prov", "raw": "g) pontjában", "edition": "2026-11-26"}
 {"act": "2013-CCXXXVII", "site": "9/(4)/b", "targetAct": "2013-CCXXXVII", "target": "9/(4)/i", "status": "miss_prov", "raw": "i) pontja", "edition": "2026-11-26"}
 {"act": "2013-CCXXXVII", "site": "32/(1)/e", "targetAct": "2013-CCXXXVII", "target": "resz:6", "status": "miss_prov", "raw": "hatodik részében", "edition": "2026-11-26"}
@@ -19628,7 +19517,6 @@
 {"act": "2013-CCXXXVII", "site": "96/A/(9)", "targetAct": "2013-CCXXXVII", "target": "96/A/(1a)", "status": "miss_prov", "raw": "(1) bekezdés d) pont és (1a) bekezdés", "edition": "2026-11-26"}
 {"act": "2013-CCXXXVII", "site": "103/(2)", "targetAct": "2013-CCXXXVII", "target": "103/(1)/d", "status": "miss_prov", "raw": "(1) bekezdés d) pontja", "edition": "2026-11-26"}
 {"act": "2013-CCXXXVII", "site": "105/A/(1)", "targetAct": "2013-CCXXXVII", "target": "resz:7", "status": "miss_prov", "raw": "Hetedik Részében", "edition": "2026-11-26"}
-{"act": "2013-CCXXXVII", "site": "106/(4)", "targetAct": "2013-CCXXXVII", "target": "106/(4)/c", "status": "miss_prov", "raw": "c) pontja", "edition": "2026-11-26"}
 {"act": "2013-CCXXXVII", "site": "122/(1)/a", "targetAct": "2013-CCXXXVII", "target": "resz:8", "status": "miss_prov", "raw": "Nyolcadik részében", "edition": "2026-11-26"}
 {"act": "2013-CCXXXVII", "site": "124/(1)", "targetAct": "2013-CCXXXVII", "target": "fejezet:3", "status": "miss_prov", "raw": "3. fejezetének", "edition": "2026-11-26"}
 {"act": "2013-CCXXXVII", "site": "124/(1)", "targetAct": "2013-CCXXXVII", "target": "fejezet:5", "status": "miss_prov", "raw": "5. fejezetének", "edition": "2026-11-26"}
@@ -19786,7 +19674,6 @@
 {"act": "2013-CCXL", "site": "50/(1)/i", "targetAct": "2013-CCXL", "target": "837/(2)/b", "status": "miss_prov", "raw": "837. § (2) bekezdés a)-b) pontja", "edition": "2026-11-20"}
 {"act": "2013-CCXL", "site": "75/I/(1)", "targetAct": "2013-CCXL", "target": "75/I/(3)/a", "status": "miss_prov", "raw": "(3) bekezdés a) vagy b) pontja", "edition": "2026-11-20"}
 {"act": "2013-CCXL", "site": "75/I/(1)", "targetAct": "2013-CCXL", "target": "75/I/(3)/b", "status": "miss_prov", "raw": "(3) bekezdés a) vagy b) pontja", "edition": "2026-11-20"}
-{"act": "2013-CCXL", "site": "99/(4)", "targetAct": "2013-CCXL", "target": "99/(4)/d", "status": "miss_prov", "raw": "d) pontja", "edition": "2026-11-20"}
 {"act": "2013-CCXL", "site": "168/(1)/b", "targetAct": "2013-CCXL", "target": "98/(2)/f", "status": "miss_prov", "raw": "98. § (2) bekezdés f) pontjában", "edition": "2026-11-20"}
 {"act": "2013-CCXL", "site": "294/(3)", "targetAct": "2013-CCXL", "target": "294/(3)/n", "status": "miss_prov", "raw": "n) és o) pontjában", "edition": "2026-11-20"}
 {"act": "2013-CCXL", "site": "294/(3)", "targetAct": "2013-CCXL", "target": "294/(3)/o", "status": "miss_prov", "raw": "n) és o) pontjában", "edition": "2026-11-20"}
@@ -20499,9 +20386,6 @@
 {"act": "2014-LXXVII", "site": "16/A", "targetAct": "2014-LXXVII", "target": "89/B", "status": "miss_prov", "raw": "81-89/B. §", "edition": "2015-10-05"}
 {"act": "2014-LXXXIII", "site": "5/(5)", "targetAct": "2014-LXXXIII", "target": "5/(5)/b", "status": "miss_prov", "raw": "b) pontja", "edition": "2026-10-01"}
 {"act": "2014-LXXXVIII", "site": "4/(1)/n:13", "targetAct": "2014-LXXXVIII", "target": "4/(1)/e", "status": "miss_prov", "raw": "(1) bekezdés e) pontjában", "edition": "2026-11-26"}
-{"act": "2014-LXXXVIII", "site": "4/(1)/n:82", "targetAct": "2014-LXXXVIII", "target": "4/(1)/k", "status": "miss_prov", "raw": "k)-m) pontjában", "edition": "2026-11-26"}
-{"act": "2014-LXXXVIII", "site": "4/(1)/n:82", "targetAct": "2014-LXXXVIII", "target": "4/(1)/l", "status": "miss_prov", "raw": "k)-m) pontjában", "edition": "2026-11-26"}
-{"act": "2014-LXXXVIII", "site": "4/(1)/n:82", "targetAct": "2014-LXXXVIII", "target": "4/(1)/m", "status": "miss_prov", "raw": "k)-m) pontjában", "edition": "2026-11-26"}
 {"act": "2014-LXXXVIII", "site": "21/(1)/h", "targetAct": "2013-V", "target": "27/(1)", "status": "miss_prov", "raw": "27. § (1) bekezdésben", "edition": "2026-11-26"}
 {"act": "2014-LXXXVIII", "site": "53/(4)/a", "targetAct": "1978-IV", "target": "fejezet:XV", "status": "miss_act", "raw": "XV. fejezetének", "edition": "2026-11-26"}
 {"act": "2014-LXXXVIII", "site": "53/(4)/a", "targetAct": "1978-IV", "target": "act", "status": "miss_act", "raw": "1978. évi IV. törvény", "edition": "2026-11-26"}
@@ -20646,10 +20530,6 @@
 {"act": "2015-XLII", "site": "139/(2)", "targetAct": "2015-XLII", "target": "139/(2)/b", "status": "miss_prov", "raw": "b) pontjában", "edition": "2026-10-01"}
 {"act": "2015-XLII", "site": "147/(7)", "targetAct": "1997-LXXX", "target": "act", "status": "miss_act", "raw": "1997. évi LXXX. törvény", "edition": "2026-10-01"}
 {"act": "2015-XLII", "site": "184/(3)", "targetAct": "1978-IV", "target": "33", "status": "miss_act", "raw": "33. §-ában", "edition": "2026-10-01"}
-{"act": "2015-XLII", "site": "194/(1)/b", "targetAct": "2015-XLII", "target": "194/(1)/e", "status": "miss_prov", "raw": "e)-h) pontja", "edition": "2026-10-01"}
-{"act": "2015-XLII", "site": "194/(1)/b", "targetAct": "2015-XLII", "target": "194/(1)/f", "status": "miss_prov", "raw": "e)-h) pontja", "edition": "2026-10-01"}
-{"act": "2015-XLII", "site": "194/(1)/b", "targetAct": "2015-XLII", "target": "194/(1)/g", "status": "miss_prov", "raw": "e)-h) pontja", "edition": "2026-10-01"}
-{"act": "2015-XLII", "site": "194/(1)/b", "targetAct": "2015-XLII", "target": "194/(1)/h", "status": "miss_prov", "raw": "e)-h) pontja", "edition": "2026-10-01"}
 {"act": "2015-XLII", "site": "207/(2)", "targetAct": "2015-XLII", "target": "207/(2)/a", "status": "miss_prov", "raw": "a)-c) pontja", "edition": "2026-10-01"}
 {"act": "2015-XLII", "site": "207/(2)", "targetAct": "2015-XLII", "target": "207/(2)/b", "status": "miss_prov", "raw": "a)-c) pontja", "edition": "2026-10-01"}
 {"act": "2015-XLII", "site": "207/(2)", "targetAct": "2015-XLII", "target": "207/(2)/c", "status": "miss_prov", "raw": "a)-c) pontja", "edition": "2026-10-01"}
@@ -20662,8 +20542,6 @@
 {"act": "2015-XLII", "site": "280/(1)/g", "targetAct": "1996-XLIII", "target": "act", "status": "miss_act", "raw": "1996. évi XLIII. törvény", "edition": "2026-10-01"}
 {"act": "2015-XLII", "site": "280/(1)/g", "targetAct": "1996-XLIII", "target": "act", "status": "miss_act", "raw": "1996. évi XLIII. törvény", "edition": "2026-10-01"}
 {"act": "2015-XLII", "site": "280/(2)/b", "targetAct": "1996-XLIII", "target": "act", "status": "miss_act", "raw": "1996. évi XLIII. törvény", "edition": "2026-10-01"}
-{"act": "2015-XLII", "site": "280/(3)", "targetAct": "2015-XLII", "target": "280/(3)/i", "status": "miss_prov", "raw": "i) és j) pontjában", "edition": "2026-10-01"}
-{"act": "2015-XLII", "site": "280/(3)", "targetAct": "2015-XLII", "target": "280/(3)/j", "status": "miss_prov", "raw": "i) és j) pontjában", "edition": "2026-10-01"}
 {"act": "2015-XLII", "site": "280/(4)", "targetAct": "1996-XLIII", "target": "341/D", "status": "miss_act", "raw": "341/D. §-a", "edition": "2026-10-01"}
 {"act": "2015-XLII", "site": "287/L/(3)/d", "targetAct": "1978-IV", "target": "fejezet:X", "status": "miss_act", "raw": "X. fejezet", "edition": "2026-10-01"}
 {"act": "2015-XLII", "site": "287/L/(3)/d", "targetAct": "1978-IV", "target": "fejezet:XV", "status": "miss_act", "raw": "XV. fejezet", "edition": "2026-10-01"}
@@ -20787,7 +20665,6 @@
 {"act": "2015-XCII", "site": "7/(3)", "targetAct": "2015-XCII", "target": "5", "status": "miss_prov", "raw": "5. §", "edition": "2015-12-02"}
 {"act": "2015-XCII", "site": "7/(3)", "targetAct": "2015-XCII", "target": "6", "status": "miss_prov", "raw": "6. §", "edition": "2015-12-02"}
 {"act": "2015-XCVII", "site": "1/(3)", "targetAct": "2015-XCVII", "target": "fejezet:VII", "status": "miss_prov", "raw": "VII. Fejezet", "edition": "2026-01-01"}
-{"act": "2015-XCVII", "site": "7/A/(7)", "targetAct": "2015-XCVII", "target": "7/A/(7)/b", "status": "miss_prov", "raw": "b) pontjában", "edition": "2026-01-01"}
 {"act": "2015-XCVII", "site": "15/(3)", "targetAct": "2015-XCVII", "target": "15/(2)/x", "status": "miss_prov", "raw": "(2) bekezdés x) pontjában", "edition": "2026-01-01"}
 {"act": "2015-XCVII", "site": "17", "targetAct": "2015-XCVII", "target": "17/(2)", "status": "miss_prov", "raw": "(2) bekezdése", "edition": "2026-01-01"}
 {"act": "2015-XCVII", "site": "25/A/(1)/b", "targetAct": "2015-XCVII", "target": "25/A/(1)/c", "status": "miss_prov", "raw": "(1) bekezdés c) pontjában", "edition": "2026-01-01"}
@@ -21256,11 +21133,13 @@
 {"act": "2016-LXVII", "site": "238/(3)", "targetAct": "2016-LXVII", "target": "183", "status": "miss_prov", "raw": "178-184. §", "edition": "2018-01-02"}
 {"act": "2016-LXVII", "site": "238/(3)", "targetAct": "2016-LXVII", "target": "184", "status": "miss_prov", "raw": "178-184. §", "edition": "2018-01-02"}
 {"act": "2016-LXVIII", "site": "3/(1)/n:32", "targetAct": "2016-LXVIII", "target": "melleklet:1", "status": "miss_prov", "raw": "1. melléklete", "edition": "2026-11-01"}
-{"act": "2016-LXVIII", "site": "3/d", "targetAct": "2016-LXVIII", "target": "3/k", "status": "miss_prov", "raw": "k) pontja", "edition": "2026-11-01"}
+{"act": "2016-LXVIII", "site": "3/d", "targetAct": "2016-LXVIII", "target": "3/(1)/e", "status": "miss_prov", "raw": "(1) bekezdés e), f), g), vagy k) pontja", "edition": "2026-11-01"}
+{"act": "2016-LXVIII", "site": "3/d", "targetAct": "2016-LXVIII", "target": "3/(1)/f", "status": "miss_prov", "raw": "(1) bekezdés e), f), g), vagy k) pontja", "edition": "2026-11-01"}
+{"act": "2016-LXVIII", "site": "3/d", "targetAct": "2016-LXVIII", "target": "3/(1)/g", "status": "miss_prov", "raw": "(1) bekezdés e), f), g), vagy k) pontja", "edition": "2026-11-01"}
+{"act": "2016-LXVIII", "site": "3/d", "targetAct": "2016-LXVIII", "target": "3/(1)/k", "status": "miss_prov", "raw": "(1) bekezdés e), f), g), vagy k) pontja", "edition": "2026-11-01"}
 {"act": "2016-LXVIII", "site": "3/(3)/n:1", "targetAct": "2016-LXVIII", "target": "resz:I", "status": "miss_prov", "raw": "I. rész", "edition": "2026-11-01"}
 {"act": "2016-LXVIII", "site": "3/(3)/n:15", "targetAct": "2016-LXVIII", "target": "1/n:4", "status": "miss_prov", "raw": "1. § 4. pontjában", "edition": "2026-11-01"}
 {"act": "2016-LXVIII", "site": "14/(1)/g/ga", "targetAct": "1978-IV", "target": "act", "status": "miss_act", "raw": "1978. évi IV. törvény", "edition": "2026-11-01"}
-{"act": "2016-LXVIII", "site": "35/(3)", "targetAct": "2016-LXVIII", "target": "35/(3)/g", "status": "miss_prov", "raw": "g) pontja", "edition": "2026-11-01"}
 {"act": "2016-LXVIII", "site": "84/(5)", "targetAct": "2016-LXVIII", "target": "70/(3a)", "status": "miss_prov", "raw": "70. § (3a)-(3e) bekezdése", "edition": "2026-11-01"}
 {"act": "2016-LXVIII", "site": "84/(5)", "targetAct": "2016-LXVIII", "target": "70/(3e)", "status": "miss_prov", "raw": "70. § (3a)-(3e) bekezdése", "edition": "2026-11-01"}
 {"act": "2016-LXVIII", "site": "99/(1)", "targetAct": "2016-LXVIII", "target": "237/(1)", "status": "miss_prov", "raw": "237. § (1) bekezdésbeli", "edition": "2026-11-01"}
@@ -21495,10 +21374,6 @@
 {"act": "2016-CXXX", "site": "259/(3)", "targetAct": "2016-CXXX", "target": "259/(2)/a", "status": "miss_prov", "raw": "(2) bekezdés a)-c) pontjában", "edition": "2026-11-18"}
 {"act": "2016-CXXX", "site": "259/(3)", "targetAct": "2016-CXXX", "target": "259/(2)/b", "status": "miss_prov", "raw": "(2) bekezdés a)-c) pontjában", "edition": "2026-11-18"}
 {"act": "2016-CXXX", "site": "259/(3)", "targetAct": "2016-CXXX", "target": "259/(2)/c", "status": "miss_prov", "raw": "(2) bekezdés a)-c) pontjában", "edition": "2026-11-18"}
-{"act": "2016-CXXX", "site": "290/(5)", "targetAct": "2016-CXXX", "target": "290/(5)/c", "status": "miss_prov", "raw": "c)-f) pontja", "edition": "2026-11-18"}
-{"act": "2016-CXXX", "site": "290/(5)", "targetAct": "2016-CXXX", "target": "290/(5)/d", "status": "miss_prov", "raw": "c)-f) pontja", "edition": "2026-11-18"}
-{"act": "2016-CXXX", "site": "290/(5)", "targetAct": "2016-CXXX", "target": "290/(5)/e", "status": "miss_prov", "raw": "c)-f) pontja", "edition": "2026-11-18"}
-{"act": "2016-CXXX", "site": "290/(5)", "targetAct": "2016-CXXX", "target": "290/(5)/f", "status": "miss_prov", "raw": "c)-f) pontja", "edition": "2026-11-18"}
 {"act": "2016-CXXX", "site": "455/(6)", "targetAct": "2013-V", "target": "432/(4)", "status": "miss_prov", "raw": "432. § (4) bekezdése", "edition": "2026-11-18"}
 {"act": "2016-CXXX", "site": "602/(1)", "targetAct": "2016-CXXX", "target": "602/(1)/a", "status": "miss_prov", "raw": "(1) bekezdés a) és b) pontjában", "edition": "2026-11-18"}
 {"act": "2016-CXXX", "site": "602/(1)", "targetAct": "2016-CXXX", "target": "602/(1)/b", "status": "miss_prov", "raw": "(1) bekezdés a) és b) pontjában", "edition": "2026-11-18"}
@@ -21661,10 +21536,6 @@
 {"act": "2017-XXXIX", "site": "89/(2)", "targetAct": "2017-XXXIX", "target": "48", "status": "miss_prov", "raw": "38-49. §", "edition": "2018-01-02"}
 {"act": "2017-XXXIX", "site": "89/(2)", "targetAct": "2017-XXXIX", "target": "49", "status": "miss_prov", "raw": "38-49. §", "edition": "2018-01-02"}
 {"act": "2017-XXXIX", "site": "89/(2)", "targetAct": "2017-XXXIX", "target": "melleklet:5", "status": "miss_prov", "raw": "5. számú melléklete", "edition": "2018-01-02"}
-{"act": "2017-XLIII", "site": "3/(2)", "targetAct": "2017-XLIII", "target": "3/(2)/e", "status": "miss_prov", "raw": "e)-h) pontja", "edition": "2026-09-27"}
-{"act": "2017-XLIII", "site": "3/(2)", "targetAct": "2017-XLIII", "target": "3/(2)/f", "status": "miss_prov", "raw": "e)-h) pontja", "edition": "2026-09-27"}
-{"act": "2017-XLIII", "site": "3/(2)", "targetAct": "2017-XLIII", "target": "3/(2)/g", "status": "miss_prov", "raw": "e)-h) pontja", "edition": "2026-09-27"}
-{"act": "2017-XLIII", "site": "3/(2)", "targetAct": "2017-XLIII", "target": "3/(2)/h", "status": "miss_prov", "raw": "e)-h) pontja", "edition": "2026-09-27"}
 {"act": "2017-XLIII", "site": "14/(2)", "targetAct": "2017-XLIII", "target": "14/(2)/c", "status": "miss_prov", "raw": "c) pont", "edition": "2026-09-27"}
 {"act": "2017-XLIII", "site": "14/(2)", "targetAct": "2017-XLIII", "target": "14/(2)/d", "status": "miss_prov", "raw": "d) pont", "edition": "2026-09-27"}
 {"act": "2017-XLIII", "site": "14/(2)", "targetAct": "2017-XLIII", "target": "14/(2)/e", "status": "miss_prov", "raw": "e)-h) pontjában", "edition": "2026-09-27"}
@@ -21676,7 +21547,6 @@
 {"act": "2017-LI", "site": "3/n:56", "targetAct": "2017-LI", "target": "fejezet:XI", "status": "miss_prov", "raw": "XI. FEJEZET", "edition": "2017-06-16"}
 {"act": "2017-LII", "site": "7", "targetAct": "2017-LII", "target": "85/(1)/b", "status": "miss_prov", "raw": "85. § (1) bekezdés b) pontja", "edition": "2026-10-01"}
 {"act": "2017-LII", "site": "7", "targetAct": "2017-LII", "target": "85/(2)", "status": "miss_prov", "raw": "85. § (2) bekezdése", "edition": "2026-10-01"}
-{"act": "2017-LIII", "site": "2", "targetAct": "2017-LIII", "target": "2/e", "status": "miss_prov", "raw": "e) pontjában", "edition": "2026-11-16"}
 {"act": "2017-LIII", "site": "3/n:10", "targetAct": "2017-LIII", "target": "melleklet:2", "status": "miss_prov", "raw": "2. melléklete", "edition": "2026-11-16"}
 {"act": "2017-LIII", "site": "3/n:19", "targetAct": "2017-LIII", "target": "4/(1)/n:61", "status": "miss_prov", "raw": "4. § (1) bekezdés 61. pontjában", "edition": "2026-11-16"}
 {"act": "2017-LIII", "site": "3/n:20", "targetAct": "2017-LIII", "target": "3/(1)/n:15", "status": "miss_prov", "raw": "(1) bekezdés 15. pontjában", "edition": "2026-11-16"}
@@ -21686,9 +21556,6 @@
 {"act": "2017-LIII", "site": "3/n:26", "targetAct": "1978-IV", "target": "303/A", "status": "miss_act", "raw": "303-303/A. §", "edition": "2026-11-16"}
 {"act": "2017-LIII", "site": "3/n:36", "targetAct": "1978-IV", "target": "261/(1)", "status": "miss_act", "raw": "261. § (1) és (2) bekezdése", "edition": "2026-11-16"}
 {"act": "2017-LIII", "site": "3/n:36", "targetAct": "1978-IV", "target": "261/(2)", "status": "miss_act", "raw": "261. § (1) és (2) bekezdése", "edition": "2026-11-16"}
-{"act": "2017-LIII", "site": "3/n:44", "targetAct": "2017-LIII", "target": "3/q", "status": "miss_prov", "raw": "j)-s) pontjában", "edition": "2026-11-16"}
-{"act": "2017-LIII", "site": "3/n:44", "targetAct": "2017-LIII", "target": "3/r", "status": "miss_prov", "raw": "j)-s) pontjában", "edition": "2026-11-16"}
-{"act": "2017-LIII", "site": "3/n:44", "targetAct": "2017-LIII", "target": "3/s", "status": "miss_prov", "raw": "j)-s) pontjában", "edition": "2026-11-16"}
 {"act": "2017-LIII", "site": "5/b", "targetAct": "2017-LIII", "target": "5/i", "status": "miss_prov", "raw": "i) és s) pontjában", "edition": "2026-11-16"}
 {"act": "2017-LIII", "site": "5/b", "targetAct": "2017-LIII", "target": "5/s", "status": "miss_prov", "raw": "i) és s) pontjában", "edition": "2026-11-16"}
 {"act": "2017-LIII", "site": "5/d", "targetAct": "2017-LIII", "target": "5/l", "status": "miss_prov", "raw": "l) pontjában", "edition": "2026-11-16"}
@@ -21705,8 +21572,6 @@
 {"act": "2017-LIII", "site": "13/(4a)", "targetAct": "2017-LIII", "target": "melleklet:2", "status": "miss_prov", "raw": "2. melléklete", "edition": "2026-11-16"}
 {"act": "2017-LIII", "site": "16/(1)/d", "targetAct": "2017-LIII", "target": "3/n:38/f", "status": "miss_prov", "raw": "3. § 38. pont f) pont", "edition": "2026-11-16"}
 {"act": "2017-LIII", "site": "40/e", "targetAct": "2017-LIII", "target": "5/(1a)", "status": "miss_prov", "raw": "5. § (1a) bekezdése", "edition": "2026-11-16"}
-{"act": "2017-LIII", "site": "54/(4)", "targetAct": "2017-LIII", "target": "54/(4)/l", "status": "miss_prov", "raw": "l) pontjában", "edition": "2026-11-16"}
-{"act": "2017-LIII", "site": "54/(5)", "targetAct": "2017-LIII", "target": "54/(5)/l", "status": "miss_prov", "raw": "l) pontjában", "edition": "2026-11-16"}
 {"act": "2017-LIII", "site": "59/(2)/f", "targetAct": "1978-IV", "target": "261", "status": "miss_act", "raw": "261. §-a", "edition": "2026-11-16"}
 {"act": "2017-LIII", "site": "59/(3)", "targetAct": "2017-LIII", "target": "59/(3)/g", "status": "miss_prov", "raw": "g) pont", "edition": "2026-11-16"}
 {"act": "2017-LIII", "site": "59/(3)", "targetAct": "2017-LIII", "target": "59/(3)/h", "status": "miss_prov", "raw": "h) pontjában", "edition": "2026-11-16"}
@@ -21781,16 +21646,12 @@
 {"act": "2017-XC", "site": "47/(1)/b", "targetAct": "2017-XC", "target": "47/(1)/f", "status": "miss_prov", "raw": "d)-h) pontjában", "edition": "2026-11-20"}
 {"act": "2017-XC", "site": "47/(1)/b", "targetAct": "2017-XC", "target": "47/(1)/g", "status": "miss_prov", "raw": "d)-h) pontjában", "edition": "2026-11-20"}
 {"act": "2017-XC", "site": "47/(1)/b", "targetAct": "2017-XC", "target": "47/(1)/h", "status": "miss_prov", "raw": "d)-h) pontjában", "edition": "2026-11-20"}
-{"act": "2017-XC", "site": "116/(2a)", "targetAct": "2017-XC", "target": "116/(2a)/c", "status": "miss_prov", "raw": "c) pontja", "edition": "2026-11-20"}
 {"act": "2017-XC", "site": "298/(4)/d", "targetAct": "2017-XC", "target": "298/(2)/l", "status": "miss_prov", "raw": "(2) bekezdés l) pontjában", "edition": "2026-11-20"}
-{"act": "2017-XC", "site": "333/H/(3)", "targetAct": "2017-XC", "target": "333/H/(3)/d", "status": "miss_prov", "raw": "d) pontjában", "edition": "2026-11-20"}
 {"act": "2017-XC", "site": "373", "targetAct": "2006-CXXIII", "target": "370", "status": "miss_prov", "raw": "370. §", "edition": "2026-11-20"}
 {"act": "2017-XC", "site": "396/(1)/c", "targetAct": "2017-XC", "target": "396/(4)/c", "status": "miss_prov", "raw": "(4) bekezdés c)-d) pontjában", "edition": "2026-11-20"}
 {"act": "2017-XC", "site": "396/(1)/c", "targetAct": "2017-XC", "target": "396/(4)/d", "status": "miss_prov", "raw": "(4) bekezdés c)-d) pontjában", "edition": "2026-11-20"}
 {"act": "2017-XC", "site": "451/(7)", "targetAct": "2017-XC", "target": "451/(3)/a", "status": "miss_prov", "raw": "(3) bekezdés a) és b) pontjában", "edition": "2026-11-20"}
 {"act": "2017-XC", "site": "451/(7)", "targetAct": "2017-XC", "target": "451/(3)/b", "status": "miss_prov", "raw": "(3) bekezdés a) és b) pontjában", "edition": "2026-11-20"}
-{"act": "2017-XC", "site": "598/(2)", "targetAct": "2017-XC", "target": "598/(2)/c", "status": "miss_prov", "raw": "c) pontján", "edition": "2026-11-20"}
-{"act": "2017-XC", "site": "604/(4)", "targetAct": "2017-XC", "target": "604/(4)/b", "status": "miss_prov", "raw": "b) pontjában", "edition": "2026-11-20"}
 {"act": "2017-XC", "site": "637/(5)", "targetAct": "2017-XC", "target": "637/(5)/g", "status": "miss_prov", "raw": "g) pontja", "edition": "2026-11-20"}
 {"act": "2017-XC", "site": "790/(2)/a", "targetAct": "2017-XC", "target": "790/(2)/e", "status": "miss_prov", "raw": "(2) bekezdés a) és e) pontja", "edition": "2026-11-20"}
 {"act": "2017-XC", "site": "824/(1)", "targetAct": "2017-XC", "target": "824/(2)/b", "status": "miss_prov", "raw": "(2) bekezdés b) pontja", "edition": "2026-11-20"}
@@ -22495,7 +22356,6 @@
 {"act": "2018-LII", "site": "36/D/(2)", "targetAct": "2018-LII", "target": "107/(2)", "status": "miss_prov", "raw": "107. § (2) bekezdése", "edition": "2026-10-01"}
 {"act": "2018-LII", "site": "36/H/(1)", "targetAct": "2018-LII", "target": "65/(1)", "status": "miss_prov", "raw": "65. § (1) bekezdés", "edition": "2026-10-01"}
 {"act": "2018-LII", "site": "36/I/(1)", "targetAct": "2018-LII", "target": "67/B/(10)", "status": "miss_prov", "raw": "67/B. § (10) bekezdése", "edition": "2026-10-01"}
-{"act": "2018-LIV", "site": "8/(3)", "targetAct": "2018-LIV", "target": "8/(3)/b", "status": "miss_prov", "raw": "b) pontjában", "edition": "2018-08-09"}
 {"act": "2018-LXV", "site": "4/(2)", "targetAct": "2018-LXV", "target": "4/(5)", "status": "miss_prov", "raw": "(5) bekezdésében", "edition": "2022-05-25"}
 {"act": "2018-LXVI", "site": "3/n:2", "targetAct": "2018-LXVI", "target": "fejezet:13", "status": "miss_prov", "raw": "13. fejezet", "edition": "2022-05-25"}
 {"act": "2018-LXXIII", "site": "3/n:11", "targetAct": "2018-LXXIII", "target": "3/(1)", "status": "miss_prov", "raw": "(1) bekezdésében", "edition": "2020-01-19"}
@@ -23252,7 +23112,6 @@
 {"act": "2019-CXIII", "site": "19", "targetAct": "2023-XCIV", "target": "act", "status": "miss_act", "raw": "2023. évi XCIV. törvény", "edition": "2025-07-01"}
 {"act": "2019-CXXII", "site": "4/n:17.1", "targetAct": "1997-LXXXI", "target": "5/(3)/a", "status": "miss_prov", "raw": "5. § (3) bekezdés a) pontjában", "edition": "2026-10-01"}
 {"act": "2019-CXXII", "site": "17/(1)/d", "targetAct": "2019-CXXII", "target": "1/B", "status": "miss_prov", "raw": "1/B. §-ának", "edition": "2026-10-01"}
-{"act": "2019-CXXII", "site": "22/(3)", "targetAct": "2019-CXXII", "target": "22/(3)/t", "status": "miss_prov", "raw": "t) pontja", "edition": "2026-10-01"}
 {"act": "2019-CXXII", "site": "34/(6)", "targetAct": "2019-CXXII", "target": "7/(1)/m", "status": "miss_prov", "raw": "7. § (1) bekezdés m) pontja", "edition": "2026-10-01"}
 {"act": "2019-CXXII", "site": "57/(4)", "targetAct": "2022-XXI", "target": "19/t", "status": "miss_prov", "raw": "19. § t) pontjában", "edition": "2026-10-01"}
 {"act": "2019-CXXII", "site": "61/(1)/l", "targetAct": "1997-XLVII", "target": "60/(1)/a", "status": "miss_prov", "raw": "60. § (1) bekezdés a) pontban", "edition": "2026-10-01"}
@@ -23610,7 +23469,6 @@
 {"act": "2020-CXXX", "site": "239/(4)", "targetAct": "1978-IV", "target": "act", "status": "miss_act", "raw": "1978. évi IV. törvény", "edition": "2026-11-14"}
 {"act": "2020-CXXX", "site": "239/(4)", "targetAct": "1978-IV", "target": "act", "status": "miss_act", "raw": "1978. évi IV. törvény", "edition": "2026-11-14"}
 {"act": "2020-CXXX", "site": "239/(4)", "targetAct": "1978-IV", "target": "act", "status": "miss_act", "raw": "1978. évi IV. törvény", "edition": "2026-11-14"}
-{"act": "2020-CXXX", "site": "245/(1)", "targetAct": "2020-CXXX", "target": "245/(1)/i", "status": "miss_prov", "raw": "i) pontja", "edition": "2026-11-14"}
 {"act": "2020-CXXX", "site": "252/a", "targetAct": "2010-CXXII", "target": "99/D/(5)", "status": "miss_prov", "raw": "99/D. § (5) bekezdése", "edition": "2026-11-14"}
 {"act": "2020-CXXX", "site": "252/c", "targetAct": "2020-CXXX", "target": "99/D/(5)", "status": "miss_prov", "raw": "99/D. § (5) bekezdés", "edition": "2026-11-14"}
 {"act": "2020-CXXX", "site": "256/(3)", "targetAct": "2020-CXXX", "target": "33/G/(3)/d", "status": "miss_prov", "raw": "33/G. § (3) bekezdés d) pontja", "edition": "2026-11-14"}
@@ -23807,6 +23665,12 @@
 {"act": "2021-XLI", "site": "13", "targetAct": "2021-XLI", "target": "13/(1)/a", "status": "miss_prov", "raw": "(1) bekezdés a) pont", "edition": "2024-01-01"}
 {"act": "2021-XLI", "site": "14/(1)", "targetAct": "2021-XLI", "target": "melleklet:1", "status": "miss_prov", "raw": "1. melléklet", "edition": "2024-01-01"}
 {"act": "2021-XLI", "site": "14/(1)", "targetAct": "2021-XLI", "target": "14/(1)/a", "status": "miss_prov", "raw": "(1) bekezdés a) pont", "edition": "2024-01-01"}
+{"act": "2021-XLIII", "site": "4/(1)/g/gf", "targetAct": "2017-LIII", "target": "3/n:38/a", "status": "miss_prov", "raw": "3. § 38. pont a) és b), valamint d)-g) pontja", "edition": "2026-11-16"}
+{"act": "2021-XLIII", "site": "4/(1)/g/gf", "targetAct": "2017-LIII", "target": "3/n:38/b", "status": "miss_prov", "raw": "3. § 38. pont a) és b), valamint d)-g) pontja", "edition": "2026-11-16"}
+{"act": "2021-XLIII", "site": "4/(1)/g/gf", "targetAct": "2017-LIII", "target": "3/n:38/d", "status": "miss_prov", "raw": "3. § 38. pont a) és b), valamint d)-g) pontja", "edition": "2026-11-16"}
+{"act": "2021-XLIII", "site": "4/(1)/g/gf", "targetAct": "2017-LIII", "target": "3/n:38/e", "status": "miss_prov", "raw": "3. § 38. pont a) és b), valamint d)-g) pontja", "edition": "2026-11-16"}
+{"act": "2021-XLIII", "site": "4/(1)/g/gf", "targetAct": "2017-LIII", "target": "3/n:38/f", "status": "miss_prov", "raw": "3. § 38. pont a) és b), valamint d)-g) pontja", "edition": "2026-11-16"}
+{"act": "2021-XLIII", "site": "4/(1)/g/gf", "targetAct": "2017-LIII", "target": "3/n:38/g", "status": "miss_prov", "raw": "3. § 38. pont a) és b), valamint d)-g) pontja", "edition": "2026-11-16"}
 {"act": "2021-XLIII", "site": "8/(2b)", "targetAct": "2022-XXVII", "target": "21/B", "status": "miss_prov", "raw": "21/B. §-a", "edition": "2026-11-16"}
 {"act": "2021-XLIII", "site": "26/A", "targetAct": "2022-V", "target": "19/(3)", "status": "miss_prov", "raw": "19. § (3) bekezdésében", "edition": "2026-11-16"}
 {"act": "2021-XLIII", "site": "26/C/(2)", "targetAct": "2026-XVIII", "target": "1/(1)/n:30", "status": "miss_prov", "raw": "1. § (1) bekezdés 30. pontja", "edition": "2026-11-16"}
@@ -23863,7 +23727,6 @@
 {"act": "2021-LXXXIX", "site": "63/(2)", "targetAct": "2021-LXXXIX", "target": "34/n:9", "status": "miss_prov", "raw": "34. § 9. pontja", "edition": "2022-08-02"}
 {"act": "2021-LXXXIX", "site": "63/(6)", "targetAct": "2021-LXXXIX", "target": "34/n:8", "status": "miss_prov", "raw": "34. § 8. pontja", "edition": "2022-08-02"}
 {"act": "2021-XCII", "site": "16/(2)", "targetAct": "2015-CCXXII", "target": "14", "status": "miss_act", "raw": "14. §-a", "edition": "2026-01-01"}
-{"act": "2021-XCII", "site": "108/(2)", "targetAct": "2021-XCII", "target": "108/(2)/c", "status": "miss_prov", "raw": "c) pontja", "edition": "2026-01-01"}
 {"act": "2021-XCII", "site": "133/(1)", "targetAct": "1992-XXXVIII", "target": "act", "status": "miss_act", "raw": "1992. évi XXXVIII. törvény", "edition": "2026-01-01"}
 {"act": "2021-XCIII", "site": "preambulum", "targetAct": "2021-XCIII", "target": "preambulum/(1)", "status": "miss_prov", "raw": "(1), (4), (5) és (6) bekezdése", "edition": "2026-10-01"}
 {"act": "2021-XCIII", "site": "preambulum", "targetAct": "2021-XCIII", "target": "preambulum/(4)", "status": "miss_prov", "raw": "(1), (4), (5) és (6) bekezdése", "edition": "2026-10-01"}
@@ -25105,7 +24968,6 @@
 {"act": "2023-LXIX", "site": "5/(2)", "targetAct": "2011-CXCV", "target": "1/(1)/n:14/m", "status": "miss_prov", "raw": "1. § (1) bekezdés 14. pont a)-o) pontja", "edition": "2025-10-28"}
 {"act": "2023-LXIX", "site": "5/(2)", "targetAct": "2011-CXCV", "target": "1/(1)/n:14/n", "status": "miss_prov", "raw": "1. § (1) bekezdés 14. pont a)-o) pontja", "edition": "2025-10-28"}
 {"act": "2023-LXIX", "site": "5/(2)", "targetAct": "2011-CXCV", "target": "1/(1)/n:14/o", "status": "miss_prov", "raw": "1. § (1) bekezdés 14. pont a)-o) pontja", "edition": "2025-10-28"}
-{"act": "2023-LXIX", "site": "17/(8)", "targetAct": "2023-LXIX", "target": "17/(8)/f", "status": "miss_prov", "raw": "f) pontja", "edition": "2025-10-28"}
 {"act": "2023-LXIX", "site": "35/(3)", "targetAct": "2015-CXLIII", "target": "melleklet:1", "status": "miss_prov", "raw": "1. melléklete", "edition": "2025-10-28"}
 {"act": "2023-LXIX", "site": "54/(8)", "targetAct": "2023-LXIX", "target": "alcim:5/A", "status": "miss_prov", "raw": "5/A. alcímében", "edition": "2025-10-28"}
 {"act": "2023-LXIX", "site": "61/(5)", "targetAct": "2018-CXXXVIII", "target": "10/(2)", "status": "miss_act", "raw": "10. § (2)-(10b) bekezdésében", "edition": "2025-10-28"}
@@ -25273,12 +25135,7 @@
 {"act": "2023-LXXXVII", "site": "64/(2)", "targetAct": "2023-LXXXVII", "target": "33/(3)", "status": "miss_prov", "raw": "33. § (3) bekezdése", "edition": "2025-07-02"}
 {"act": "2023-LXXXVII", "site": "64/(3)", "targetAct": "2023-LXXXVII", "target": "33/(3)", "status": "miss_prov", "raw": "33. § (3) bekezdésének", "edition": "2025-07-02"}
 {"act": "2023-LXXXVII", "site": "64/(3)", "targetAct": "2023-LXXXVII", "target": "64/(7)", "status": "miss_prov", "raw": "(7) bekezdése", "edition": "2025-07-02"}
-{"act": "2023-LXXXIX", "site": "25/(3)", "targetAct": "2023-LXXXIX", "target": "25/(3)/d", "status": "miss_prov", "raw": "d) pontja", "edition": "2024-12-21"}
 {"act": "2023-XC", "site": "6/(2)", "targetAct": "2023-XC", "target": "6/(2)/e", "status": "miss_prov", "raw": "e) pont", "edition": "2026-10-01"}
-{"act": "2023-XC", "site": "16/(2)/b", "targetAct": "2023-XC", "target": "16/(2)/f", "status": "miss_prov", "raw": "f)-i) pontjában", "edition": "2026-10-01"}
-{"act": "2023-XC", "site": "16/(2)/b", "targetAct": "2023-XC", "target": "16/(2)/g", "status": "miss_prov", "raw": "f)-i) pontjában", "edition": "2026-10-01"}
-{"act": "2023-XC", "site": "16/(2)/b", "targetAct": "2023-XC", "target": "16/(2)/h", "status": "miss_prov", "raw": "f)-i) pontjában", "edition": "2026-10-01"}
-{"act": "2023-XC", "site": "16/(2)/b", "targetAct": "2023-XC", "target": "16/(2)/i", "status": "miss_prov", "raw": "f)-i) pontjában", "edition": "2026-10-01"}
 {"act": "2023-XC", "site": "19/(1)", "targetAct": "2023-XC", "target": "19/(1)/c", "status": "miss_prov", "raw": "c)-i) pontjában", "edition": "2026-10-01"}
 {"act": "2023-XC", "site": "19/(1)", "targetAct": "2023-XC", "target": "19/(1)/d", "status": "miss_prov", "raw": "c)-i) pontjában", "edition": "2026-10-01"}
 {"act": "2023-XC", "site": "19/(1)", "targetAct": "2023-XC", "target": "19/(1)/e", "status": "miss_prov", "raw": "c)-i) pontjában", "edition": "2026-10-01"}
@@ -25342,11 +25199,7 @@
 {"act": "2023-XC", "site": "65/(1)/a", "targetAct": "2023-XC", "target": "65/(1)/i", "status": "miss_prov", "raw": "f)-i) pontjában", "edition": "2026-10-01"}
 {"act": "2023-XC", "site": "68/(1)", "targetAct": "2023-XC", "target": "68/(1)/b", "status": "miss_prov", "raw": "b) pontjában", "edition": "2026-10-01"}
 {"act": "2023-XC", "site": "68/(1)", "targetAct": "2023-XC", "target": "68/(1)/c", "status": "miss_prov", "raw": "c) pontjában", "edition": "2026-10-01"}
-{"act": "2023-XC", "site": "132/(2)", "targetAct": "2023-XC", "target": "132/(2)/b", "status": "miss_prov", "raw": "b) pontja", "edition": "2026-10-01"}
-{"act": "2023-XC", "site": "132/(9)", "targetAct": "2023-XC", "target": "132/(9)/f", "status": "miss_prov", "raw": "f) pontja", "edition": "2026-10-01"}
 {"act": "2023-XC", "site": "147/A", "targetAct": "2023-XC", "target": "147/A/(8)", "status": "miss_prov", "raw": "(8) bekezdése", "edition": "2026-10-01"}
-{"act": "2023-XC", "site": "150/(1)/b/be", "targetAct": "2023-XC", "target": "150/(1)/e", "status": "miss_prov", "raw": "e)-f) pontja", "edition": "2026-10-01"}
-{"act": "2023-XC", "site": "150/(1)/b/be", "targetAct": "2023-XC", "target": "150/(1)/f", "status": "miss_prov", "raw": "e)-f) pontja", "edition": "2026-10-01"}
 {"act": "2023-XC", "site": "221/n:7", "targetAct": "2023-XC", "target": "221/(5)", "status": "miss_prov", "raw": "(5) és (6) bekezdését", "edition": "2026-10-01"}
 {"act": "2023-XC", "site": "221/n:7", "targetAct": "2023-XC", "target": "221/(6)", "status": "miss_prov", "raw": "(5) és (6) bekezdését", "edition": "2026-10-01"}
 {"act": "2023-XC", "site": "224/B/a", "targetAct": "2023-XC", "target": "224/B/f", "status": "miss_prov", "raw": "f)-i) pontjában", "edition": "2026-10-01"}
@@ -25514,10 +25367,6 @@
 {"act": "2023-CIII", "site": "31/(3)", "targetAct": "2023-CIII", "target": "alcim:9/B", "status": "miss_prov", "raw": "9/B. alcíme", "edition": "2026-10-01"}
 {"act": "2023-CIII", "site": "63/(2)", "targetAct": "2023-CIII", "target": "63/(1a)/c", "status": "miss_prov", "raw": "(1a) bekezdés c) pontjában és (1b) bekezdés d) pontjában", "edition": "2026-10-01"}
 {"act": "2023-CIII", "site": "63/(2)", "targetAct": "2023-CIII", "target": "63/(1b)/d", "status": "miss_prov", "raw": "(1a) bekezdés c) pontjában és (1b) bekezdés d) pontjában", "edition": "2026-10-01"}
-{"act": "2023-CIII", "site": "63/(13)/c", "targetAct": "2023-CIII", "target": "63/(13)/e", "status": "miss_prov", "raw": "e) és f) pontjában", "edition": "2026-10-01"}
-{"act": "2023-CIII", "site": "63/(13)/c", "targetAct": "2023-CIII", "target": "63/(13)/f", "status": "miss_prov", "raw": "e) és f) pontjában", "edition": "2026-10-01"}
-{"act": "2023-CIII", "site": "64/(1a)/c", "targetAct": "2023-CIII", "target": "64/(1a)/e", "status": "miss_prov", "raw": "e) és f) pontjában", "edition": "2026-10-01"}
-{"act": "2023-CIII", "site": "64/(1a)/c", "targetAct": "2023-CIII", "target": "64/(1a)/f", "status": "miss_prov", "raw": "e) és f) pontjában", "edition": "2026-10-01"}
 {"act": "2023-CIII", "site": "69/(4)", "targetAct": "2023-CIII", "target": "10/E", "status": "miss_prov", "raw": "10/E. és 10/F. §", "edition": "2026-10-01"}
 {"act": "2023-CIII", "site": "69/(4)", "targetAct": "2023-CIII", "target": "10/F", "status": "miss_prov", "raw": "10/E. és 10/F. §", "edition": "2026-10-01"}
 {"act": "2023-CIII", "site": "80/(2)", "targetAct": "2023-CIII", "target": "80/(2)/b", "status": "miss_prov", "raw": "b), d), f) és g) pontja", "edition": "2026-10-01"}
@@ -25533,7 +25382,6 @@
 {"act": "2023-CIII", "site": "80/(4)", "targetAct": "2023-CIII", "target": "80/(4)/b", "status": "miss_prov", "raw": "b) pontja", "edition": "2026-10-01"}
 {"act": "2023-CIII", "site": "80/(5)", "targetAct": "2023-CIII", "target": "80/(5)/b", "status": "miss_prov", "raw": "b) pontja", "edition": "2026-10-01"}
 {"act": "2023-CIII", "site": "80/(6)", "targetAct": "2023-CIII", "target": "80/(6)/b", "status": "miss_prov", "raw": "b) pontja", "edition": "2026-10-01"}
-{"act": "2023-CIII", "site": "81/(2)", "targetAct": "2023-CIII", "target": "81/(2)/o", "status": "miss_prov", "raw": "o) pontja", "edition": "2026-10-01"}
 {"act": "2023-CIII", "site": "85/(2)", "targetAct": "2023-CIII", "target": "85/(1)/c", "status": "miss_prov", "raw": "(1) bekezdés c) pontjában", "edition": "2026-10-01"}
 {"act": "2023-CIII", "site": "88/(3)", "targetAct": "2023-CIII", "target": "88/(4)", "status": "miss_prov", "raw": "(4) bekezdésében", "edition": "2026-10-01"}
 {"act": "2023-CIII", "site": "112/A/(2)", "targetAct": "2023-CIII", "target": "16/A/e", "status": "miss_prov", "raw": "16/A. § e) pontjában", "edition": "2026-10-01"}

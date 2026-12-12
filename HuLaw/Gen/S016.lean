@@ -353,9 +353,9 @@ def refs_a_2004_XXIV_c2 : Array Ref :=
   { site := "4/L/(1)", targetAct := "2004-XXIV", target := "4/J/(2)", actPos := 641, provPos := 192 },
   { site := "4/L/(1)", targetAct := "2004-XXIV", target := "4/J/(1)/c", actPos := 641, provPos := 191 },
   { site := "4/L/(1)", targetAct := "2004-XXIV", target := "3/A/(4)", actPos := 641, provPos := 116 },
-  { site := "4/L/(2)", targetAct := "2004-XXIV", target := "4/J/(1)", actPos := 641, provPos := 188 },
+  { site := "4/L/(2)", targetAct := "2004-XXIV", target := "4/J/(1)/b", actPos := 641, provPos := 190 },
+  { site := "4/L/(2)", targetAct := "2004-XXIV", target := "4/J/(1)/c", actPos := 641, provPos := 191 },
   { site := "4/L/(2)", targetAct := "2004-XXIV", target := "4/L/(1)", actPos := 641, provPos := 199 },
-  { site := "4/L/(2)", targetAct := "2004-XXIV", target := "4/L/(2)/c", actPos := 641, provPos := 456 },
   { site := "4/L/(3)", targetAct := "2004-XXIV", target := "3/A/(6)", actPos := 641, provPos := 122 },
   { site := "4/L/(3)", targetAct := "2004-XXIV", target := "4/L/(2)", actPos := 641, provPos := 200 },
   { site := "4/M", targetAct := "2004-XXIV", target := "4/J/(1)", actPos := 641, provPos := 188 },
@@ -618,7 +618,6 @@ def faults_a_2004_XXIV_c1 : Array Ref :=
   { site := "3/A/(2)/b/bc", targetAct := "2004-XXIV", target := "3/A/(3)/a", actPos := 641, provPos := 456 },
   { site := "3/A/(2)/b/bc", targetAct := "2004-XXIV", target := "3/A/(3)/b", actPos := 641, provPos := 456 },
   { site := "4/K", targetAct := "2004-XXIV", target := "4/K/(1)", actPos := 641, provPos := 456 },
-  { site := "4/L/(2)", targetAct := "2004-XXIV", target := "4/L/(2)/c", actPos := 641, provPos := 456 },
   { site := "5/b/ba", targetAct := "2004-XXIV", target := "5/a", actPos := 641, provPos := 456 },
   { site := "5/b/bb", targetAct := "2004-XXIV", target := "5/a", actPos := 641, provPos := 456 },
   { site := "5/b/bc", targetAct := "2004-XXIV", target := "5/a", actPos := 641, provPos := 456 },
@@ -676,11 +675,11 @@ def faults_a_2004_XXIV_c1 : Array Ref :=
   { site := "18/D/(2)/b/bc", targetAct := "2004-XXIV", target := "fejezet:XXXVI", actPos := 641, provPos := 456 },
   { site := "18/D/(2)/b/bc", targetAct := "2004-XXIV", target := "fejezet:XXXVII", actPos := 641, provPos := 456 },
   { site := "18/D/(2)/b/bc", targetAct := "2004-XXIV", target := "fejezet:XL", actPos := 641, provPos := 456 },
+  { site := "18/D/(2)/b/bc", targetAct := "2004-XXIV", target := "fejezet:XLV", actPos := 641, provPos := 456 },
 ]
 
 def faults_a_2004_XXIV_c2 : Array Ref :=
 #[
-  { site := "18/D/(2)/b/bc", targetAct := "2004-XXIV", target := "fejezet:XLV", actPos := 641, provPos := 456 },
   { site := "23/(1a)", targetAct := "2004-XXIV", target := "5/(2)/c", actPos := 641, provPos := 456 },
   { site := "23/(2)", targetAct := "2004-XXIV", target := "23/(5)", actPos := 641, provPos := 456 },
 ]
@@ -1274,8 +1273,8 @@ def refs_a_2004_XLV_c0 : Array Ref :=
   { site := "16/(3)", targetAct := "2004-XLV", target := "48", actPos := 648, provPos := 257 },
   { site := "16/(3)", targetAct := "2004-XLV", target := "49", actPos := 648, provPos := 261 },
   { site := "16/(3)", targetAct := "2004-XLV", target := "50", actPos := 648, provPos := 262 },
-  { site := "16/(3)", targetAct := "2004-XLV", target := "16/(2)", actPos := 648, provPos := 79 },
-  { site := "16/(3)", targetAct := "2004-XLV", target := "16/(3)/c", actPos := 648, provPos := 288 },
+  { site := "16/(3)", targetAct := "2004-XLV", target := "16/(2)/b", actPos := 648, provPos := 81 },
+  { site := "16/(3)", targetAct := "2004-XLV", target := "16/(2)/c", actPos := 648, provPos := 82 },
 ]
 
 def refs_a_2004_XLV_c1 : Array Ref :=
@@ -1432,7 +1431,6 @@ def refs_a_2004_XLV : Array Ref :=
 
 def faults_a_2004_XLV_c0 : Array Ref :=
 #[
-  { site := "16/(3)", targetAct := "2004-XLV", target := "16/(3)/c", actPos := 648, provPos := 288 },
   { site := "18/(6)", targetAct := "2004-XLV", target := "18/(5)/a", actPos := 648, provPos := 288 },
   { site := "18/(6)", targetAct := "2004-XLV", target := "18/(5)/c", actPos := 648, provPos := 288 },
 ]

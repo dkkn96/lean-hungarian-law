@@ -2300,8 +2300,8 @@ def refs_a_2018_LIV_c0 : Array Ref :=
   { site := "7/(12)", targetAct := "2018-LIV", target := "7/(1)", actPos := 1552, provPos := 40 },
   { site := "7/(14)", targetAct := "2018-LIV", target := "7/(1)", actPos := 1552, provPos := 40 },
   { site := "8/(2)", targetAct := "2018-LIV", target := "8/(1)", actPos := 1552, provPos := 78 },
-  { site := "8/(3)", targetAct := "2018-LIV", target := "7/(1)", actPos := 1552, provPos := 40 },
-  { site := "8/(3)", targetAct := "2018-LIV", target := "8/(3)/b", actPos := 1552, provPos := 182 },
+  { site := "8/(3)", targetAct := "2018-LIV", target := "7/(1)/a", actPos := 1552, provPos := 41 },
+  { site := "8/(3)", targetAct := "2018-LIV", target := "7/(1)/b", actPos := 1552, provPos := 42 },
   { site := "10/(2)", targetAct := "2016-CXXX", target := "act", actPos := 1407, provPos := 0 },
   { site := "11/(2)", targetAct := "2018-LIV", target := "11/(1)", actPos := 1552, provPos := 94 },
   { site := "11/(3)", targetAct := "2018-LIV", target := "11/(1)", actPos := 1552, provPos := 94 },
@@ -2366,13 +2366,7 @@ def refs_a_2018_LIV_c1 : Array Ref :=
 def refs_a_2018_LIV : Array Ref :=
   refs_a_2018_LIV_c0 ++ refs_a_2018_LIV_c1
 
-def faults_a_2018_LIV_c0 : Array Ref :=
-#[
-  { site := "8/(3)", targetAct := "2018-LIV", target := "8/(3)/b", actPos := 1552, provPos := 182 },
-]
-
-def faults_a_2018_LIV : Array Ref :=
-  faults_a_2018_LIV_c0
+def faults_a_2018_LIV : Array Ref := #[]
 theorem a_2018_LIV_refs :
     unresolvedAt lookup_a_2018_LIV refs_a_2018_LIV = faults_a_2018_LIV := by
   native_decide

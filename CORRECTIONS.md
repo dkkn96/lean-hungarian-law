@@ -169,6 +169,15 @@ matching keys. After the correction 104 targets have keys, and 26 remain
 missing. A relative citation can still depend on a surrounding context
 that this parser does not represent.
 
+## Comma and conjunction in a letter list
+
+A comma can be followed by a conjunction before the next point label.
+At 1996-LVII § 67(8), the first pair of labels belongs to § 67(7) and the
+second to § 76(1). The point noun closes each list. Word endings before a
+closing parenthesis must not absorb a later, genuine point. Two examples
+are 1992-XLIV § 24/P(1)(a) and 2019-LXXX § 27(1)(d). Conjunctions identify
+citation boundaries only. Their logical meaning is outside this index.
+
 ## Heading lookup with slashes
 
 Act 2011-CXII, site `52/(1b)`, cites `24/B. alcím`. The unique heading already

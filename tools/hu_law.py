@@ -95,8 +95,14 @@ NUM_PONT_SEQUENCE_RE = re.compile(
 # These two-character labels can be single letters of the Hungarian alphabet.
 # A matching first character alone does not establish a subpoint hierarchy.
 DIGRAPHS = {"cs", "dz", "gy", "ly", "ny", "sz", "ty", "zs"}
+# Match comma-led conjunctions between labels on one line. For a single
+# letter the longer link must start after a whole label. A suffix such as
+# the z) in "(szakasz), valamint a b)" cannot absorb the following b).
+POINT_LINK = r"\s*(?:-|és|vagy|,)\s*"
+COMMA_LINK = r"[ \t]*,[ \t]+(?:illetve|valamint|továbbá|és|vagy)[ \t]+(?:az?[ \t]+)?"
+SINGLE_LINK = rf"(?:{POINT_LINK}|(?<![^\W\d_][a-z]\)){COMMA_LINK})"
 ALPONT_RE = re.compile(
-    r"\s*(?P<body>[a-z]{2}\)(?:\s*(?:-|és|vagy|,)\s*[a-z]{2}\))*)\s*(?P<kind>alpont|pont)\w*",
+    rf"\s*(?P<body>[a-z]{{2}}\)(?:(?:{POINT_LINK}|{COMMA_LINK})[a-z]{{2}}\))*)\s*(?P<kind>alpont|pont)\w*",
     re.IGNORECASE,
 )
 SIBLING_POINT_RE = re.compile(
@@ -104,7 +110,7 @@ SIBLING_POINT_RE = re.compile(
     re.IGNORECASE,
 )
 PONT_RE = re.compile(
-    r"\s*(?P<body>[a-z]\)(?:\s*(?:-|és|vagy|,)\s*[a-z]\))*)\s*pont\w*",
+    rf"\s*(?P<body>[a-z]\)(?:{SINGLE_LINK}[a-z]\))*)\s*pont\w*",
     re.IGNORECASE,
 )
 MIXED_PONT_RE = re.compile(

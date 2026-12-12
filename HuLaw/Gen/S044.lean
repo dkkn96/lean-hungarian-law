@@ -1769,8 +1769,8 @@ def refs_a_2021_XCII_c2 : Array Ref :=
   { site := "104/(4)", targetAct := "2021-XCII", target := "104/(2)", actPos := 1778, provPos := 670 },
   { site := "105/(5)", targetAct := "2021-XCII", target := "105/(2)", actPos := 1778, provPos := 677 },
   { site := "105/(6)", targetAct := "2021-XCII", target := "105/(4)", actPos := 1778, provPos := 685 },
-  { site := "108/(2)", targetAct := "2021-XCII", target := "109", actPos := 1778, provPos := 712 },
-  { site := "108/(2)", targetAct := "2021-XCII", target := "108/(2)/c", actPos := 1778, provPos := 1080 },
+  { site := "108/(2)", targetAct := "2021-XCII", target := "109/a", actPos := 1778, provPos := 713 },
+  { site := "108/(2)", targetAct := "2021-XCII", target := "109/c", actPos := 1778, provPos := 715 },
   { site := "108/(4)", targetAct := "2021-XCII", target := "101/(3)", actPos := 1778, provPos := 650 },
   { site := "110/(2)", targetAct := "2021-XCII", target := "110/(1)/a", actPos := 1778, provPos := 720 },
   { site := "110/(3)", targetAct := "2021-XCII", target := "110/(1)/b", actPos := 1778, provPos := 721 },
@@ -1913,7 +1913,6 @@ def refs_a_2021_XCII : Array Ref :=
 def faults_a_2021_XCII_c0 : Array Ref :=
 #[
   { site := "16/(2)", targetAct := "2015-CCXXII", target := "14", actPos := 2048, provPos := 0 },
-  { site := "108/(2)", targetAct := "2021-XCII", target := "108/(2)/c", actPos := 1778, provPos := 1080 },
   { site := "133/(1)", targetAct := "1992-XXXVIII", target := "act", actPos := 2048, provPos := 0 },
 ]
 

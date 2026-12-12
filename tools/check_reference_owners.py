@@ -182,6 +182,20 @@ def main():
     require(not destinations(tpvt, "76/A/d", "76"), "no references to the unsuffixed section")
     print("Suffixed source: three relative points in Tpvt. section 76/A")
 
+    for site, section, paragraph, points in (
+        ("13/(2b)", "13", "2", "ab"),
+        ("63/(8)/n:16", "62", "1", "ab"),
+        ("63/A/(1)", "62", "1", "ab"),
+        ("67/(8)", "67", "7", "ab"),
+        ("67/(8)", "76", "1", "bc"),
+    ):
+        expected = Counter((tpvt, f"{section}/({paragraph})/{point}", "hit") for point in points)
+        require(destinations(tpvt, site, section) == expected, f"joined Tpvt. points at {site}")
+    for host, site, target in (("1992-XLIV", "24/P/(1)/a", "24/P/(1)/b"),
+                               ("2019-LXXX", "27/(1)/d", "27/(1)/d")):
+        require(destinations(host, site)[host, target, "hit"] == 1, f"point after a word at {site}")
+    print("Letter lists: five joined groups under Tpvt. and two word-boundary controls")
+
     host = "1996-XXXVIII"
     options = structural_hits(acts[host].provs, "cim:3")
     require(len(options) == 4 and options.count("cim:3") == 1, "four title candidates")
