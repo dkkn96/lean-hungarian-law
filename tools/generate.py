@@ -829,6 +829,50 @@ def golden() -> None:
         if got != ["12/(2)/a/ab", *extra]:
             failed += 1
             print("FAIL coordinated subpoints", tail, got, extra)
+    # The named Acts inside an amending title do not own the following host list.
+    nested_title = "az 2098. évi II. törvény és egyes törvények módosításáról szóló "
+    host_lead = "E törvénynek " + nested_title
+    instrument = "2097. évi III. törvénnyel megállapított "
+    single = "40. § (4) bekezdése"
+    host, nested = "2099-I", "2098-II"
+    title_cases = [
+        (host_lead + instrument.rstrip() + ", " + single, [host]),
+        (host_lead + instrument.rstrip() + ", " + single + ", 41. §-a", [host] * 2),
+        (host_lead + instrument.rstrip() + "; " + single, [nested]),
+        (host_lead + instrument.rstrip() + ". " + single, [nested]),
+        ("„" + host_lead + instrument + single + "”", [nested]),
+        ("E törvénynek „" + nested_title + "” " + instrument + single, [nested]),
+        (host_lead + instrument + single + " és 2095. évi VI. törvény 11. §-a",
+         [host, "2095-VI"]),
+        (host_lead + instrument + single, [host]),
+        ("Az ügyben az e törvénynek " + nested_title + instrument + single, [host]),
+        (host_lead + instrument + single + ", 41. §-a és 42. §-a", [host] * 3),
+        (host_lead + instrument + "40-42. §-a", [host] * 3),
+        (host_lead + instrument + "40. és 41. §-a", [host] * 2),
+        (host_lead + instrument + single + ", a 2095. évi VI. törvény 12. §-a",
+         [host, "2095-VI"]),
+        (host_lead + instrument + single + ", a Ztv. 11. §-a", [host, "2094-V"]),
+        (nested_title + instrument + single, [nested]),
+        ("Más törvénynek " + nested_title + instrument + single, [nested]),
+        ("E törvénynek a címe. " + nested_title + instrument + single, [nested]),
+        ("E törvénynek az 1. §-a, " + nested_title + instrument + single, [host, nested]),
+        ("E törvénynek a címe; " + nested_title + instrument + single, [nested]),
+        ("E törvénynek a címe\n" + nested_title + instrument + single, [nested]),
+        (host_lead + "2097. évi III. törvény " + single, ["2097-III"]),
+        (host_lead + instrument + "a 2095. évi VI. törvény " + single, ["2095-VI"]),
+        (host_lead + "2097. évi III. törvénnyel módosított " + single, [nested]),
+        ("E törvénynek az 2098. évi II. törvény " + single, [nested]),
+    ]
+    for text, expected in title_cases:
+        refs = cite_text(text, host, "9", "9", {"Ztv": "2094-V"}, False, False)
+        got = [r.target_act for r in refs if "§" in r.raw]
+        if got != expected:
+            failed += 1
+            print("FAIL amending title", text, got, expected)
+    quoted_title = cite_text(host_lead + instrument + single, host, "9", "9", {}, True, False)
+    if [r.target_act for r in quoted_title if "§" in r.raw] != [nested]:
+        failed += 1
+        print("FAIL amending title inside quoted material")
     # Synthetic decimal definition rows can be typeset as Markdown headings.
     dotted_cases = [
         ("5. §\n1. Első\n## 1.1. Rész\n## 1.2. Másik\n2. Második",
@@ -890,7 +934,7 @@ def golden() -> None:
         f"{len(numbering_cases)} numbering cases, {len(chapter_cases)} chapter cases, "
         f"{len(heading_cases)} heading cases, {len(decree_cases) + len(lists) + len(stops)} decree cases, "
         f"{len(avt_cases) + 1} Avt cases, {len(local_cases)} local short name cases, "
-        f"{len(dotted_cases) + 1} dotted list cases, 2 year cases, {len(short_subpoints)} short subpoint cases, 4 abbreviation checks, {len(long_lists)} long list cases, {len(short_points)} short point cases, {len(local_names)} local name cases, {len(children)} explicit subpoint cases, {len(local_lists)} selection lists, {len(qualified_lists)} abbreviated lists, 4 titleless heading cases, {len(siblings)} sibling cases)"
+        f"{len(dotted_cases) + 1} dotted list cases, 2 year cases, {len(short_subpoints)} short subpoint cases, 4 abbreviation checks, {len(long_lists)} long list cases, {len(short_points)} short point cases, {len(local_names)} local name cases, {len(children)} explicit subpoint cases, {len(local_lists)} selection lists, {len(qualified_lists)} abbreviated lists, 4 titleless heading cases, {len(siblings)} sibling cases, {len(title_cases) + 1} amending titles)"
     )
 
 

@@ -7154,7 +7154,7 @@ def refs_a_2013_CCXLI_c0 : Array Ref :=
   { site := "29/(1)", targetAct := "2013-CCXLI", target := "29/(2)", actPos := 1258, provPos := 145 },
   { site := "29/(1)", targetAct := "2013-CCXLI", target := "29/(3)", actPos := 1258, provPos := 157 },
   { site := "29/(3)", targetAct := "2013-CCXLI", target := "29/(2)", actPos := 1258, provPos := 145 },
-  { site := "40/A/(1)", targetAct := "2012-XXXVI", target := "12/(1)", actPos := 1118, provPos := 125 },
+  { site := "40/A/(1)", targetAct := "2013-CCXLI", target := "12/(1)", actPos := 1258, provPos := 46 },
   { site := "40/A/(1)", targetAct := "2012-XXXVI", target := "act", actPos := 1118, provPos := 0 },
   { site := "40/A/(2)", targetAct := "2012-XXXVI", target := "act", actPos := 1118, provPos := 0 },
   { site := "40/A/(2)", targetAct := "2022-XVIII", target := "act", actPos := 2048, provPos := 0 },

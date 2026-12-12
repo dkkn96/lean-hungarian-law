@@ -6426,7 +6426,7 @@ def refs_a_2013_XXXVI_c13 : Array Ref :=
   { site := "351/(2)", targetAct := "2013-XXXVI", target := "85/(1)", actPos := 1189, provPos := 654 },
   { site := "351/(3)", targetAct := "2013-XXXVI", target := "85/(1)", actPos := 1189, provPos := 654 },
   { site := "352/(2)", targetAct := "2013-XXXVI", target := "352/(1)", actPos := 1189, provPos := 2224 },
-  { site := "353/D/(1)", targetAct := "2012-XXXVI", target := "57/(1)", actPos := 1118, provPos := 662 },
+  { site := "353/D/(1)", targetAct := "2013-XXXVI", target := "57/(1)", actPos := 1189, provPos := 462 },
   { site := "353/D/(1)", targetAct := "2012-XXXVI", target := "act", actPos := 1118, provPos := 0 },
   { site := "353/D/(2)", targetAct := "2012-XXXVI", target := "act", actPos := 1118, provPos := 0 },
   { site := "353/D/(2)", targetAct := "2022-XVIII", target := "act", actPos := 2048, provPos := 0 },

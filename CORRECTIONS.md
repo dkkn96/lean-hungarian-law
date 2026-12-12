@@ -131,10 +131,32 @@ parent and an explicit list of subpoints with matching initials. The
 parser keeps each group separate. In § 152/B(3) of Act 2000-C the
 subsequent paragraphs stay under § 151.
 
-The owner is a separate question. At 1995-CXVII § 89(1), the first
-subpoint of § 70(1a) already inherited 2010-CXXII from a mention inside
-an amending Act's title. Both coordinated subpoints are unresolved there.
-The attribution and the applicable historical wording still need review.
+## Act names inside an amending title
+
+A provision can name the host Act explicitly, identify the amending Act
+by its title and number, then list sections of the host. A different Act
+named inside that title used to take ownership of the list. The correction
+requires a host qualifier, a bounded amendment title containing a numbered
+Act, the instrumental form of the amending Act and an immediately following
+section group. It allows a comma before the first section. It does not infer
+ownership from an amendment title alone or through quoted passages.
+
+- At [1996-LVII § 95/K(1)](https://njt.jog.gov.hu/jogszabaly/1996-57-00-00.81),
+  both the host and 2012-XXXVI have a key `40/(4)`. The amendment notes to
+  §§ 40(4) and 95/K identify [2022-XVIII §§ 2–3](https://njt.jog.gov.hu/jogszabaly/2022-18-00-00).
+  The target is the host's § 40(4).
+- At [1995-CXVII § 89(1)](https://njt.jog.gov.hu/jogszabaly/1995-117-00-00.229),
+  2010-CXXII occurs inside the title of 2016-LXVI. In the
+  [original amending Act](https://njt.jog.gov.hu/jogszabaly/2016-66-00-00.0),
+  § 24 adds the transitional provision and § 26 points 21–22 identify
+  the three § 70 subpoints in the personal income tax Act. These historical
+  targets remain missing in the pinned edition. No current substitute is
+  inferred.
+
+The comparison on the integrated branch changes 128 owners at 62 sites in
+24 Acts. Ten old targets happened to have existing keys. After reassignment
+113 references have keys and 15 remain unresolved. Some of those matches
+are vacant. Key existence says nothing about applicability on a past date.
 
 ## Heading lookup with slashes
 

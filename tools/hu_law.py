@@ -1294,11 +1294,40 @@ SECTION_LIST_NEXT_RE = re.compile(
 )
 
 
-def listed_act_owners(text: str, owners: dict[int, str], abbrev: dict[str, str]) -> None:
+AMENDED_HOST_RE = re.compile(
+    r"\b[Ee] törvénynek (?P<title>az? [^;§\n!?]{1,240}?módosításáról szóló) "
+    r"\d{4}\. évi (?P<roman>[IVXLCDM]+)\. törvénnyel megállapított,? (?=\d)"
+)
+
+
+def amended_host_starts(text: str) -> list[int]:
+    """The host is qualified explicitly. Ignore Act names inside the intervening title."""
+    if "törvénnyel megállapított" not in text:
+        return []
+    starts: list[int] = []
+    for match in AMENDED_HOST_RE.finditer(text):
+        # Do not let a host expression inside an inline quotation
+        # refer to the surrounding amending Act.
+        if any(c in text[:match.start()] for c in '„“”«»"'):
+            continue
+        title = match["title"]
+        plain, count = ACT_RE.subn("", title)
+        # Exclude further sentence boundaries, short names and quoted passages.
+        if count and roman_of(match["roman"]) and re.fullmatch(r"[\w ,\-]+", plain):
+            starts.append(match.end())
+    return starts
+
+
+def listed_act_owners(
+    text: str, owners: dict[int, str], abbrev: dict[str, str], current_act: str | None = None
+) -> None:
     """Keep the named Act for each anchor in a continuous section enumeration."""
-    if text.count("§") < 2:
-        return
     leads: dict[int, tuple[str, bool]] = {}
+    if current_act is not None:
+        for i in amended_host_starts(text):
+            leads[i] = (current_act, False)
+    if not leads and text.count("§") < 2:
+        return
     for act in ACT_RE.finditer(text):
         roman = roman_of(act["roman"])
         if not roman or not act[0].endswith("törvény"):
@@ -1381,7 +1410,7 @@ def cite_text(
             name = match[1]
             if name in section_fallbacks and name not in abbrev:
                 direct_owners[match.end()] = section_fallbacks[name]
-    listed_act_owners(text, direct_owners, abbrev)
+    listed_act_owners(text, direct_owners, abbrev, None if quoted else current_act)
 
     def section_owner(start: int) -> str:
         if start in direct_owners:

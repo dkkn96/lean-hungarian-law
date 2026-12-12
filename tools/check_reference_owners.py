@@ -156,6 +156,26 @@ def main():
             "slash in a heading number")
     print("Abbreviated lists and heading labels: historical miss retained, heading 24/B resolved")
 
+    # Both Acts contain § 40(4). The explicit host qualifier, not the
+    # existence of the number, determines which Act owns it.
+    require(any(p.key == "40/(4)" for p in acts["2012-XXXVI"].provs),
+            "competing key in the Act named inside the amending title")
+    require(destinations("1996-LVII", "95/K/(1)", "40") ==
+            Counter({("1996-LVII", "40/(4)", "hit"): 1}), "Tpvt. after an amending title")
+    tax = "1995-CXVII"
+    historical = Counter((tax, key, "miss_prov") for key in
+                         ("70/(1a)/a/ab", "70/(1a)/b/bb", "70/(3)/a/ad"))
+    require(destinations(tax, "89/(1)", "70") == historical, "historical tax subpoints")
+    require(destinations(tax, "89/(1)", "71") == Counter({(tax, "71/(2)/a", "hit"): 1}),
+            "next numbered tax section")
+    continued = Counter((tax, f"67/A/({n})", "hit") for n in ("1", "3a", "3d", "4", "5", "5a", "6", "7"))
+    require(destinations(tax, "89/(2)", "67/A") == continued, "tax list after optional comma")
+    require(destinations(tax, "89/(2)", "62") == Counter({(tax, "62/(2)", "hit"): 1}),
+            "overlapping section number after optional comma")
+    require(destinations(tax, "89/(3)", "68") == Counter({(tax, "68/(1)", "hit"): 1}),
+            "neighbouring provision after amending title")
+    print("Amending titles: Tpvt. and tax references stay with their explicitly named hosts")
+
     host = "1996-XXXVIII"
     options = structural_hits(acts[host].provs, "cim:3")
     require(len(options) == 4 and options.count("cim:3") == 1, "four title candidates")
