@@ -95,6 +95,20 @@ def main():
                 f"duplicate host citation at {target}")
     print("Long lists: distinct owners preserved across the two named Acts")
 
+    # Vtv. has multiple expansions across the corpus. Nvtv. is a distinct
+    # abbreviation in the very same sentence as the first Vtv. below.
+    for host, site, section, owner, key, status, count in (
+        ("2017-LXXIV", "2", "13", "2011-CXCVI", "13/(3)", "hit", 1),
+        ("2017-LXXIV", "2", "36", "2007-CVI", "36/(1)", "hit", 1),
+        ("1994-XLII", "24/A/(3)", "30", "2017-CLII", "30/(4)", "hit", 2),
+        ("2012-XLI", "17/(2)", "77", "2005-CLXXXIII", "77/(2)", "hit", 1),
+    ):
+        require(destinations(host, site, section) == Counter({(owner, key, status): count}),
+                f"local owner at {host} {site} section {section}")
+    absent = Counter({("2003-CXXVI", "16", "miss_act"): 3, ("2003-CXXVI", "16/(12)", "miss_act"): 1})
+    require(destinations("2007-CLXXXI", "19/(5)", "16") == absent, "Vtv. outside the corpus")
+    print("Vtv.: four locally declared Acts, including an absent one, with a separate Nvtv. control")
+
 
 if __name__ == "__main__":
     main()

@@ -667,6 +667,30 @@ def golden() -> None:
         if got != expected:
             failed += 1
             print("FAIL local short name", declaration, citation, got, expected)
+    # Single-token names need a unique local declaration before this use.
+    first = "2099. évi II. törvény (a továbbiakban: Ptv.)"
+    second = "2099. évi III. törvény (a továbbiakban: Ptv.)"
+    local_names = [
+        (f"1. § {first}\n2. § Ptv. 7. §", {}, "2099-II"),
+        (f"1. § {second}\n2. § Ptv. 7. §", {}, "2099-III"),
+        (f"1. § {first}\n2. § Ptv. 7. §", {"Ptv": "2099-IV"}, "2099-IV"),
+        (f"1. § {first}\n2. § Ptv. 7. §\n3. § {second}", {}, "2099-I"),
+        (f"1. § Ptv. 7. §\n2. § {first}", {}, "2099-I"),
+        (f"1. § Ptv. 7. §, majd {first}", {}, "2099-I"),
+        (f"1. § {first} után Ptv. 7. §", {}, "2099-II"),
+        (f"1. § {first}\n2. § Ptv. szerint a 7. §", {}, "2099-I"),
+        (f"1. § {first}\n2. § MásPtv. 7. §", {}, "2099-I"),
+        (f"1. § {first}\n2. § Közös (a továbbiakban együtt: Ptv.)\n3. § Ptv. 7. §", {}, "2099-I"),
+        (f"1. § {first}\n2. § 2099. évi III. törvény 6. § és Ptv. 7. §", {}, "2099-II"),
+        ("1. § Bevezetés\n2. § Ptv. 7. §", {}, "2099-I"),
+    ]
+    for source, mapping, expected in local_names:
+        example = synthetic_act("2099-I", source)
+        cite_act(example, mapping)
+        got = [r.target_act for r in example.refs if r.target == "7"]
+        if got != [expected]:
+            failed += 1
+            print("FAIL host-local name", source, got, expected)
     # Synthetic decimal definition rows can be typeset as Markdown headings.
     dotted_cases = [
         ("5. §\n1. Első\n## 1.1. Rész\n## 1.2. Másik\n2. Második",
@@ -728,7 +752,7 @@ def golden() -> None:
         f"{len(numbering_cases)} numbering cases, {len(chapter_cases)} chapter cases, "
         f"{len(heading_cases)} heading cases, {len(decree_cases) + len(lists) + len(stops)} decree cases, "
         f"{len(avt_cases) + 1} Avt cases, {len(local_cases)} local short name cases, "
-        f"{len(dotted_cases) + 1} dotted list cases, 2 year cases, {len(short_subpoints)} short subpoint cases, 4 abbreviation checks, {len(long_lists)} long list cases, {len(short_points)} short point cases)"
+        f"{len(dotted_cases) + 1} dotted list cases, 2 year cases, {len(short_subpoints)} short subpoint cases, 4 abbreviation checks, {len(long_lists)} long list cases, {len(short_points)} short point cases, {len(local_names)} local name cases)"
     )
 
 

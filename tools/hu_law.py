@@ -49,8 +49,8 @@ SEED_ABBREV = {
 SECTION_SHORT_NAMES = {"Avt": "2017-CLIII"}
 SHORT_TOKEN = r"[A-ZÁÉÍÓÖŐÚÜŰ]\w*"
 DIRECT_SHORT_NAME_RE = re.compile(rf"(?<![\w.])({SHORT_TOKEN}(?:\. tv)?)\.[ \t]+(?=\d)")
-TV_DECLARATION_RE = re.compile(
-    rf"\(\s*a továbbiakban(?P<joint>\s+együtt)?\s*:\s*(?P<name>{SHORT_TOKEN}\. tv)\.\s*\)"
+LOCAL_DECLARATION_RE = re.compile(
+    rf"\(\s*a továbbiakban(?P<joint>\s+együtt)?\s*:\s*(?P<name>{SHORT_TOKEN}(?:\. tv)?)\.\s*\)"
 )
 
 ACT_RE = re.compile(
@@ -1300,6 +1300,7 @@ def cite_text(
     bek: str | None = None,
     inherited: str | None = None,
     section_fallbacks: dict[str, str] | None = None,
+    local_owners: dict[int, str] | None = None,
 ) -> list[RawRef]:
     if not text.strip():
         return []
@@ -1326,6 +1327,8 @@ def cite_text(
     if section_fallbacks is None:
         section_fallbacks = SECTION_SHORT_NAMES
     direct_owners = listed_act_owners(text)
+    if local_owners:
+        direct_owners.update(local_owners)
     if any(name in text for name in section_fallbacks):
         for match in DIRECT_SHORT_NAME_RE.finditer(text):
             name = match[1]
@@ -1605,13 +1608,17 @@ def inherited_act(
     return None
 
 
-def local_tv_names(provs: list[Prov]) -> dict[str, str]:
-    """Only unambiguous two-part short names defined next to a numbered Act."""
+def local_section_owners(provs: list[Prov], abbrev: dict[str, str]) -> dict[str, dict[int, str]]:
+    """Resolve direct uses after an unambiguous numbered declaration in this Act."""
     targets: dict[str, set[str]] = {}
-    for prov in provs:
-        if prov.quoted or ". tv." not in prov.text or "továbbiakban" not in prov.text:
+    first: dict[str, tuple[int, int]] = {}
+    for i, prov in enumerate(provs):
+        if prov.quoted or "továbbiakban" not in prov.text:
             continue
-        for definition in TV_DECLARATION_RE.finditer(prov.text):
+        for definition in LOCAL_DECLARATION_RE.finditer(prov.text):
+            name = definition["name"]
+            if name in abbrev or name in SECTION_SHORT_NAMES:
+                continue
             before = prov.text[:definition.start()].rstrip()
             acts = list(ACT_RE.finditer(before))
             target = ""
@@ -1620,9 +1627,20 @@ def local_tv_names(provs: list[Prov]) -> dict[str, str]:
                 roman = roman_of(last["roman"])
                 if roman:
                     target = f"{last['year']}-{roman}"
-            # A collective or title-only definition also blocks a conflicting use.
-            targets.setdefault(definition["name"], set()).add(target)
-    return {name: next(iter(keys)) for name, keys in targets.items() if len(keys) == 1 and "" not in keys}
+            # A collective, title-only or conflicting declaration blocks inference.
+            targets.setdefault(name, set()).add(target)
+            first.setdefault(name, (i, definition.end()))
+    valid = {name: next(iter(keys)) for name, keys in targets.items() if len(keys) == 1 and "" not in keys}
+    owners: dict[str, dict[int, str]] = {}
+    if valid:
+        for i, prov in enumerate(provs):
+            if prov.quoted or "§" not in prov.text:
+                continue
+            for match in DIRECT_SHORT_NAME_RE.finditer(prov.text):
+                name = match[1]
+                if name in valid and (i, match.start()) >= first[name]:
+                    owners.setdefault(prov.key, {})[match.end()] = valid[name]
+    return owners
 
 
 def cite_act(act: Act, abbrev: dict[str, str]) -> None:
@@ -1637,7 +1655,7 @@ def cite_act(act: Act, abbrev: dict[str, str]) -> None:
             for name, target in abbrev_declarations(prov.text, ""):
                 if target and name in fallbacks and target != fallbacks[name]:
                     del fallbacks[name]
-    fallbacks.update(local_tv_names(act.provs))
+    local_owners = local_section_owners(act.provs, abbrev)
     is_at = act.key == "AT"
     text_of = {prov.key: prov.text for prov in act.provs}
     parent_of = {prov.key: prov.parent for prov in act.provs}
@@ -1658,6 +1676,7 @@ def cite_act(act: Act, abbrev: dict[str, str]) -> None:
             bek=prov.label if prov.kind == "bekezdes" else _bek_of(prov.key),
             inherited=inherited_act(prov.key, text_of, parent_of, abbrev, act.key),
             section_fallbacks=fallbacks,
+            local_owners=local_owners.get(prov.key),
         )
         for ref in found:
             if ref.target.startswith("rel:"):
