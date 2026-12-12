@@ -376,12 +376,24 @@ def mixed_letters(body: str) -> list[str]:
 
 
 def expand_bekezdes(body: str) -> list[str]:
-    nums = re.findall(r"\((\d+[a-z]?)\)", body, flags=re.IGNORECASE)
-    if "-" in body and len(nums) == 2 and nums[0].isdigit() and nums[1].isdigit():
-        start, end = int(nums[0]), int(nums[1])
+    labels = list(re.finditer(r"\((\d+[a-z]?)\)", body, flags=re.IGNORECASE))
+    out: list[str] = []
+    for index, label in enumerate(labels):
+        value = label.group(1)
+        out.append(value)
+        if index + 1 == len(labels):
+            continue
+        following = labels[index + 1]
+        between = body[label.end() : following.start()]
+        if not re.fullmatch(r"\s*-\s*", between):
+            continue
+        left, right = value, following.group(1)
+        if not left.isdigit() or not right.isdigit():
+            continue
+        start, end = int(left), int(right)
         if 0 < end - start <= 20:
-            return [str(n) for n in range(start, end + 1)]
-    return nums
+            out.extend(str(number) for number in range(start + 1, end))
+    return out
 
 
 def join_target(sec: str, bek: str | None, num: str | None, letter: str | None, alpont: str | None) -> str:
