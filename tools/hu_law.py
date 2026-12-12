@@ -1268,11 +1268,11 @@ SECTION_LIST_NEXT_RE = re.compile(
 )
 
 
-def listed_act_owners(text: str) -> dict[int, str]:
-    """Track only uninterrupted lists introduced directly by a numbered Act."""
-    owners: dict[int, str] = {}
-    if "törvény" not in text or text.count("§") < 2:
-        return owners
+def listed_act_owners(text: str, owners: dict[int, str], abbrev: dict[str, str]) -> None:
+    """Keep the named Act for each anchor in a continuous section enumeration."""
+    if text.count("§") < 2:
+        return
+    leads: dict[int, tuple[str, bool]] = {}
     for act in ACT_RE.finditer(text):
         roman = roman_of(act["roman"])
         if not roman or not act[0].endswith("törvény"):
@@ -1280,13 +1280,23 @@ def listed_act_owners(text: str) -> dict[int, str]:
         lead = SECTION_LIST_START_RE.match(text, act.end())
         if not lead:
             continue
-        owner = f"{act['year']}-{roman}"
-        pos = lead.end()
-        while section := SEC_RE.match(text, pos):
+        leads[lead.end()] = (f"{act['year']}-{roman}", False)
+    for match in DIRECT_SHORT_NAME_RE.finditer(text):
+        owner = owners.get(match.end()) or abbrev.get(match[1])
+        if owner:
+            leads[match.end()] = (owner, True)
+    for pos, (owner, abbreviated) in leads.items():
+        first = True
+        while section := SEC_RANGE_RE.match(text, pos) or SEC_AND_RE.match(text, pos) or SEC_RE.match(text, pos):
             if "\n" in section[0]:
                 break
             owners[pos] = owner
             end = section.end()
+            if section.re is not SEC_RE:
+                # The range and joined-section patterns end at the section sign.
+                suffix = re.match(r"-[a-záéíóöőúüű]+", text[end:])
+                if suffix:
+                    end += suffix.end()
             while True:
                 after = parse_tail(text, end)[-1]
                 if after == end or "\n" in text[end:after]:
@@ -1295,8 +1305,11 @@ def listed_act_owners(text: str) -> dict[int, str]:
             separator = SECTION_LIST_NEXT_RE.match(text, end)
             if not separator:
                 break
+            # A bare conjunction alone does not establish a continued short-name list.
+            if abbreviated and first and not separator[0].lstrip().startswith(","):
+                break
+            first = False
             pos = separator.end()
-    return owners
 
 
 def cite_text(
@@ -1336,14 +1349,13 @@ def cite_text(
 
     if section_fallbacks is None:
         section_fallbacks = SECTION_SHORT_NAMES
-    direct_owners = listed_act_owners(text)
-    if local_owners:
-        direct_owners.update(local_owners)
+    direct_owners = dict(local_owners or {})
     if any(name in text for name in section_fallbacks):
         for match in DIRECT_SHORT_NAME_RE.finditer(text):
             name = match[1]
             if name in section_fallbacks and name not in abbrev:
                 direct_owners[match.end()] = section_fallbacks[name]
+    listed_act_owners(text, direct_owners, abbrev)
 
     def section_owner(start: int) -> str:
         if start in direct_owners:

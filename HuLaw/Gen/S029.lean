@@ -3150,7 +3150,7 @@ def refs_a_2012_CXCII_c0 : Array Ref :=
   { site := "9/(1)", targetAct := "2010-LXXXVII", target := "1/(2b)", actPos := 981, provPos := 12 },
   { site := "9/(2)", targetAct := "2011-CLIV", target := "3/(2)", actPos := 1075, provPos := 27 },
   { site := "9/(2)", targetAct := "2011-CLIV", target := "3/(4)", actPos := 1075, provPos := 29 },
-  { site := "9/(2)", targetAct := "2012-CXCII", target := "4", actPos := 1169, provPos := 29 },
+  { site := "9/(2)", targetAct := "2011-CLIV", target := "4", actPos := 1075, provPos := 30 },
   { site := "9/(2)", targetAct := "2011-CLIV", target := "act", actPos := 1075, provPos := 0 },
   { site := "9/A/(1)/b", targetAct := "2012-CXCII", target := "9/A/(1)/a", actPos := 1169, provPos := 58 },
   { site := "9/A/(1)/b", targetAct := "2012-CXCII", target := "9/A/(1)/b", actPos := 1169, provPos := 59 },

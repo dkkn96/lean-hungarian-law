@@ -2162,8 +2162,8 @@ def refs_a_2023_LXXXIX_c0 : Array Ref :=
   { site := "31/(4)", targetAct := "2023-LXXXIX", target := "31/(1)", actPos := 1896, provPos := 177 },
   { site := "32/(1)/a", targetAct := "2023-LXXXIX", target := "6/(1)", actPos := 1896, provPos := 47 },
   { site := "34", targetAct := "2023-LXXXIX", target := "5/(2)", actPos := 1896, provPos := 44 },
-  { site := "37", targetAct := "2023-LXXXIX", target := "55", actPos := 1896, provPos := 207 },
-  { site := "37", targetAct := "2023-LXXXIX", target := "56", actPos := 1896, provPos := 207 },
+  { site := "37", targetAct := "2011-CXCV", target := "55", actPos := 1092, provPos := 795 },
+  { site := "37", targetAct := "2011-CXCV", target := "56", actPos := 1092, provPos := 810 },
   { site := "37", targetAct := "2011-CXCV", target := "50/(1)/a", actPos := 1092, provPos := 742 },
   { site := "37", targetAct := "2011-CXCV", target := "50/(1)/b", actPos := 1092, provPos := 743 },
   { site := "37", targetAct := "2011-CXCV", target := "50/(1)/c", actPos := 1092, provPos := 744 },
@@ -2175,8 +2175,6 @@ def refs_a_2023_LXXXIX : Array Ref :=
 def faults_a_2023_LXXXIX_c0 : Array Ref :=
 #[
   { site := "25/(3)", targetAct := "2023-LXXXIX", target := "25/(3)/d", actPos := 1896, provPos := 207 },
-  { site := "37", targetAct := "2023-LXXXIX", target := "55", actPos := 1896, provPos := 207 },
-  { site := "37", targetAct := "2023-LXXXIX", target := "56", actPos := 1896, provPos := 207 },
 ]
 
 def faults_a_2023_LXXXIX : Array Ref :=

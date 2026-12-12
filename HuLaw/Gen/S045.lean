@@ -721,13 +721,14 @@ def refs_a_2021_CXL_c2 : Array Ref :=
   { site := "62/(1)/a", targetAct := "1994-XXXIV", target := "31", actPos := 198, provPos := 451 },
   { site := "62/(1)/a", targetAct := "1994-XXXIV", target := "32", actPos := 198, provPos := 454 },
   { site := "62/(1)/a", targetAct := "1994-XXXIV", target := "33", actPos := 198, provPos := 455 },
-  { site := "62/(1)/a", targetAct := "2021-CXL", target := "35", actPos := 1805, provPos := 358 },
-  { site := "62/(1)/a", targetAct := "2021-CXL", target := "35/B", actPos := 1805, provPos := 1110 },
-  { site := "62/(1)/a", targetAct := "2021-CXL", target := "42", actPos := 1805, provPos := 414 },
-  { site := "62/(1)/a", targetAct := "2021-CXL", target := "43", actPos := 1805, provPos := 419 },
-  { site := "62/(1)/a", targetAct := "2021-CXL", target := "37/a", actPos := 1805, provPos := 1110 },
-  { site := "62/(1)/a", targetAct := "2021-CXL", target := "37/c", actPos := 1805, provPos := 1110 },
-  { site := "62/(1)/a", targetAct := "2021-CXL", target := "37/e", actPos := 1805, provPos := 1110 },
+  { site := "62/(1)/a", targetAct := "1994-XXXIV", target := "35", actPos := 198, provPos := 485 },
+  { site := "62/(1)/a", targetAct := "1994-XXXIV", target := "35/A", actPos := 198, provPos := 488 },
+  { site := "62/(1)/a", targetAct := "1994-XXXIV", target := "35/B", actPos := 198, provPos := 494 },
+  { site := "62/(1)/a", targetAct := "1994-XXXIV", target := "42", actPos := 198, provPos := 568 },
+  { site := "62/(1)/a", targetAct := "1994-XXXIV", target := "43", actPos := 198, provPos := 613 },
+  { site := "62/(1)/a", targetAct := "1994-XXXIV", target := "37/(1)/a", actPos := 198, provPos := 504 },
+  { site := "62/(1)/a", targetAct := "1994-XXXIV", target := "37/(1)/c", actPos := 198, provPos := 506 },
+  { site := "62/(1)/a", targetAct := "1994-XXXIV", target := "37/(1)/e", actPos := 198, provPos := 508 },
   { site := "62/(2)", targetAct := "2021-CXL", target := "62/(1)", actPos := 1805, provPos := 573 },
   { site := "62/(3)", targetAct := "2021-CXL", target := "59/(1)", actPos := 1805, provPos := 522 },
   { site := "64/(3)", targetAct := "2021-CXL", target := "64/(2)", actPos := 1805, provPos := 589 },
@@ -753,11 +754,11 @@ def refs_a_2021_CXL_c2 : Array Ref :=
   { site := "82/(3)", targetAct := "2021-CXL", target := "82/(2)/f", actPos := 1805, provPos := 734 },
   { site := "83/(4)", targetAct := "2021-CXL", target := "82/(2)/f", actPos := 1805, provPos := 734 },
   { site := "83/(4)", targetAct := "2021-CXL", target := "82/(2)/g", actPos := 1805, provPos := 735 },
-  { site := "83/(4)", targetAct := "2021-CXL", target := "82/(2)/h", actPos := 1805, provPos := 736 },
 ]
 
 def refs_a_2021_CXL_c3 : Array Ref :=
 #[
+  { site := "83/(4)", targetAct := "2021-CXL", target := "82/(2)/h", actPos := 1805, provPos := 736 },
   { site := "83/(4)", targetAct := "2021-CXL", target := "83/(1)/a", actPos := 1805, provPos := 746 },
   { site := "83/(4)", targetAct := "2021-CXL", target := "83/(1)/e", actPos := 1805, provPos := 750 },
   { site := "83/(4)", targetAct := "2021-CXL", target := "83/(1)/f", actPos := 1805, provPos := 751 },
@@ -821,11 +822,11 @@ def refs_a_2021_CXL_c3 : Array Ref :=
   { site := "103/(3)", targetAct := "2021-CXL", target := "resz:2 A HONVÉDSÉG/fejezet:XII FEGYVER ÉS MÁS KÉNYSZERÍTŐ ESZKÖZ HASZNÁLATA/alcim:51 A honvéd fegyverhasználata", actPos := 1805, provPos := 851 },
   { site := "104/(3)", targetAct := "2021-CXL", target := "100/(1)", actPos := 1805, provPos := 934 },
   { site := "105/(3)", targetAct := "2021-CXL", target := "105/(2)", actPos := 1805, provPos := 968 },
-  { site := "106/(9a)", targetAct := "2021-CXL", target := "106/(8)", actPos := 1805, provPos := 980 },
 ]
 
 def refs_a_2021_CXL_c4 : Array Ref :=
 #[
+  { site := "106/(9a)", targetAct := "2021-CXL", target := "106/(8)", actPos := 1805, provPos := 980 },
   { site := "106/(12)/j", targetAct := "2021-CXL", target := "106/(12)/a", actPos := 1805, provPos := 989 },
   { site := "106/(12)/j", targetAct := "2021-CXL", target := "106/(12)/b", actPos := 1805, provPos := 990 },
   { site := "106/(12)/j", targetAct := "2021-CXL", target := "106/(12)/c", actPos := 1805, provPos := 991 },
@@ -889,11 +890,11 @@ def refs_a_2021_CXL_c4 : Array Ref :=
   { site := "113/c", targetAct := "2021-CXL", target := "melleklet:1", actPos := 1805, provPos := 1108 },
   { site := "113/d", targetAct := "2021-CXL", target := "54", actPos := 1805, provPos := 492 },
   { site := "113/d", targetAct := "AT", target := "cikk:38/(1)", actPos := 1010, provPos := 582 },
-  { site := "113/d", targetAct := "AT", target := "cikk:38/(2)", actPos := 1010, provPos := 583 },
 ]
 
 def refs_a_2021_CXL_c5 : Array Ref :=
 #[
+  { site := "113/d", targetAct := "AT", target := "cikk:38/(2)", actPos := 1010, provPos := 583 },
   { site := "113/e", targetAct := "2021-CXL", target := "110", actPos := 1805, provPos := 1031 },
   { site := "113/e", targetAct := "2021-CXL", target := "118/b", actPos := 1805, provPos := 1110 },
   { site := "113/e", targetAct := "AT", target := "cikk:T)/(1)", actPos := 1010, provPos := 73 },
@@ -932,10 +933,6 @@ def faults_a_2021_CXL_c0 : Array Ref :=
   { site := "preambulum", targetAct := "2021-CXL", target := "preambulum/(1)", actPos := 1805, provPos := 1110 },
   { site := "preambulum", targetAct := "2021-CXL", target := "preambulum/(8)", actPos := 1805, provPos := 1110 },
   { site := "17/A/d", targetAct := "2021-CXL", target := "17/c", actPos := 1805, provPos := 1110 },
-  { site := "62/(1)/a", targetAct := "2021-CXL", target := "35/B", actPos := 1805, provPos := 1110 },
-  { site := "62/(1)/a", targetAct := "2021-CXL", target := "37/a", actPos := 1805, provPos := 1110 },
-  { site := "62/(1)/a", targetAct := "2021-CXL", target := "37/c", actPos := 1805, provPos := 1110 },
-  { site := "62/(1)/a", targetAct := "2021-CXL", target := "37/e", actPos := 1805, provPos := 1110 },
   { site := "107/(2)/c", targetAct := "2021-CXL", target := "107/(7)", actPos := 1805, provPos := 1110 },
   { site := "113/a", targetAct := "2021-CXL", target := "113/(5)", actPos := 1805, provPos := 1110 },
   { site := "113/b", targetAct := "2021-CXL", target := "alcim:11/A", actPos := 1805, provPos := 1110 },

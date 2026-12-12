@@ -7,22 +7,22 @@
   },
   "acts": 2048,
   "provisions": 434334,
-  "references": 248816,
+  "references": 248817,
   "byStatus": {
-    "miss_prov": 20382,
-    "hit": 206938,
-    "miss_act": 7394,
+    "miss_prov": 20168,
+    "hit": 207144,
+    "miss_act": 7430,
     "quoted": 1881,
-    "hit_vacant": 11850,
+    "hit_vacant": 11823,
     "outside": 336,
     "ambiguous": 35
   },
-  "resolved": 218788,
-  "resolvedVacant": 11850,
-  "unresolvedProvision": 20382,
-  "unresolvedAct": 7394,
+  "resolved": 218967,
+  "resolvedVacant": 11823,
+  "unresolvedProvision": 20168,
+  "unresolvedAct": 7430,
   "ambiguous": 35,
   "quoted": 1881,
   "abbreviations": 290,
-  "inLean": 246564
+  "inLean": 246565
 }

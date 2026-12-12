@@ -135,7 +135,7 @@ def refs_a_2019_LXXIX_c0 : Array Ref :=
   { site := "7", targetAct := "2011-CXCIV", target := "11/(1)", actPos := 1091, provPos := 152 },
   { site := "10", targetAct := "2017-C", target := "11/(1)", actPos := 1471, provPos := 95 },
   { site := "10", targetAct := "2017-C", target := "11/(2)", actPos := 1471, provPos := 96 },
-  { site := "10", targetAct := "2019-LXXIX", target := "16", actPos := 1640, provPos := 72 },
+  { site := "10", targetAct := "2017-C", target := "16", actPos := 1471, provPos := 115 },
   { site := "11", targetAct := "2018-LXXXIV", target := "13", actPos := 2048, provPos := 0 },
   { site := "11", targetAct := "2018-LXXXIV", target := "14", actPos := 2048, provPos := 0 },
   { site := "11", targetAct := "2018-LXXXIV", target := "15", actPos := 2048, provPos := 0 },

@@ -263,7 +263,7 @@ def refs_a_2020_CXLIX_c0 : Array Ref :=
   { site := "1/(5)", targetAct := "2020-CXLIX", target := "melleklet:1", actPos := 1722, provPos := 32 },
   { site := "2/(1)", targetAct := "1992-XXXIII", target := "act", actPos := 156, provPos := 0 },
   { site := "2/(2)", targetAct := "1992-XXXIII", target := "25/A/(7)", actPos := 156, provPos := 294 },
-  { site := "2/(2)", targetAct := "2020-CXLIX", target := "37/(2)/c", actPos := 1722, provPos := 37 },
+  { site := "2/(2)", targetAct := "1992-XXXIII", target := "37/(2)/c", actPos := 156, provPos := 435 },
   { site := "2/(2)", targetAct := "2020-CXLIX", target := "2/(1)", actPos := 1722, provPos := 8 },
   { site := "4/(1)", targetAct := "2020-CXLIX", target := "4/(2)", actPos := 1722, provPos := 17 },
   { site := "4/(2)", targetAct := "2020-CXLIX", target := "11/(2)", actPos := 1722, provPos := 28 },
@@ -286,7 +286,6 @@ def faults_a_2020_CXLIX_c0 : Array Ref :=
 #[
   { site := "1/(2)", targetAct := "2020-CXLIX", target := "1/(7)", actPos := 1722, provPos := 37 },
   { site := "1/(2)", targetAct := "2020-CXLIX", target := "1/(8)", actPos := 1722, provPos := 37 },
-  { site := "2/(2)", targetAct := "2020-CXLIX", target := "37/(2)/c", actPos := 1722, provPos := 37 },
   { site := "5/(1)", targetAct := "2020-CXLIX", target := "12/(2)", actPos := 1722, provPos := 37 },
 ]
 
@@ -3129,8 +3128,8 @@ def refs_a_2021_XXXII_c1 : Array Ref :=
   { site := "13/c", targetAct := "2019-CVII", target := "act", actPos := 1655, provPos := 0 },
   { site := "13/l", targetAct := "2021-XXXII", target := "1/(1)", actPos := 1755, provPos := 4 },
   { site := "13/l", targetAct := "2012-CXXXIV", target := "15/J/(1)", actPos := 1151, provPos := 345 },
-  { site := "13/l", targetAct := "2021-XXXII", target := "20/(1)", actPos := 1755, provPos := 221 },
-  { site := "13/l", targetAct := "2021-XXXII", target := "20/(2)", actPos := 1755, provPos := 222 },
+  { site := "13/l", targetAct := "2012-CXXXIV", target := "20/(1)", actPos := 1151, provPos := 386 },
+  { site := "13/l", targetAct := "2012-CXXXIV", target := "20/(2)", actPos := 1151, provPos := 398 },
   { site := "13/m", targetAct := "2017-LIII", target := "1/(1)/i", actPos := 1456, provPos := 13 },
   { site := "13/m", targetAct := "2017-LIII", target := "1/(1)/s", actPos := 1456, provPos := 23 },
   { site := "13/m", targetAct := "2017-LIII", target := "1/(1)/i", actPos := 1456, provPos := 13 },
