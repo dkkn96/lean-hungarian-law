@@ -1527,7 +1527,6 @@ def refs_a_2019_LXVII_c5 : Array Ref :=
   { site := "31/(12)", targetAct := "2019-LXVII", target := "46", actPos := 1633, provPos := 236 },
   { site := "31/(12)", targetAct := "2019-LXVII", target := "49", actPos := 1633, provPos := 239 },
   { site := "31/(12)", targetAct := "2019-LXVII", target := "50/d", actPos := 1633, provPos := 244 },
-  { site := "31/(12)", targetAct := "2019-LXVII", target := "50/e", actPos := 1633, provPos := 245 },
   { site := "31/(12)", targetAct := "2019-LXVII", target := "50/f", actPos := 1633, provPos := 246 },
   { site := "31/(12)", targetAct := "2019-LXVII", target := "50/g", actPos := 1633, provPos := 247 },
   { site := "31/(12)", targetAct := "2019-LXVII", target := "50/h", actPos := 1633, provPos := 248 },

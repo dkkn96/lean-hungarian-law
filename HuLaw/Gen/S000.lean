@@ -86,9 +86,7 @@ def refs_a_1874_XXX_c0 : Array Ref :=
   { site := "1/a", targetAct := "1872-XXVII", target := "26", actPos := 1, provPos := 30 },
   { site := "1/b", targetAct := "1868-I", target := "act", actPos := 2048, provPos := 0 },
   { site := "1/c/bb", targetAct := "1874-XXX", target := "1/c", actPos := 2, provPos := 4 },
-  { site := "1/c/dd", targetAct := "1874-XXX", target := "1/a", actPos := 2, provPos := 2 },
   { site := "1/d", targetAct := "1872-XXVII", target := "25", actPos := 1, provPos := 29 },
-  { site := "1/e", targetAct := "1874-XXX", target := "1/b", actPos := 2, provPos := 3 },
 ]
 
 def refs_a_1874_XXX : Array Ref :=

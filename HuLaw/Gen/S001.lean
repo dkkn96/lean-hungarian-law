@@ -385,7 +385,6 @@ def refs_a_1930_XXXIII_c0 : Array Ref :=
   { site := "cikk:109", targetAct := "1930-XXXIII", target := "fejezet:I", actPos := 55, provPos := 307 },
   { site := "cikk:109", targetAct := "1930-XXXIII", target := "fejezet:II", actPos := 55, provPos := 307 },
   { site := "cikk:109", targetAct := "1930-XXXIII", target := "fejezet:III", actPos := 55, provPos := 307 },
-  { site := "cikk:113/n:2", targetAct := "1930-XXXIII", target := "cikk:113/k", actPos := 55, provPos := 307 },
   { site := "cikk:151", targetAct := "1930-XXXIII", target := "fejezet:III", actPos := 55, provPos := 307 },
   { site := "2", targetAct := "1930-XXXIII", target := "1", actPos := 55, provPos := 2 },
 ]
@@ -409,7 +408,6 @@ def faults_a_1930_XXXIII_c0 : Array Ref :=
   { site := "cikk:109", targetAct := "1930-XXXIII", target := "fejezet:I", actPos := 55, provPos := 307 },
   { site := "cikk:109", targetAct := "1930-XXXIII", target := "fejezet:II", actPos := 55, provPos := 307 },
   { site := "cikk:109", targetAct := "1930-XXXIII", target := "fejezet:III", actPos := 55, provPos := 307 },
-  { site := "cikk:113/n:2", targetAct := "1930-XXXIII", target := "cikk:113/k", actPos := 55, provPos := 307 },
   { site := "cikk:151", targetAct := "1930-XXXIII", target := "fejezet:III", actPos := 55, provPos := 307 },
 ]
 
