@@ -48,6 +48,15 @@ Each unresolved row has a further check. For an absent Act the provision positio
 
 The source side is checked as well. Each shard visits the keys of each citing Act in order. A reference can be consumed only when its site matches the current key. Repeated sites are allowed and provisions without references can be skipped. The core Lean theorem `HuLaw.sourceSite_exists` proves that every accepted row has a source key in the supplied lookup. This does not establish that the text at that site contains the citation or that every citation was extracted.
 
+For a fixed source Act, `HuLaw.CheckedRefs.exact` states that the entire array of faults equals a filter on names alone, preserving order and repeated occurrences. It assumes the generated position, split and fault checks, a lookup that reads the supplied key arrays for the cited Acts, and empty arrays for absent Acts. The last assumption matters. A lookup could otherwise invent a hit for an Act outside the catalog. `HuLaw.Smoke.missing_act_with_spurious_hit` checks this counterexample.
+
+The [kernel sample](tools/CheckSample.lean) discharges these hypotheses for Act `1872-XXVII`. It checks all 42 modeled identifiers and every out-of-range index, all 13 references, their source sites for the four faults and the four target labels in order. It reads the generated data directly and uses no compiled decision proof. The sample makes no claim about how the source should be segmented or about the legal effect of a missing label. Run it from the repository root with the pinned toolchain.
+
+```sh
+lake build HuLaw.Smoke +HuLaw.Gen.S000
+lake env lean -M 1400 -j 1 tools/CheckSample.lean
+```
+
 The generated theorems use `native_decide`: Lean's compiler runs the comparison, and the kernel accepts the result. Kernel `decide`, which reduces the comparison inside the proof, is what `HuLaw/Smoke.lean` uses. On a long citation list the kernel reduction does not fit in one process, so the statute-book theorems use the compiler.
 
 The shape that is modelled, where the snapshot marks it:
@@ -89,6 +98,8 @@ The code in this repository (the parser, the Lean checker, the docs) is under th
 | `HuLaw/Faults.lean` | Executable checks for missing Acts and missing provision keys |
 | `HuLaw/FaultSpec.lean` | Characterization of the combined checks for a finite key array |
 | `HuLaw/Sites.lean` | Ordered source-site check and proof of source key membership |
+| `HuLaw/Certified.lean` | Exact comparison of a checked fault array with a name-only filter |
+| `tools/CheckSample.lean` | Kernel verification of one Act from the first generated shard |
 | `HuLaw/Smoke.lean` | Handwritten checks of hits, misses and stale Act positions |
 | `HuLaw/Index.lean` | The ordered Act identifiers, without importing the provision modules |
 | `HuLaw/Keys/` | One file per Act: the provision key at each index |

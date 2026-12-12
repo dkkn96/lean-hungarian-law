@@ -1,6 +1,5 @@
 import HuLaw.Basic
-import HuLaw.FaultSpec
-import HuLaw.Sites
+import HuLaw.Certified
 
 /-!
 Hand-written check that the resolver accepts a real index and rejects
@@ -88,5 +87,35 @@ theorem source_sites :
     sitesOk hostKey 4 #[{ miss with site := "3" }] = false ∧
     sitesOk hostKey 4 #[miss, stale] = false := by
   decide
+
+-- A missing provision occurs twice and an absent Act occurs once.
+private def repeated : Array Ref := refs ++ #[miss, missing]
+private def rejected : Array Ref := #[miss, miss, missing]
+
+private theorem checks : CheckedRefs actKeys atPosition repeated rejected :=
+  ⟨by decide, by decide, by decide⟩
+
+theorem rejected_by_name :
+    rejected = repeated.filter (fun r => !targetExists actKeys lookup r) := by
+  apply checks.exact lookup
+  · intro _ _ _
+    rfl
+  · intro r _ absent
+    unfold lookup
+    split <;> simp_all [actKeys]
+
+theorem fault_has_site :
+    ∃ i < 5, #["act", "1", "1/A", "2", "3"][i]? = some missing.site :=
+  checks.source (fun i => #["act", "1", "1/A", "2", "3"][i]?) 5 (by decide)
+    missing (by decide)
+
+-- A nonempty lookup for an absent Act violates the domain hypothesis of
+-- CheckedRefs.exact, even with correct positions and no stored faults.
+private def inconsistent (_ : String) : Array String := #["4"]
+
+theorem missing_act_with_spurious_hit :
+    CheckedRefs actKeys (fun a i => (inconsistent a)[i]?) #[missing] #[] ∧
+    targetExists actKeys inconsistent missing = false :=
+  ⟨⟨by decide, by decide, by decide⟩, by decide⟩
 
 end HuLaw.Smoke

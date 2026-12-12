@@ -33,7 +33,7 @@ def exercise(root):
     gen.ROOT = root
     (root / "HuLaw").mkdir()
     for name in ("lean-toolchain", "lakefile.toml", "HuLaw/Basic.lean", "HuLaw/Smoke.lean", "HuLaw/Faults.lean",
-                 "HuLaw/FaultSpec.lean", "HuLaw/Sites.lean"):
+                 "HuLaw/FaultSpec.lean", "HuLaw/Sites.lean", "HuLaw/Certified.lean"):
         shutil.copyfile(ROOT / name, root / name)
     acts = [act("2098-I"), act("2099-II")]
     references = [
