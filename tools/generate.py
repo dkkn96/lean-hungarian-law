@@ -31,6 +31,8 @@ from tools.hu_law import (  # noqa: E402
     parse_roman,
     read_units,
     structural_hits,
+    extract_abbrevs,
+    last_act_in,
     ACT_TITLE_CAP,
 )
 
@@ -54,7 +56,33 @@ def act_sort_key(act: Act) -> tuple:
     return (act.year, roman, act.key)
 
 
+def check_abbreviations() -> None:
+    # The window is bounded in normalized characters, even across lines.
+    prefix = "2099. évi II. törvény\n"
+    ending = "törvény (a továbbiakban: Példa.)"
+    for length, expected in ((239, "2099-II"), (240, "2099-II"), (241, "2099-I")):
+        if extract_abbrevs(prefix.ljust(length) + ending, "2099-I") != {"Példa": expected}:
+            raise SystemExit(f"FAIL declaration window at {length}")
+    first = "2099. évi III. törvény (a\u202ftovábbiakban: Más.)"
+    if extract_abbrevs(first + ending, "2099-I") != {"Más": "2099-III", "Példa": "2099-I"}:
+        raise SystemExit("FAIL adjacent declarations or whitespace normalization")
+
+    # Change values and keys in place. Both callers must read the live mapping.
+    names = {}
+    for name, owner in (("Példa", "2099-II"), ("Példa", "2099-III"), ("Példa.h", "2099-IV")):
+        names[name] = owner
+        if last_act_in(name + ". ", "2099-I", names) != owner:
+            raise SystemExit("FAIL stale Act name before a section")
+        refs = cite_text(name + ".", "2099-I", "1", "1", names, False, False)
+        if [(r.target_act, r.target) for r in refs] != [(owner, "act")]:
+            raise SystemExit("FAIL stale standalone Act name")
+    del names["Példa"]
+    if last_act_in("Példa. ", "2099-I", names) != "2099-I":
+        raise SystemExit("FAIL removed Act name")
+
+
 def golden() -> None:
+    check_abbreviations()
     abbrev = {"Ptk": "2013-V", "Pp": "2016-CXXX", "Btk": "2012-C", "Módtv6": "2025-XCII"}
     cases = [
         (
