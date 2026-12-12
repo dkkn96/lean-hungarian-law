@@ -440,6 +440,31 @@ def golden() -> None:
             amended_by="", njt_url="", path="", provs=build_provisions(read_units(text, False), key, False),
         )
 
+    # Resolve a short two-letter reference only inside its stated container.
+    nested = synthetic_act("2099-I", "3. §\na) A\naa) Első\nab)\nb) B\n"
+                                     "4. § (1) A\nc) C\nca) Első\ncs) Második\n"
+                                     "(2) B\nc) C\nca) Másik\n"
+                                     "5. § (1) X\nb) B\naa) Más szülő\n"
+                                     "6. § (1) X\na) A\naa) Egy\nb) B\naa) Kettő")
+    short_subpoints = [
+        ("3. § aa) alpontja", ("hit", "3/a/aa")),
+        ("3. § ab) pontja", ("hit_vacant", "3/a/ab")),
+        ("3. § ac) pontja", ("miss_prov", "3/ac")),
+        ("4. § (1) bekezdés ca) pontja", ("hit", "4/(1)/c/ca")),
+        ("4. § (2) bekezdés ca) alpontja", ("hit", "4/(2)/c/ca")),
+        ("4. § ca) alpontja", ("miss_prov", "4/ca")),
+        ("4. § (3) bekezdés ca) alpontja", ("miss_prov", "4/(3)/ca")),
+        ("4. § (1) bekezdés cs) pontja", ("miss_prov", "4/(1)/cs")),
+        ("5. § (1) bekezdés aa) pontja", ("miss_prov", "5/(1)/aa")),
+        ("6. § (1) bekezdés aa) pontja", ("ambiguous", "6/(1)/aa")),
+    ]
+    for text, expected in short_subpoints:
+        refs = cite_text(text, nested.key, "9", "9", {}, False, False)
+        got = [classify_ref(ref, {nested.key: nested}, {}) for ref in refs]
+        if got != [expected]:
+            failed += 1
+            print("FAIL short subpoint", text, got, expected)
+
     # Provide real index collisions, including an interior key for the suffixed range.
     host = synthetic_act("2099-I", "23. §\n(1) Alfa\na) Alfa\n24. § Alfa\n25. § Alfa\n"
                                     "63/A. § Alfa\n63/B. § Alfa\n63/C. § Alfa")
@@ -602,7 +627,7 @@ def golden() -> None:
         f"{len(numbering_cases)} numbering cases, {len(chapter_cases)} chapter cases, "
         f"{len(heading_cases)} heading cases, {len(decree_cases) + len(lists) + len(stops)} decree cases, "
         f"{len(avt_cases) + 1} Avt cases, {len(local_cases)} local short name cases, "
-        f"{len(dotted_cases) + 1} dotted list cases, 2 year cases)"
+        f"{len(dotted_cases) + 1} dotted list cases, 2 year cases, {len(short_subpoints)} short subpoint cases)"
     )
 
 

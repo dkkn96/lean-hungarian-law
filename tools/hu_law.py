@@ -89,6 +89,9 @@ NUM_PONT_SEQUENCE_RE = re.compile(
     rf"{NUM_PONT_ITEM_RE.pattern})\.\s*pont\w*",
     re.IGNORECASE,
 )
+# These two-character labels can be single letters of the Hungarian alphabet.
+# A matching first character alone does not establish a subpoint hierarchy.
+DIGRAPHS = {"cs", "dz", "gy", "ly", "ny", "sz", "ty", "zs"}
 ALPONT_RE = re.compile(
     r"\s*(?P<body>[a-z]{2}\)(?:\s*(?:-|és|vagy|,)\s*[a-z]{2}\))*)\s*(?:alpont|pont)\w*",
     re.IGNORECASE,
@@ -1882,6 +1885,21 @@ def classify_ref(ref: RawRef, acts: dict[str, Act], shorts: dict[str, dict[str, 
     if target in keys:
         vacant = keys[target].vacant
         return ("hit_vacant" if vacant else "hit", target)
+    container, _, label = target.rpartition("/")
+    if (re.fullmatch(r"[a-z]{2}", label) and label not in DIGRAPHS
+            and container in keys and keys[container].kind in {"szakasz", "bekezdes"}):
+        # A citation can omit the parent letter, as in "3. § aa) alpontja".
+        # Never search another paragraph, or infer the parent from the label alone.
+        nested = [
+            p for p in act.provs
+            if p.kind == "alpont" and p.label == label and p.parent in keys
+            and keys[p.parent].kind == "pont" and keys[p.parent].parent == container
+        ]
+        if len(nested) > 1:
+            return ("ambiguous", target)
+        if nested and nested[0].parent == f"{container}/{label[0]}":
+            prov = nested[0]
+            return ("hit_vacant" if prov.vacant else "hit", prov.key)
     section, _, number = target.partition("/n:")
     if number.isdigit() and section in keys and keys[section].kind == "szakasz":
         # A short citation can omit the paragraph that contains the numbered point.
