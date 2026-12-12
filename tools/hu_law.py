@@ -1943,6 +1943,36 @@ def alias_target(keys: dict[str, Prov], target: str) -> str:
     return target
 
 
+def short_point(keys: dict[str, Prov], section: str, label: str, raw: str) -> str | None:
+    """Recover an omitted paragraph only for an explicitly cited, complete point list."""
+    sec = SEC_RE.match(raw)
+    if not sec or sec["s"] != section:
+        return None
+    points = PONT_RE.fullmatch(raw, sec.end())
+    if not points:
+        return None
+    labels = expand_letters(points["body"], 1)
+    if label not in labels:
+        return None
+    parents = set()
+    for p in keys.values():
+        if p.kind != "pont" or not re.fullmatch(r"[a-z]", p.label):
+            continue
+        if p.parent == section:
+            return None
+        parent = keys.get(p.parent)
+        if parent and parent.kind == "bekezdes" and parent.parent == section:
+            parents.add(p.parent)
+            if len(parents) > 1:
+                return None
+    if len(parents) != 1:
+        return None
+    parent = next(iter(parents))
+    if all(f"{parent}/{part}" in keys for part in labels):
+        return f"{parent}/{label}"
+    return None
+
+
 def classify_ref(ref: RawRef, acts: dict[str, Act], shorts: dict[str, dict[str, list[str]]]) -> tuple[str, str]:
     if ref.quoted:
         return ("quoted", ref.target)
@@ -1968,6 +1998,11 @@ def classify_ref(ref: RawRef, acts: dict[str, Act], shorts: dict[str, dict[str, 
         vacant = keys[target].vacant
         return ("hit_vacant" if vacant else "hit", target)
     container, _, label = target.rpartition("/")
+    if (re.fullmatch(r"[a-z]", label) and container in keys
+            and keys[container].kind == "szakasz"):
+        selected = short_point(keys, container, label, ref.raw)
+        if selected:
+            return ("hit_vacant" if keys[selected].vacant else "hit", selected)
     if (re.fullmatch(r"[a-z]{2}", label) and label not in DIGRAPHS
             and container in keys and keys[container].kind in {"szakasz", "bekezdes"}):
         # A citation can omit the parent letter, as in "3. § aa) alpontja".

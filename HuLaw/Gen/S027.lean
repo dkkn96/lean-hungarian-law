@@ -6165,7 +6165,7 @@ def refs_a_2011_CXCIV_c5 : Array Ref :=
   { site := "52/B", targetAct := "2013-CXXXIX", target := "23/(1)/a", actPos := 1217, provPos := 2258 },
   { site := "52/B", targetAct := "2011-CXCIV", target := "act", actPos := 1091, provPos := 0 },
   { site := "52/B", targetAct := "2013-CXXXIX", target := "act", actPos := 1217, provPos := 0 },
-  { site := "52/C", targetAct := "2011-CXCIV", target := "10/A/c", actPos := 1091, provPos := 491 },
+  { site := "52/C", targetAct := "2011-CXCIV", target := "10/A/(1)/c", actPos := 1091, provPos := 107 },
   { site := "52/D", targetAct := "2011-CXCIV", target := "18/(8)", actPos := 1091, provPos := 221 },
   { site := "53", targetAct := "AT", target := "cikk:44/(5)", actPos := 1010, provPos := 621 },
   { site := "53", targetAct := "AT", target := "cikk:40", actPos := 1010, provPos := 592 },
@@ -6213,7 +6213,6 @@ def faults_a_2011_CXCIV_c0 : Array Ref :=
   { site := "51/(2)", targetAct := "2022-XXXI", target := "act", actPos := 2048, provPos := 0 },
   { site := "52", targetAct := "2022-LXIX", target := "act", actPos := 2048, provPos := 0 },
   { site := "52/B", targetAct := "2013-CXXXIX", target := "23/(1)/a", actPos := 1217, provPos := 2258 },
-  { site := "52/C", targetAct := "2011-CXCIV", target := "10/A/c", actPos := 1091, provPos := 491 },
   { site := "53", targetAct := "2011-CXCIV", target := "alcim:8/A", actPos := 1091, provPos := 491 },
 ]
 
@@ -11546,7 +11545,7 @@ def refs_a_2011_CCIX_c0 : Array Ref :=
   { site := "5/E/(3)", targetAct := "2011-CCIX", target := "5/E/(2)", actPos := 1099, provPos := 130 },
   { site := "5/E/(4)/a", targetAct := "2011-CCIX", target := "5/E/(1)", actPos := 1099, provPos := 129 },
   { site := "5/E/(4)/a", targetAct := "2011-CCIX", target := "5/E/(2)", actPos := 1099, provPos := 130 },
-  { site := "5/E/(4)/c", targetAct := "2011-CCIX", target := "73/b", actPos := 1099, provPos := 1178 },
+  { site := "5/E/(4)/c", targetAct := "2011-CCIX", target := "73/(1)/b", actPos := 1099, provPos := 1001 },
   { site := "5/E/(5)", targetAct := "2011-CCIX", target := "5/E/(1)", actPos := 1099, provPos := 129 },
   { site := "5/E/(5)", targetAct := "2011-CCIX", target := "5/E/(2)", actPos := 1099, provPos := 130 },
   { site := "5/E/(6)", targetAct := "2011-CCIX", target := "5/E/(5)", actPos := 1099, provPos := 136 },
@@ -12173,7 +12172,6 @@ def refs_a_2011_CCIX : Array Ref :=
 
 def faults_a_2011_CCIX_c0 : Array Ref :=
 #[
-  { site := "5/E/(4)/c", targetAct := "2011-CCIX", target := "73/b", actPos := 1099, provPos := 1178 },
   { site := "13/B/(1)", targetAct := "2011-CCIX", target := "13/B/(3)", actPos := 1099, provPos := 1178 },
   { site := "27/(1)", targetAct := "2011-CCIX", target := "37/(2)/d", actPos := 1099, provPos := 1178 },
   { site := "27/(2)", targetAct := "2011-CCIX", target := "37/(2)/d", actPos := 1099, provPos := 1178 },

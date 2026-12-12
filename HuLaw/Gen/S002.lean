@@ -1709,8 +1709,8 @@ def refs_a_1988_I_c11 : Array Ref :=
   { site := "24/A/(8)", targetAct := "1988-I", target := "24/A/(5a)", actPos := 111, provPos := 901 },
   { site := "25/A/(1)/f", targetAct := "1988-I", target := "25", actPos := 111, provPos := 914 },
   { site := "25/A/(2)", targetAct := "1988-I", target := "25/A/(1)", actPos := 111, provPos := 920 },
-  { site := "25/B/(1)", targetAct := "1988-I", target := "25/A/a", actPos := 111, provPos := 1712 },
-  { site := "25/B/(1)", targetAct := "1988-I", target := "25/A/b", actPos := 111, provPos := 1712 },
+  { site := "25/B/(1)", targetAct := "1988-I", target := "25/A/(1)/a", actPos := 111, provPos := 921 },
+  { site := "25/B/(1)", targetAct := "1988-I", target := "25/A/(1)/b", actPos := 111, provPos := 922 },
   { site := "25/B/(2)", targetAct := "1988-I", target := "25/B/(1)/a", actPos := 111, provPos := 930 },
   { site := "25/B/(3)", targetAct := "1988-I", target := "25/B/(2)/b", actPos := 111, provPos := 934 },
   { site := "25/B/(4)", targetAct := "1988-I", target := "25/B/(1)/b", actPos := 111, provPos := 931 },
@@ -2281,18 +2281,16 @@ def faults_a_1988_I_c1 : Array Ref :=
   { site := "24/A/(6a)", targetAct := "1978-IV", target := "act", actPos := 2048, provPos := 0 },
   { site := "24/A/(6a)", targetAct := "1978-IV", target := "act", actPos := 2048, provPos := 0 },
   { site := "24/A/(6a)", targetAct := "1978-IV", target := "act", actPos := 2048, provPos := 0 },
-  { site := "25/B/(1)", targetAct := "1988-I", target := "25/A/a", actPos := 111, provPos := 1712 },
-  { site := "25/B/(1)", targetAct := "1988-I", target := "25/A/b", actPos := 111, provPos := 1712 },
   { site := "33/B/(3a)", targetAct := "1988-I", target := "1/(2)", actPos := 111, provPos := 1712 },
   { site := "44/(2)/b", targetAct := "1988-I", target := "44/(2)/e", actPos := 111, provPos := 1712 },
   { site := "44/(2)/b", targetAct := "1988-I", target := "44/(2)/g", actPos := 111, provPos := 1712 },
   { site := "44/(2)/c", targetAct := "1988-I", target := "44/(2)/e", actPos := 111, provPos := 1712 },
+  { site := "44/(2)/c", targetAct := "1988-I", target := "44/(2)/f", actPos := 111, provPos := 1712 },
+  { site := "44/(2)/c", targetAct := "1988-I", target := "44/(2)/g", actPos := 111, provPos := 1712 },
 ]
 
 def faults_a_1988_I_c2 : Array Ref :=
 #[
-  { site := "44/(2)/c", targetAct := "1988-I", target := "44/(2)/f", actPos := 111, provPos := 1712 },
-  { site := "44/(2)/c", targetAct := "1988-I", target := "44/(2)/g", actPos := 111, provPos := 1712 },
   { site := "44/A/(8)/a", targetAct := "1988-I", target := "44/(1)/h", actPos := 111, provPos := 1712 },
   { site := "46/I", targetAct := "2013-CCXXVIII", target := "29/(2)", actPos := 2048, provPos := 0 },
   { site := "46/I", targetAct := "2013-CCXXVIII", target := "29/(2a)", actPos := 2048, provPos := 0 },

@@ -2660,7 +2660,7 @@ def refs_a_2012_CLXXXV_c7 : Array Ref :=
   { site := "87/(2)/b", targetAct := "2012-CLXXXV", target := "87/(3)", actPos := 1166, provPos := 1781 },
   { site := "87/(2)/e", targetAct := "2012-CLXXXV", target := "20", actPos := 1166, provPos := 311 },
   { site := "87/(2)/e", targetAct := "2012-CLXXXV", target := "21", actPos := 1166, provPos := 320 },
-  { site := "87/(2)/e", targetAct := "2012-CLXXXV", target := "3/c", actPos := 1166, provPos := 1781 },
+  { site := "87/(2)/e", targetAct := "2012-CLXXXV", target := "3/(1)/c", actPos := 1166, provPos := 108 },
   { site := "87/(2)/e", targetAct := "2012-CLXXXV", target := "87/(1)", actPos := 1166, provPos := 1452 },
   { site := "87/(2)/f", targetAct := "2012-CLXXXV", target := "87/(1)", actPos := 1166, provPos := 1452 },
   { site := "87/(2)/f", targetAct := "2012-CLXXXV", target := "87/(2)", actPos := 1166, provPos := 1453 },
@@ -2885,7 +2885,6 @@ def faults_a_2012_CLXXXV_c0 : Array Ref :=
   { site := "78/D/(6)", targetAct := "2012-CLXXXV", target := "45/(5)", actPos := 1166, provPos := 1781 },
   { site := "87/(2)/a", targetAct := "2012-CLXXXV", target := "87/(4)", actPos := 1166, provPos := 1781 },
   { site := "87/(2)/b", targetAct := "2012-CLXXXV", target := "87/(3)", actPos := 1166, provPos := 1781 },
-  { site := "87/(2)/e", targetAct := "2012-CLXXXV", target := "3/c", actPos := 1166, provPos := 1781 },
   { site := "91/A/(5)", targetAct := "2013-CCXXXI", target := "act", actPos := 2048, provPos := 0 },
   { site := "92/D/e", targetAct := "2012-CLXXXV", target := "92/d", actPos := 1166, provPos := 1781 },
   { site := "92/F/(3)", targetAct := "2012-CLXXXV", target := "alcim:16/A", actPos := 1166, provPos := 1781 },
@@ -3613,7 +3612,7 @@ def refs_a_2012_CCXIX_c1 : Array Ref :=
   { site := "58/(4)", targetAct := "2012-CCXIX", target := "58/(2)", actPos := 1174, provPos := 470 },
   { site := "62/(1)", targetAct := "2012-CCXIX", target := "62/(2)", actPos := 1174, provPos := 492 },
   { site := "62/(2)", targetAct := "2012-CCXIX", target := "30", actPos := 1174, provPos := 231 },
-  { site := "62/(2)", targetAct := "2012-CCXIX", target := "38/c", actPos := 1174, provPos := 499 },
+  { site := "62/(2)", targetAct := "2012-CCXIX", target := "38/(1)/c", actPos := 1174, provPos := 284 },
   { site := "62/(2)", targetAct := "2012-CCXIX", target := "40/(2)/d", actPos := 1174, provPos := 305 },
   { site := "63", targetAct := "2015-XLIV", target := "act", actPos := 2048, provPos := 0 },
   { site := "63/A/(1)", targetAct := "2012-CCXIX", target := "4/a", actPos := 1174, provPos := 16 },
@@ -3630,7 +3629,6 @@ def faults_a_2012_CCXIX_c0 : Array Ref :=
 #[
   { site := "26/(1a)/b", targetAct := "2012-CCXIX", target := "cim:II", actPos := 1174, provPos := 499 },
   { site := "26/(1a)/b", targetAct := "2012-CCXIX", target := "resz:II", actPos := 1174, provPos := 499 },
-  { site := "62/(2)", targetAct := "2012-CCXIX", target := "38/c", actPos := 1174, provPos := 499 },
   { site := "63", targetAct := "2015-XLIV", target := "act", actPos := 2048, provPos := 0 },
 ]
 
@@ -5724,11 +5722,11 @@ def refs_a_2013_XXXVI_c3 : Array Ref :=
   { site := "95/(3)/d", targetAct := "2013-XXXVI", target := "84/A", actPos := 1189, provPos := 652 },
   { site := "95/(3)/d", targetAct := "2013-XXXVI", target := "92/(3)", actPos := 1189, provPos := 693 },
   { site := "95/(3)/d", targetAct := "2013-XXXVI", target := "92/(4)", actPos := 1189, provPos := 696 },
-  { site := "95/(4)", targetAct := "2013-XXXVI", target := "46/a", actPos := 1189, provPos := 2287 },
-  { site := "95/(4)", targetAct := "2013-XXXVI", target := "46/b", actPos := 1189, provPos := 2287 },
-  { site := "95/(4)", targetAct := "2013-XXXVI", target := "46/c", actPos := 1189, provPos := 2287 },
-  { site := "95/(4)", targetAct := "2013-XXXVI", target := "46/d", actPos := 1189, provPos := 2287 },
-  { site := "95/(4)", targetAct := "2013-XXXVI", target := "46/e", actPos := 1189, provPos := 2287 },
+  { site := "95/(4)", targetAct := "2013-XXXVI", target := "46/(1)/a", actPos := 1189, provPos := 390 },
+  { site := "95/(4)", targetAct := "2013-XXXVI", target := "46/(1)/b", actPos := 1189, provPos := 391 },
+  { site := "95/(4)", targetAct := "2013-XXXVI", target := "46/(1)/c", actPos := 1189, provPos := 392 },
+  { site := "95/(4)", targetAct := "2013-XXXVI", target := "46/(1)/d", actPos := 1189, provPos := 395 },
+  { site := "95/(4)", targetAct := "2013-XXXVI", target := "46/(1)/e", actPos := 1189, provPos := 400 },
   { site := "96/(2)", targetAct := "2013-XXXVI", target := "84", actPos := 1189, provPos := 648 },
   { site := "97/(1)/b", targetAct := "2013-XXXVI", target := "289/(3)/e", actPos := 1189, provPos := 1740 },
   { site := "97/(1)/b", targetAct := "2013-XXXVI", target := "289/(3)/f", actPos := 1189, provPos := 1741 },
@@ -5872,7 +5870,7 @@ def refs_a_2013_XXXVI_c5 : Array Ref :=
   { site := "152/(1)", targetAct := "2013-XXXVI", target := "218/(2)/a", actPos := 1189, provPos := 1356 },
   { site := "152/(1)", targetAct := "2013-XXXVI", target := "218/(2)/b", actPos := 1189, provPos := 1357 },
   { site := "152/(1)", targetAct := "2013-XXXVI", target := "218/(2)/c", actPos := 1189, provPos := 1358 },
-  { site := "152/(1)", targetAct := "2013-XXXVI", target := "46/c", actPos := 1189, provPos := 2287 },
+  { site := "152/(1)", targetAct := "2013-XXXVI", target := "46/(1)/c", actPos := 1189, provPos := 392 },
   { site := "152/(2)", targetAct := "2013-XXXVI", target := "152/(1)", actPos := 1189, provPos := 1096 },
   { site := "153/(1)", targetAct := "2013-XXXVI", target := "89", actPos := 1189, provPos := 673 },
   { site := "153/(1)/b", targetAct := "2013-XXXVI", target := "132", actPos := 1189, provPos := 966 },
@@ -6540,11 +6538,6 @@ def faults_a_2013_XXXVI_c0 : Array Ref :=
   { site := "83/(4)", targetAct := "2013-XXXVI", target := "83/(4)/m", actPos := 1189, provPos := 2287 },
   { site := "83/(4)", targetAct := "2013-XXXVI", target := "83/(4)/n", actPos := 1189, provPos := 2287 },
   { site := "83/(4)", targetAct := "2013-XXXVI", target := "83/(4)/p", actPos := 1189, provPos := 2287 },
-  { site := "95/(4)", targetAct := "2013-XXXVI", target := "46/a", actPos := 1189, provPos := 2287 },
-  { site := "95/(4)", targetAct := "2013-XXXVI", target := "46/b", actPos := 1189, provPos := 2287 },
-  { site := "95/(4)", targetAct := "2013-XXXVI", target := "46/c", actPos := 1189, provPos := 2287 },
-  { site := "95/(4)", targetAct := "2013-XXXVI", target := "46/d", actPos := 1189, provPos := 2287 },
-  { site := "95/(4)", targetAct := "2013-XXXVI", target := "46/e", actPos := 1189, provPos := 2287 },
   { site := "98/(5)", targetAct := "2013-XXXVI", target := "98/(5)/h", actPos := 1189, provPos := 2287 },
   { site := "98/(5)", targetAct := "2013-XXXVI", target := "98/(5)/i", actPos := 1189, provPos := 2287 },
   { site := "107/(1)", targetAct := "2013-XXXVI", target := "107/(1)/f", actPos := 1189, provPos := 2287 },
@@ -6555,7 +6548,6 @@ def faults_a_2013_XXXVI_c0 : Array Ref :=
   { site := "135/(1a)", targetAct := "2013-XXXVI", target := "135/(1a)/a", actPos := 1189, provPos := 2287 },
   { site := "135/(1a)", targetAct := "2013-XXXVI", target := "135/(1a)/e", actPos := 1189, provPos := 2287 },
   { site := "147/(4b)", targetAct := "2013-XXXVI", target := "6/(8)", actPos := 1189, provPos := 2287 },
-  { site := "152/(1)", targetAct := "2013-XXXVI", target := "46/c", actPos := 1189, provPos := 2287 },
   { site := "184/(2)", targetAct := "2013-XXXVI", target := "184/(2)/c", actPos := 1189, provPos := 2287 },
   { site := "207/(3)", targetAct := "2013-XXXVI", target := "207/(3)/a", actPos := 1189, provPos := 2287 },
   { site := "207/(3)", targetAct := "2013-XXXVI", target := "207/(3)/b", actPos := 1189, provPos := 2287 },
@@ -6588,16 +6580,16 @@ def faults_a_2013_XXXVI_c0 : Array Ref :=
   { site := "321/(3)", targetAct := "2013-XXXVI", target := "321/(3)/d", actPos := 1189, provPos := 2287 },
   { site := "321/(3)", targetAct := "2013-XXXVI", target := "321/(3)/e", actPos := 1189, provPos := 2287 },
   { site := "321/(3)", targetAct := "2013-XXXVI", target := "321/(3)/f", actPos := 1189, provPos := 2287 },
-]
-
-def faults_a_2013_XXXVI_c1 : Array Ref :=
-#[
   { site := "321/(3)", targetAct := "2013-XXXVI", target := "321/(3)/k", actPos := 1189, provPos := 2287 },
   { site := "321/(3)", targetAct := "2013-XXXVI", target := "321/(3)/a", actPos := 1189, provPos := 2287 },
   { site := "321/(3)", targetAct := "2013-XXXVI", target := "321/(3)/b", actPos := 1189, provPos := 2287 },
   { site := "321/(3)", targetAct := "2013-XXXVI", target := "321/(3)/c", actPos := 1189, provPos := 2287 },
   { site := "321/(3)", targetAct := "2013-XXXVI", target := "321/(3)/d", actPos := 1189, provPos := 2287 },
   { site := "321/(3)", targetAct := "2013-XXXVI", target := "321/(3)/e", actPos := 1189, provPos := 2287 },
+]
+
+def faults_a_2013_XXXVI_c1 : Array Ref :=
+#[
   { site := "321/(3)", targetAct := "2013-XXXVI", target := "321/(3)/f", actPos := 1189, provPos := 2287 },
   { site := "321/(3)", targetAct := "2013-XXXVI", target := "321/(3)/k", actPos := 1189, provPos := 2287 },
   { site := "339/(3)", targetAct := "2013-XXXVI", target := "339/(3)/a", actPos := 1189, provPos := 2287 },

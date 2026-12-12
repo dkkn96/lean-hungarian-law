@@ -528,6 +528,29 @@ def golden() -> None:
             failed += 1
             print("FAIL short subpoint", text, got, expected)
 
+    one_list = synthetic_act("2099-I", "3. § (1) A\na) Alfa\nb) Béta\nc)\n(2) Z\n"
+                                       "4. § (1) A\na) Első\n(2) B\nb) Másik\n"
+                                       "5. § Lista\na) Első\n(1) A\nb) Másik\n"
+                                       "6. § (2) A\na) A\nb) B\n"
+                                       "7. § (1) X\na) A\n(2) B\na) A")
+    short_points = [
+        ("3. § a) pontja", [("hit", "3/(1)/a")]),
+        ("3. § a)–c) pontja", [("hit", "3/(1)/a"), ("hit", "3/(1)/b"), ("hit_vacant", "3/(1)/c")]),
+        ("3. § a) és d) pontja", [("miss_prov", "3/a"), ("miss_prov", "3/d")]),
+        ("3. § (2) bekezdés a) pontja", [("miss_prov", "3/(2)/a")]),
+        ("4. § a) pontja", [("miss_prov", "4/a")]),
+        ("5. § b) pontja", [("miss_prov", "5/b")]),
+        ("6. § a) és b) pontja", [("hit", "6/(2)/a"), ("hit", "6/(2)/b")]),
+        ("7. § a) pontja", [("miss_prov", "7/a")]),
+        ("a) pontja", [("miss_prov", "3/a")]),
+    ]
+    for text, expected in short_points:
+        refs = cite_text(normalize(text), one_list.key, "3", "3", {}, False, False)
+        got = [classify_ref(ref, {one_list.key: one_list}, {}) for ref in refs]
+        if got != expected:
+            failed += 1
+            print("FAIL short point", text, got, expected)
+
     # Provide real index collisions, including an interior key for the suffixed range.
     host = synthetic_act("2099-I", "23. §\n(1) Alfa\na) Alfa\n24. § Alfa\n25. § Alfa\n"
                                     "63/A. § Alfa\n63/B. § Alfa\n63/C. § Alfa")
@@ -705,7 +728,7 @@ def golden() -> None:
         f"{len(numbering_cases)} numbering cases, {len(chapter_cases)} chapter cases, "
         f"{len(heading_cases)} heading cases, {len(decree_cases) + len(lists) + len(stops)} decree cases, "
         f"{len(avt_cases) + 1} Avt cases, {len(local_cases)} local short name cases, "
-        f"{len(dotted_cases) + 1} dotted list cases, 2 year cases, {len(short_subpoints)} short subpoint cases, 4 abbreviation checks, {len(long_lists)} long list cases)"
+        f"{len(dotted_cases) + 1} dotted list cases, 2 year cases, {len(short_subpoints)} short subpoint cases, 4 abbreviation checks, {len(long_lists)} long list cases, {len(short_points)} short point cases)"
     )
 
 
