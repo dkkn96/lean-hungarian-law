@@ -3181,7 +3181,7 @@ def refs_a_2009_XXXVII_c5 : Array Ref :=
   { site := "52/A/(6)", targetAct := "2009-XXXVII", target := "52", actPos := 918, provPos := 688 },
   { site := "52/A/(6)", targetAct := "2009-XXXVII", target := "52/A/(4)", actPos := 918, provPos := 700 },
   { site := "56/(4)", targetAct := "2009-XXXVII", target := "56/(3)/a", actPos := 918, provPos := 725 },
-  { site := "57/A/b", targetAct := "2009-XXXVII", target := "57/a", actPos := 918, provPos := 733 },
+  { site := "57/A/b", targetAct := "2009-XXXVII", target := "57/A/a", actPos := 918, provPos := 736 },
   { site := "58/(1a)", targetAct := "2009-XXXVII", target := "58/(1)", actPos := 918, provPos := 739 },
   { site := "60/(1)", targetAct := "2009-XXXVII", target := "60/(2)", actPos := 918, provPos := 753 },
   { site := "60/(2)", targetAct := "2009-XXXVII", target := "60/(1)", actPos := 918, provPos := 747 },

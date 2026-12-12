@@ -176,6 +176,12 @@ def main():
             "neighbouring provision after amending title")
     print("Amending titles: Tpvt. and tax references stay with their explicitly named hosts")
 
+    tpvt = "1996-LVII"
+    relative = Counter((tpvt, f"76/A/{letter}", "hit") for letter in "abc")
+    require(destinations(tpvt, "76/A/d", "76/A") == relative, "references within section 76/A")
+    require(not destinations(tpvt, "76/A/d", "76"), "no references to the unsuffixed section")
+    print("Suffixed source: three relative points in Tpvt. section 76/A")
+
     host = "1996-XXXVIII"
     options = structural_hits(acts[host].provs, "cim:3")
     require(len(options) == 4 and options.count("cim:3") == 1, "four title candidates")

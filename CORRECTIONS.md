@@ -158,6 +158,17 @@ The comparison on the integrated branch changes 128 owners at 62 sites in
 113 references have keys and 15 remain unresolved. Some of those matches
 are vacant. Key existence says nothing about applicability on a past date.
 
+## Points directly under a suffixed section
+
+At 1996-LVII § 76/A(d), a reference to points a–c is relative to § 76/A.
+The first slash of a source path like `76/A/d` belongs to the section.
+Using just the digits assigned all three references to § 76. Following
+the original provision tree back to the enclosing section independently
+accounts for 130 target changes across 77 sites. Sixteen old targets had
+matching keys. After the correction 104 targets have keys, and 26 remain
+missing. A relative citation can still depend on a surrounding context
+that this parser does not represent.
+
 ## Heading lookup with slashes
 
 Act 2011-CXII, site `52/(1b)`, cites `24/B. alcím`. The unique heading already

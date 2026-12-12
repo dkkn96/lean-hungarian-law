@@ -5268,7 +5268,7 @@ def refs_a_1993_XCIII_c3 : Array Ref :=
   { site := "84/(5)", targetAct := "1993-XCIII", target := "84/(4)", actPos := 189, provPos := 746 },
   { site := "86/(2)", targetAct := "1993-XCIII", target := "86/(1)/e", actPos := 189, provPos := 761 },
   { site := "86/A/(3)", targetAct := "1993-XCIII", target := "part:MUNKAVÉDELMI BEJELENTÉSEK ÉS NYILVÁNTARTÁSOK/fejezet:VI A MUNKAVÉDELMI ÉRDEKKÉPVISELET, ÉRDEKEGYEZTETÉS", actPos := 189, provPos := 518 },
-  { site := "86/B/b", targetAct := "1993-XCIII", target := "86/a", actPos := 189, provPos := 897 },
+  { site := "86/B/b", targetAct := "1993-XCIII", target := "86/B/a", actPos := 189, provPos := 772 },
   { site := "86/C/(2)", targetAct := "1993-XCIII", target := "86/C/(1)", actPos := 189, provPos := 776 },
   { site := "86/C/(5)", targetAct := "1993-XCIII", target := "57", actPos := 189, provPos := 227 },
   { site := "86/C/(5)", targetAct := "1993-XCIII", target := "58", actPos := 189, provPos := 231 },
@@ -5302,7 +5302,6 @@ def refs_a_1993_XCIII : Array Ref :=
 def faults_a_1993_XCIII_c0 : Array Ref :=
 #[
   { site := "83/B/(2a)", targetAct := "1993-XCIII", target := "83/B/(2a)/b", actPos := 189, provPos := 897 },
-  { site := "86/B/b", targetAct := "1993-XCIII", target := "86/a", actPos := 189, provPos := 897 },
   { site := "89", targetAct := "2011-CV", target := "act", actPos := 2048, provPos := 0 },
 ]
 
@@ -6944,8 +6943,8 @@ def refs_a_1994_XXXIV_c3 : Array Ref :=
   { site := "10/D/(2)/i", targetAct := "1994-XXXIV", target := "10/D/(4)", actPos := 198, provPos := 1716 },
   { site := "10/D/(2)/i", targetAct := "1994-XXXIV", target := "10/D/(5)", actPos := 198, provPos := 1716 },
   { site := "10/D/(2)/i", targetAct := "1994-XXXIV", target := "10/D/(1)", actPos := 198, provPos := 325 },
-  { site := "10/E/a", targetAct := "1994-XXXIV", target := "10/(5)", actPos := 198, provPos := 1716 },
-  { site := "10/E/b", targetAct := "1994-XXXIV", target := "10/(4)", actPos := 198, provPos := 288 },
+  { site := "10/E/a", targetAct := "1994-XXXIV", target := "10/E/(5)", actPos := 198, provPos := 1716 },
+  { site := "10/E/b", targetAct := "1994-XXXIV", target := "10/E/(4)", actPos := 198, provPos := 1716 },
   { site := "12/(2)", targetAct := "1994-XXXIV", target := "12/(1)", actPos := 198, provPos := 354 },
   { site := "15/A/(2)", targetAct := "1994-XXXIV", target := "15/A/(1)", actPos := 198, provPos := 367 },
   { site := "20/(2)", targetAct := "1994-XXXIV", target := "fejezet:V RENDŐRI INTÉZKEDÉSEK", actPos := 198, provPos := 421 },
@@ -7817,7 +7816,8 @@ def faults_a_1994_XXXIV_c0 : Array Ref :=
   { site := "10/D/(2)/h", targetAct := "1994-XXXIV", target := "10/D/(5)", actPos := 198, provPos := 1716 },
   { site := "10/D/(2)/i", targetAct := "1994-XXXIV", target := "10/D/(4)", actPos := 198, provPos := 1716 },
   { site := "10/D/(2)/i", targetAct := "1994-XXXIV", target := "10/D/(5)", actPos := 198, provPos := 1716 },
-  { site := "10/E/a", targetAct := "1994-XXXIV", target := "10/(5)", actPos := 198, provPos := 1716 },
+  { site := "10/E/a", targetAct := "1994-XXXIV", target := "10/E/(5)", actPos := 198, provPos := 1716 },
+  { site := "10/E/b", targetAct := "1994-XXXIV", target := "10/E/(4)", actPos := 198, provPos := 1716 },
   { site := "29/A/(1)", targetAct := "1994-XXXIV", target := "29/A/(2a)", actPos := 198, provPos := 1716 },
   { site := "38/A/(4)", targetAct := "1994-XXXIV", target := "38/A/(4)/c", actPos := 198, provPos := 1716 },
   { site := "46/B/(1)/a/aa", targetAct := "1994-XXXIV", target := "melleklet:1", actPos := 198, provPos := 1716 },

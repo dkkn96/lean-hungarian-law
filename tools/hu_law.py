@@ -1660,6 +1660,10 @@ def site_section(prov: Prov) -> str:
             return key.split("/(", 1)[0]
         if "/n:" in key:
             return key.split("/n:", 1)[0]
+        # A point can attach directly to a suffixed section, e.g.
+        # 76/A/d. Only the slash after the suffix starts a child path.
+        if section := re.match(r"(?:\d+:)?\d+/[A-Z](?=/)", key):
+            return section[0]
         return key.split("/", 1)[0]
     return prov.key
 

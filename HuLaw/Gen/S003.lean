@@ -8611,14 +8611,14 @@ def refs_a_1992_XLIV_c2 : Array Ref :=
   { site := "24/N/(12)", targetAct := "1992-XLIV", target := "24/N/(12a)", actPos := 158, provPos := 275 },
   { site := "24/N/(14)", targetAct := "2013-V", target := "3:112/(2)", actPos := 1179, provPos := 796 },
   { site := "24/O/d", targetAct := "1992-XLIV", target := "24/N/(9)/i", actPos := 158, provPos := 270 },
-  { site := "24/O/e", targetAct := "1992-XLIV", target := "24/a", actPos := 158, provPos := 332 },
+  { site := "24/O/e", targetAct := "1992-XLIV", target := "24/O/a", actPos := 158, provPos := 279 },
 ]
 
 def refs_a_1992_XLIV_c3 : Array Ref :=
 #[
-  { site := "24/O/e", targetAct := "1992-XLIV", target := "24/b", actPos := 158, provPos := 332 },
-  { site := "24/O/e", targetAct := "1992-XLIV", target := "24/c", actPos := 158, provPos := 332 },
-  { site := "24/O/e", targetAct := "1992-XLIV", target := "24/d", actPos := 158, provPos := 332 },
+  { site := "24/O/e", targetAct := "1992-XLIV", target := "24/O/b", actPos := 158, provPos := 280 },
+  { site := "24/O/e", targetAct := "1992-XLIV", target := "24/O/c", actPos := 158, provPos := 281 },
+  { site := "24/O/e", targetAct := "1992-XLIV", target := "24/O/d", actPos := 158, provPos := 282 },
   { site := "24/P/(1)/a", targetAct := "1992-XLIV", target := "24/P/(1)/b", actPos := 158, provPos := 287 },
   { site := "24/P/(1)/b", targetAct := "1992-XLIV", target := "24/R/(7)/a", actPos := 158, provPos := 303 },
   { site := "24/Q", targetAct := "1992-XLIV", target := "24/R/(8)", actPos := 158, provPos := 306 },
@@ -8671,10 +8671,6 @@ def faults_a_1992_XLIV_c0 : Array Ref :=
 #[
   { site := "1/(9)", targetAct := "2015-CCXXII", target := "1/n:23", actPos := 2048, provPos := 0 },
   { site := "23", targetAct := "1989-XIII", target := "21/(1)", actPos := 2048, provPos := 0 },
-  { site := "24/O/e", targetAct := "1992-XLIV", target := "24/a", actPos := 158, provPos := 332 },
-  { site := "24/O/e", targetAct := "1992-XLIV", target := "24/b", actPos := 158, provPos := 332 },
-  { site := "24/O/e", targetAct := "1992-XLIV", target := "24/c", actPos := 158, provPos := 332 },
-  { site := "24/O/e", targetAct := "1992-XLIV", target := "24/d", actPos := 158, provPos := 332 },
   { site := "26/(1)", targetAct := "1992-XLIV", target := "9/j", actPos := 158, provPos := 332 },
   { site := "26/(4)", targetAct := "2003-CXIX", target := "act", actPos := 2048, provPos := 0 },
 ]

@@ -35,6 +35,8 @@ from tools.hu_law import (  # noqa: E402
     parse_roman,
     read_units,
     structural_hits,
+    site_section,
+    Prov,
     ACT_TITLE_CAP,
 )
 
@@ -873,6 +875,29 @@ def golden() -> None:
     if [r.target_act for r in quoted_title if "§" in r.raw] != [nested]:
         failed += 1
         print("FAIL amending title inside quoted material")
+    # The uppercase suffix belongs to the section, even without a paragraph.
+    source_sites = [
+        ("76/A/d", "pont", "76/A"),
+        ("76/A/d/da", "alpont", "76/A"),
+        ("5:76/B/c", "pont", "5:76/B"),
+        ("76/A/(1)/d", "pont", "76/A"),
+        ("76/A/n:1", "pont", "76/A"),
+        ("76/a", "pont", "76"),
+        ("76/a/ab", "alpont", "76"),
+        ("76/A", "szakasz", "76/A"),
+    ]
+    for key, kind, expected in source_sites:
+        site = Prov(key, kind, key.rpartition("/")[0], False, False, "", "")
+        got = site_section(site)
+        if got != expected:
+            failed += 1
+            print("FAIL source section", key, got, expected)
+    group = Prov("76/A/d", "pont", "76/A", False, False, "Az a)-c) pontban.", "d")
+    example = Act("2099-I", "", 2099, "I", "", "", "", "", "", [group])
+    cite_act(example, {})
+    if [r.target for r in example.refs] != ["76/A/a", "76/A/b", "76/A/c"]:
+        failed += 1
+        print("FAIL relative points under suffixed section", [r.target for r in example.refs])
     # Synthetic decimal definition rows can be typeset as Markdown headings.
     dotted_cases = [
         ("5. §\n1. Első\n## 1.1. Rész\n## 1.2. Másik\n2. Második",
@@ -934,7 +959,7 @@ def golden() -> None:
         f"{len(numbering_cases)} numbering cases, {len(chapter_cases)} chapter cases, "
         f"{len(heading_cases)} heading cases, {len(decree_cases) + len(lists) + len(stops)} decree cases, "
         f"{len(avt_cases) + 1} Avt cases, {len(local_cases)} local short name cases, "
-        f"{len(dotted_cases) + 1} dotted list cases, 2 year cases, {len(short_subpoints)} short subpoint cases, 4 abbreviation checks, {len(long_lists)} long list cases, {len(short_points)} short point cases, {len(local_names)} local name cases, {len(children)} explicit subpoint cases, {len(local_lists)} selection lists, {len(qualified_lists)} abbreviated lists, 4 titleless heading cases, {len(siblings)} sibling cases, {len(title_cases) + 1} amending titles)"
+        f"{len(dotted_cases) + 1} dotted list cases, 2 year cases, {len(short_subpoints)} short subpoint cases, 4 abbreviation checks, {len(long_lists)} long list cases, {len(short_points)} short point cases, {len(local_names)} local name cases, {len(children)} explicit subpoint cases, {len(local_lists)} selection lists, {len(qualified_lists)} abbreviated lists, 4 titleless heading cases, {len(siblings)} sibling cases, {len(title_cases) + 1} amending titles, {len(source_sites)+1} source sections)"
     )
 
 
