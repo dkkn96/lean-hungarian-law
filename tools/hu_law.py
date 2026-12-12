@@ -100,6 +100,10 @@ PONT_RE = re.compile(
     r"\s*(?P<body>[a-z]\)(?:\s*(?:-|és|vagy|,)\s*[a-z]\))*)\s*pont\w*",
     re.IGNORECASE,
 )
+MIXED_PONT_RE = re.compile(
+    r"\s*(?P<body>[a-z]{1,2}\)(?:\s*(?:-|és|vagy|,)\s*[a-z]{1,2}\))+)\s*pont\w*",
+    re.IGNORECASE,
+)
 AT_CIKK_RE = re.compile(
     r"Alaptörvény(?:e|ének|ben|ből|től|hez|re|ét|én|nek|beli|t)?\s+"
     r"(?:(?P<paren>[A-Z])\)|(?P<roman>[IVXLCDM]+)\.|(?P<arab>\d+)\.)\s*cikk\w*",
@@ -354,6 +358,23 @@ def expand_letters(body: str, width: int) -> list[str]:
     return list(dict.fromkeys(labels))
 
 
+def mixed_letters(body: str) -> list[str]:
+    """Recognize a series of sibling subpoints among single-letter points."""
+    labels = []
+    for part in re.split(r",|és|vagy", body.lower()):
+        ends = re.findall(r"([a-z]{1,2})\)", part)
+        if not ends or len(ends) > 2 or len({label[:-1] for label in ends}) != 1:
+            return []
+        labels.extend(expand_letters(part, len(ends[0])))
+    labels = list(dict.fromkeys(labels))
+    children = [label for label in labels if len(label) == 2]
+    # Require two distinct children of one parent and at least one separate point.
+    if (len(children) < 2 or len(children) == len(labels) or len({c[0] for c in children}) != 1
+            or any(c in DIGRAPHS for c in children)):
+        return []
+    return labels
+
+
 def expand_bekezdes(body: str) -> list[str]:
     nums = re.findall(r"\((\d+[a-z]?)\)", body, flags=re.IGNORECASE)
     if "-" in body and len(nums) == 2 and nums[0].isdigit() and nums[1].isdigit():
@@ -408,6 +429,10 @@ def parse_tail(text: str, index: int) -> tuple[list[str], list[str], list[str], 
         if match:
             letters = expand_letters(match.group("body"), 1)
             index = match.end()
+        elif not nums and (mixed := MIXED_PONT_RE.match(text, index)):
+            letters = mixed_letters(mixed["body"])
+            if letters:
+                index = mixed.end()
     return beks, nums, letters, alponts, index
 
 

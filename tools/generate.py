@@ -216,6 +216,16 @@ def golden() -> None:
     for tail, labels in letter_lists:
         expected = [f"12/(2)/{label}" for label in labels]
         cases.append(("2099-I", "3", None, "12. § (2) bekezdés " + tail, expected))
+    # Mixed-width labels must stay under the section that introduces the list.
+    for tail, labels in [
+        ("b), dc), df)–dh), j)–l) pontja", ["b", "dc", "df", "dg", "dh", "j", "k", "l"]),
+        ("ca), cb), d) és f) pontjai", ["ca", "cb", "d", "f"]),
+        ("ba)–bc) és e) pontját", ["ba", "bb", "bc", "e"]),
+        ("a), ca)–cb), ca) és a) pontja", ["a", "ca", "cb"]),
+        ("c), da), db) pontja", ["c", "da", "db"]),
+    ]:
+        cases.append(("2099-I", "3", "7", "12. § (2) bekezdés " + tail,
+                      [f"12/(2)/{label}" for label in labels]))
     # Free-standing point matches must begin at a full label.
     cases.extend([
         ("2099-I", "3", "2", "ba) pontja", []),
@@ -224,7 +234,15 @@ def golden() -> None:
         ("2099-I", "3", "2", "a) pontja és ba) pontja", ["3/(2)/a"]),
         ("2099-I", "3", "2", "az a)–b) és d) pont", ["3/(2)/a", "3/(2)/b", "3/(2)/d"]),
         ("2099-I", "3", "2", "12. § aa) pont", ["12/aa"]),
-        ("2099-I", "3", "2", "12. § b), dc), df)–dm), f)–i) pontja", ["12"]),
+        ("2099-I", "3", "2", "12. § b), dc), df)–dm), f)–i) pontja",
+         ["12/b", "12/dc", "12/df", "12/dg", "12/dh", "12/di", "12/dj", "12/dk", "12/dl", "12/dm",
+          "12/f", "12/g", "12/h", "12/i"]),
+        ("2099-I", "3", "2", "12. § ba) és c) pontja", ["12"]),
+        ("2099-I", "3", "2", "12. § ba), ba) és c) pontja", ["12"]),
+        ("2099-I", "3", "2", "12. § a), ba), ca) pontja", ["12"]),
+        ("2099-I", "3", "2", "12. § a), cr)–ct) pontja", ["12"]),
+        ("2099-I", "3", "2", "12. § d) és zs) pontja", ["12"]),
+        ("2099-I", "3", "2", "12. § a)–bc) pontja", ["12"]),
     ])
     heading_cases = [
         (
