@@ -99,6 +99,10 @@ ALPONT_RE = re.compile(
     r"\s*(?P<body>[a-z]{2}\)(?:\s*(?:-|és|vagy|,)\s*[a-z]{2}\))*)\s*(?P<kind>alpont|pont)\w*",
     re.IGNORECASE,
 )
+SIBLING_POINT_RE = re.compile(
+    r"[ \t]*(?:,|és\b|vagy\b|valamint\b)[ \t]+(?:az?[ \t]+)?([a-z])\)[ \t]+pont\w*",
+    re.IGNORECASE,
+)
 PONT_RE = re.compile(
     r"\s*(?P<body>[a-z]\)(?:\s*(?:-|és|vagy|,)\s*[a-z]\))*)\s*pont\w*",
     re.IGNORECASE,
@@ -410,6 +414,15 @@ def join_target(sec: str, bek: str | None, num: str | None, letter: str | None, 
     return key
 
 
+def explicit_children(text: str, index: int, parent: str) -> tuple[list[str], int]:
+    child = ALPONT_RE.match(text, index)
+    if child and child["kind"].lower() == "alpont":
+        labels = expand_letters(child["body"], 2)
+        if labels and all(label.startswith(parent) for label in labels):
+            return labels, child.end()
+    return [], index
+
+
 def parse_tail(text: str, index: int) -> tuple[list[str], list[str], list[str], list[str], int]:
     beks: list[str] = []
     nums: list[str] = []
@@ -447,12 +460,7 @@ def parse_tail(text: str, index: int) -> tuple[list[str], list[str], list[str], 
             # Avoid a cross product of multiple parents and children. Only
             # take a subpoint list that explicitly names the single parent.
             if len(beks) == 1 and not nums and len(match["body"]) == 2:
-                child = ALPONT_RE.match(text, index)
-                if child and child["kind"].lower() == "alpont":
-                    labels = expand_letters(child["body"], 2)
-                    if labels and all(label.startswith(letters[0]) for label in labels):
-                        alponts = labels
-                        index = child.end()
+                alponts, index = explicit_children(text, index, letters[0])
         elif not nums and (mixed := MIXED_PONT_RE.match(text, index)):
             letters = mixed_letters(mixed["body"])
             if letters:
@@ -472,6 +480,24 @@ def targets_from_parts(
                 for alpont in alponts or [None]:
                     out.append(join_target(sec, bek, num, letter, alpont))
     return out
+
+
+def paragraph_group(text: str, index: int, sec: str | None = None) -> tuple[list[str], int]:
+    """Read one group, optionally computing targets for the given section."""
+    beks, nums, letters, alponts, end = parse_tail(text, index)
+    targets = targets_from_parts(sec, beks, nums, letters, alponts) if sec and end > index else []
+    # In a list like a) pont ab) alpontja és b) pont bc) alpontja,
+    # only the paragraph carries over. Each parent has its own children.
+    if letters and alponts:
+        while sibling := SIBLING_POINT_RE.match(text, end):
+            parent = sibling[1].lower()
+            labels, after = explicit_children(text, sibling.end(), parent)
+            if not labels or "\n" in text[end:after]:
+                break
+            if sec:
+                targets.extend(join_target(sec, beks[0], None, parent, child) for child in labels)
+            end = after
+    return targets, end
 
 
 def snippet(text: str, start: int, end: int) -> str:
@@ -1298,7 +1324,7 @@ def listed_act_owners(text: str, owners: dict[int, str], abbrev: dict[str, str])
                 if suffix:
                     end += suffix.end()
             while True:
-                after = parse_tail(text, end)[-1]
+                _, after = paragraph_group(text, end)
                 if after == end or "\n" in text[end:after]:
                     break
                 end = after
@@ -1391,11 +1417,11 @@ def cite_text(
         index = tail_at
         progressed = False
         while True:
-            beks, nums, letters, alponts, end = parse_tail(text, index)
+            group, end = paragraph_group(text, index, sec)
             if end == index:
                 break
             progressed = True
-            targets.extend(targets_from_parts(sec, beks, nums, letters, alponts))
+            targets.extend(group)
             index = end
             if not re.match(r"\s*(?:és\b|,)", text[index:]):
                 break

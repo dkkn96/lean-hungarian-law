@@ -115,10 +115,12 @@ def main():
     require(destinations("2007-CLXXXI", "19/(5)", "16") == absent, "Vtv. outside the corpus")
     print("Vtv.: four locally declared Acts, including an absent one, with a separate Nvtv. control")
 
-    require(destinations("1988-I", "20/A", "20") == Counter({("1988-I", "20/(11)/a/ab", "hit"): 1}),
-            "explicit letter parent and subpoint")
-    require(destinations("1988-I", "20/A", "20/A") == Counter({("1988-I", "20/A/b", "miss_prov"): 1}),
-            "separate source-relative target under section 20/A")
+    pair = Counter(("1988-I", f"20/(11)/{child}", "hit") for child in ("a/ab", "b/bc"))
+    require(destinations("1988-I", "20/A", "20") == pair, "coordinated subpoints under section 20")
+    require(not destinations("1988-I", "20/A", "20/A"), "no stray point under section 20/A")
+    continued = destinations("2000-C", "152/B/(3)", "151")
+    for path in ("(6)/b", "(6)/i", "(7)/f", "(8)/h", "(9)", "(10)", "(11)", "(13)"):
+        require(continued["2000-C", f"151/{path}", "hit"] == 1, f"continued paragraph {path}")
     nested = destinations("1996-LXXXI", "24/A/(20a)")
     for path in ("b/bd", "b/bg", "c/cb", "c/cf", "d/dc", "d/dg"):
         require(nested["1996-LXXXI", f"22/C/(1)/{path}", "hit"] == 1, f"joined subgroup {path}")

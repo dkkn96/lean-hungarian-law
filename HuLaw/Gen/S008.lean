@@ -3319,7 +3319,7 @@ def refs_a_1997_LXXXIII_c8 : Array Ref :=
   { site := "42/E/(3)/b", targetAct := "1997-LXXXIII", target := "42/E/(1)/a/ad", actPos := 331, provPos := 835 },
   { site := "42/E/(3)/b", targetAct := "1997-LXXXIII", target := "42/E/(1)/a/ae", actPos := 331, provPos := 836 },
   { site := "42/E/(3)/b", targetAct := "1997-LXXXIII", target := "42/E/(1)/a/af", actPos := 331, provPos := 837 },
-  { site := "42/E/(3)/b", targetAct := "1997-LXXXIII", target := "42/E/(3)/b", actPos := 331, provPos := 844 },
+  { site := "42/E/(3)/b", targetAct := "1997-LXXXIII", target := "42/E/(1)/b/bb", actPos := 331, provPos := 840 },
   { site := "42/E/(4)", targetAct := "1997-LXXXIII", target := "42/E/(2)", actPos := 331, provPos := 841 },
   { site := "42/E/(4a)", targetAct := "1997-LXXXIII", target := "42/E/(1)", actPos := 331, provPos := 830 },
   { site := "42/E/(4a)", targetAct := "1997-LXXXIII", target := "42/E/(3)", actPos := 331, provPos := 842 },

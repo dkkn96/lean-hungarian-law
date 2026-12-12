@@ -124,10 +124,17 @@ conjunction or apply only to the first citation. The synthetic cases keep
 that distinction visible. At 1995-LXXIII § 29(2), some correctly attributed
 references still have no paragraph in the later edition of 1992-LXXXIV.
 
-At § 20/A of Act 1988-I, the cited `20/(11)/a/ab` includes the parent
-point and the explicit child. The separate `20/A/b` remains missing.
-The parser takes an explicit child list only under one paragraph and one
-letter, with every label matching that parent's initial.
+At § 20/A of Act 1988-I, both parent-child pairs belong under § 20(11).
+The second target is `20/(11)/b/bc`. An earlier pass assigned the parent
+alone to `20/A/b`. A continuation now requires a connector, one explicit
+parent and an explicit list of subpoints with matching initials. The
+parser keeps each group separate. In § 152/B(3) of Act 2000-C the
+subsequent paragraphs stay under § 151.
+
+The owner is a separate question. At 1995-CXVII § 89(1), the first
+subpoint of § 70(1a) already inherited 2010-CXXII from a mention inside
+an amending Act's title. Both coordinated subpoints are unresolved there.
+The attribution and the applicable historical wording still need review.
 
 ## Heading lookup with slashes
 

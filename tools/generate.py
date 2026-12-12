@@ -801,6 +801,34 @@ def golden() -> None:
         if got != expected:
             failed += 1
             print("FAIL abbreviated section list", body[:50], got, expected)
+    # Coordinated subpoints have separate parents and share the preceding paragraph.
+    lead = "12. § (2) bekezdés a) pont ab) alpontja"
+    next_child = "b) pont bc) alpontja"
+    siblings = [
+        (" és " + next_child, ["12/(2)/b/bc"]),
+        (" vagy " + next_child, ["12/(2)/b/bc"]),
+        (" valamint a " + next_child, ["12/(2)/b/bc"]),
+        (" és\n" + next_child, ["1/b"]),
+        (" és b) pont\nbc) alpontja", ["1/b"]),
+        (" és b) pont ba) és cb) alpontja", ["1/b"]),
+        (" és b) pont bc) pontja", ["1/b"]),
+        (", " + next_child, ["12/(2)/b/bc"]),
+        (" és a " + next_child, ["12/(2)/b/bc"]),
+        (", b) pont ba)-bc) alpontja és c) pont ca) alpontja",
+         ["12/(2)/b/ba", "12/(2)/b/bb", "12/(2)/b/bc", "12/(2)/c/ca"]),
+        (" és " + next_child + " és (3) bekezdés a) pontja", ["12/(2)/b/bc", "12/(3)/a"]),
+        (" és b) pont ca) alpontja", ["1/b"]),
+        (" és b) pontja", ["1/b"]),
+        (". A " + next_child, ["1/b"]),
+        ("; " + next_child, ["1/b"]),
+        (" és 13. § (1) bekezdés " + next_child, ["13/(1)/b/bc"]),
+    ]
+    for tail, extra in siblings:
+        refs = cite_text(lead + tail, "2099-I", "1", "1", {}, False, False)
+        got = [r.target for r in refs]
+        if got != ["12/(2)/a/ab", *extra]:
+            failed += 1
+            print("FAIL coordinated subpoints", tail, got, extra)
     # Synthetic decimal definition rows can be typeset as Markdown headings.
     dotted_cases = [
         ("5. §\n1. Első\n## 1.1. Rész\n## 1.2. Másik\n2. Második",
@@ -862,7 +890,7 @@ def golden() -> None:
         f"{len(numbering_cases)} numbering cases, {len(chapter_cases)} chapter cases, "
         f"{len(heading_cases)} heading cases, {len(decree_cases) + len(lists) + len(stops)} decree cases, "
         f"{len(avt_cases) + 1} Avt cases, {len(local_cases)} local short name cases, "
-        f"{len(dotted_cases) + 1} dotted list cases, 2 year cases, {len(short_subpoints)} short subpoint cases, 4 abbreviation checks, {len(long_lists)} long list cases, {len(short_points)} short point cases, {len(local_names)} local name cases, {len(children)} explicit subpoint cases, {len(local_lists)} selection lists, {len(qualified_lists)} abbreviated lists, 4 titleless heading cases)"
+        f"{len(dotted_cases) + 1} dotted list cases, 2 year cases, {len(short_subpoints)} short subpoint cases, 4 abbreviation checks, {len(long_lists)} long list cases, {len(short_points)} short point cases, {len(local_names)} local name cases, {len(children)} explicit subpoint cases, {len(local_lists)} selection lists, {len(qualified_lists)} abbreviated lists, 4 titleless heading cases, {len(siblings)} sibling cases)"
     )
 
 

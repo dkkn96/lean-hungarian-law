@@ -5805,7 +5805,7 @@ def refs_a_2013_XXXVI_c4 : Array Ref :=
   { site := "114/(2)", targetAct := "2013-XXXVI", target := "13/E/(2)/a/ac", actPos := 1189, provPos := 145 },
   { site := "114/(2)", targetAct := "2013-XXXVI", target := "13/E/(2)/a/ad", actPos := 1189, provPos := 146 },
   { site := "114/(2)", targetAct := "2013-XXXVI", target := "103/(2)/a/ab", actPos := 1189, provPos := 785 },
-  { site := "114/(2)", targetAct := "2013-XXXVI", target := "114/(2)/b", actPos := 1189, provPos := 2287 },
+  { site := "114/(2)", targetAct := "2013-XXXVI", target := "103/(2)/b/bb", actPos := 1189, provPos := 788 },
   { site := "115/(2)", targetAct := "2023-CIII", target := "46/(5)", actPos := 1902, provPos := 529 },
   { site := "116/(2)", targetAct := "2013-XXXVI", target := "250", actPos := 1189, provPos := 1527 },
   { site := "116/(2)", targetAct := "2013-XXXVI", target := "259", actPos := 1189, provPos := 1615 },
@@ -6556,7 +6556,6 @@ def faults_a_2013_XXXVI_c0 : Array Ref :=
   { site := "107/(1)", targetAct := "2013-XXXVI", target := "107/(1)/f", actPos := 1189, provPos := 2287 },
   { site := "112/(1)", targetAct := "2013-XXXVI", target := "112/(1)/b", actPos := 1189, provPos := 2287 },
   { site := "112/(5)", targetAct := "2013-XXXVI", target := "112/(5)/c", actPos := 1189, provPos := 2287 },
-  { site := "114/(2)", targetAct := "2013-XXXVI", target := "114/(2)/b", actPos := 1189, provPos := 2287 },
   { site := "135/(1a)", targetAct := "2013-XXXVI", target := "135/(1a)/a", actPos := 1189, provPos := 2287 },
   { site := "135/(1a)", targetAct := "2013-XXXVI", target := "135/(1a)/e", actPos := 1189, provPos := 2287 },
   { site := "184/(2)", targetAct := "2013-XXXVI", target := "184/(2)/c", actPos := 1189, provPos := 2287 },
@@ -6600,11 +6599,11 @@ def faults_a_2013_XXXVI_c0 : Array Ref :=
   { site := "321/(3)", targetAct := "2013-XXXVI", target := "321/(3)/f", actPos := 1189, provPos := 2287 },
   { site := "321/(3)", targetAct := "2013-XXXVI", target := "321/(3)/k", actPos := 1189, provPos := 2287 },
   { site := "339/(3)", targetAct := "2013-XXXVI", target := "339/(3)/a", actPos := 1189, provPos := 2287 },
+  { site := "339/(3)", targetAct := "2013-XXXVI", target := "339/(3)/c", actPos := 1189, provPos := 2287 },
 ]
 
 def faults_a_2013_XXXVI_c1 : Array Ref :=
 #[
-  { site := "339/(3)", targetAct := "2013-XXXVI", target := "339/(3)/c", actPos := 1189, provPos := 2287 },
   { site := "349/(1)", targetAct := "1997-C", target := "act", actPos := 2048, provPos := 0 },
   { site := "349/(1a)", targetAct := "1997-C", target := "48/(1)", actPos := 2048, provPos := 0 },
   { site := "349/(1a)", targetAct := "1997-C", target := "48/(3)", actPos := 2048, provPos := 0 },
