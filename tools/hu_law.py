@@ -1618,6 +1618,30 @@ def inherited_act(
     return None
 
 
+SELECTION_RE = re.compile(
+    rf"^(?:[Aa]z?\s+)?({SHORT_TOKEN})\.\s+rendelkezései\s+közül\s+(?:az?\s+)?(?=\d)"
+)
+
+
+def selection_starts(text: str, offset: int) -> set[int]:
+    """Keep the scope within one point. Require a numbered anchor for every §."""
+    end = text.rfind("§") + 1
+    body = text[offset:end]
+    if body.count("§") < 2:
+        return set()
+    # Do not carry the named Act across sentence endings, other instruments,
+    # another abbreviation, or a reference to the current provision.
+    remainder = re.sub(r"\b\d+(?:[a-z]|/[A-Z])?\.", "", body)
+    if re.search(r'[.;?!\n:"„”]|\b(?:törvény|Alaptörvény|rendelet|határozat|cikk)\w*', remainder, re.I):
+        return set()
+    heads = {m.start() for m in SEC_RE.finditer(text, offset, end)}
+    if len(heads) != body.count("§"):
+        return set()
+    for pattern in (SEC_RANGE_RE, SEC_AND_RE):
+        heads.update(m.start() for m in pattern.finditer(text, offset, end))
+    return heads if offset in heads else set()
+
+
 def local_section_owners(provs: list[Prov], abbrev: dict[str, str]) -> dict[str, dict[int, str]]:
     """Resolve direct uses after an unambiguous numbered declaration in this Act."""
     targets: dict[str, set[str]] = {}
@@ -1652,6 +1676,10 @@ def local_section_owners(provs: list[Prov], abbrev: dict[str, str]) -> dict[str,
         for i, prov in enumerate(provs):
             if prov.quoted or "§" not in prov.text:
                 continue
+            lead = SELECTION_RE.match(prov.text) if prov.kind == "pont" else None
+            if lead and lead[1] in valid and (i, lead.start()) >= first[lead[1]]:
+                for start in selection_starts(prov.text, lead.end()):
+                    owners.setdefault(prov.key, {})[start] = valid[lead[1]]
             for match in DIRECT_SHORT_NAME_RE.finditer(prov.text):
                 name = match[1]
                 if name in valid and (i, match.start()) >= first[name]:

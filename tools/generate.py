@@ -722,6 +722,28 @@ def golden() -> None:
         if got != expected:
             failed += 1
             print("FAIL explicit subpoint", tail, got, expected)
+    # A finite point explicitly selects provisions of a locally defined Act.
+    lead = "a Ptv. rendelkezései közül a "
+    two = "4. §, 8. §"
+    local_lists = [
+        (lead + two, ["2099-II", "2099-II"]),
+        (lead + "3-4. §, 6/A. § és a 9. §", ["2099-II"] * 4),
+        (lead + "2. § (1) bekezdése, " + "3. §, " * 40 + "9. §", ["2099-II"] * 42),
+        (lead + "4. §, másik mondat. A 8. §", ["2099-I", "2099-I"]),
+        (lead + "4. §, e törvény 8. §", ["2099-I", "2099-I"]),
+        (lead + "4. §, Mtv. 8. §", ["2099-I", "2099-I"]),
+        (lead + "4. §, 2098. évi II. törvény 8. §", ["2099-I", "2098-II"]),
+        (lead + "4. §; 8. §", ["2099-I", "2099-I"]),
+        ("a Ptv. szerint a " + two, ["2099-I", "2099-I"]),
+        (lead + "4. §, 8. § és e §", ["2099-I", "2099-I", "2099-I"]),
+    ]
+    for body, expected in local_lists:
+        example = synthetic_act("2099-I", f"1. § {first}\n2. § (1) Lista\na) {body}")
+        cite_act(example, {})
+        got = [r.target_act for r in example.refs if r.site == "2/(1)/a"]
+        if got != expected:
+            failed += 1
+            print("FAIL explicit selection list", body[:45], got, expected)
     # Synthetic decimal definition rows can be typeset as Markdown headings.
     dotted_cases = [
         ("5. §\n1. Első\n## 1.1. Rész\n## 1.2. Másik\n2. Második",
@@ -783,7 +805,7 @@ def golden() -> None:
         f"{len(numbering_cases)} numbering cases, {len(chapter_cases)} chapter cases, "
         f"{len(heading_cases)} heading cases, {len(decree_cases) + len(lists) + len(stops)} decree cases, "
         f"{len(avt_cases) + 1} Avt cases, {len(local_cases)} local short name cases, "
-        f"{len(dotted_cases) + 1} dotted list cases, 2 year cases, {len(short_subpoints)} short subpoint cases, 4 abbreviation checks, {len(long_lists)} long list cases, {len(short_points)} short point cases, {len(local_names)} local name cases, {len(children)} explicit subpoint cases)"
+        f"{len(dotted_cases) + 1} dotted list cases, 2 year cases, {len(short_subpoints)} short subpoint cases, 4 abbreviation checks, {len(long_lists)} long list cases, {len(short_points)} short point cases, {len(local_names)} local name cases, {len(children)} explicit subpoint cases, {len(local_lists)} selection lists)"
     )
 
 
