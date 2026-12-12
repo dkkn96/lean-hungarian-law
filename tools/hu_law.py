@@ -78,6 +78,8 @@ BEK_RE = re.compile(
     re.IGNORECASE,
 )
 NUM_PONT_ITEM_RE = re.compile(r"(\d+)(?:\s*-\s*(\d+))?")
+DOTTED_PONT_RE = re.compile(r"\s*(\d{1,3}\.\d{1,3})\.\s*pont\w*", re.IGNORECASE)
+DOTTED_SUBPOINT_RE = re.compile(r"\s*([a-z])\)\s*alpont\w*", re.IGNORECASE)
 NUM_PONT_RE = re.compile(
     rf"\s*(?P<body>{NUM_PONT_ITEM_RE.pattern})\s*\.\s*pont\w*",
     re.IGNORECASE,
@@ -173,6 +175,8 @@ EMBEDDED_ARTICLE_LINE_RE = re.compile(
 ALPONT_LINE_RE = re.compile(r"^([a-z]{2})\)\s*(.*)$", re.IGNORECASE)
 PONT_LINE_RE = re.compile(r"^([a-z])\)\s*(.*)$", re.IGNORECASE)
 NUM_LINE_RE = re.compile(r"^(\d+)\.\s+(\S.*)$")
+DEFINITION_POINT_RE = re.compile(r"(\d+)\.(?:\s+(.*))?")
+DOTTED_LINE_RE = re.compile(r"^(\d+)\.(\d+)\.(?:\s+(.*))?$")
 NUMBERED_HEADING_OR_YEAR_RE = re.compile(
     r"\d+\.\s+(?:cím$|melléklet\b)|\d{4}\.\s+évi\b", re.IGNORECASE,
 )
@@ -376,6 +380,12 @@ def parse_tail(text: str, index: int) -> tuple[list[str], list[str], list[str], 
     if match:
         beks = expand_bekezdes(match.group("body"))
         index = match.end()
+    dotted = DOTTED_PONT_RE.match(text, index)
+    if dotted:
+        subpoint = DOTTED_SUBPOINT_RE.match(text, dotted.end())
+        if subpoint:
+            return beks, [dotted[1]], [subpoint[1].lower()], [], subpoint.end()
+        return beks, [dotted[1]], [], [], dotted.end()
     match = NUM_PONT_SEQUENCE_RE.match(text, index) or NUM_PONT_RE.match(text, index)
     if match:
         for first, last in NUM_PONT_ITEM_RE.findall(match.group("body")):
@@ -691,6 +701,31 @@ def _treaty_intro(text: str) -> bool:
     return bool(TREATY_INTRO_RE.search(text) or QUOTED_RE.search(text))
 
 
+def dotted_run_end(lines: list[str], start: int, body: list[str]) -> int:
+    """Keep Markdown rows n.1, n.2, ... only between points n and n+1."""
+    previous = next((line.strip() for line in reversed(body) if line.strip()), "")
+    parent = NUM_LINE_RE.match(previous)
+    if not parent or NUMBERED_HEADING_OR_YEAR_RE.match(previous):
+        return start
+    expected = 1
+    for index in range(start, len(lines)):
+        text = lines[index].strip()
+        if not text:
+            continue
+        heading = HEADING_RE.match(text)
+        if not heading:
+            sibling = NUM_LINE_RE.match(text)
+            if (expected > 2 and sibling and int(sibling[1]) == int(parent[1]) + 1
+                    and not SEC_LINE_RE.match(text) and not NUMBERED_HEADING_OR_YEAR_RE.match(text)):
+                return index
+            break
+        row = DOTTED_LINE_RE.match(heading["body"])
+        if not row or row[1] != parent[1] or row[2] != str(expected):
+            break
+        expected += 1
+    return start
+
+
 def read_units(text: str, zaro: bool) -> list[dict]:
     pending: list[str] = []
     current: dict | None = None
@@ -710,7 +745,9 @@ def read_units(text: str, zaro: bool) -> list[dict]:
             current = None
         bury = False
 
-    for line in normalize(text).splitlines():
+    lines = normalize(text).splitlines()
+    dotted_end = 0
+    for index, line in enumerate(lines):
         stripped = line.strip()
         if annex:
             if not (stripped and (SEC_LINE_RE.match(stripped) or CIKK_LINE_RE.match(stripped))):
@@ -722,6 +759,12 @@ def read_units(text: str, zaro: bool) -> list[dict]:
         if bury and stripped and SEC_LINE_RE.match(stripped):
             bury = False
         heading = HEADING_RE.match(stripped)
+        if heading and current and current["kind"] == "section" and DOTTED_LINE_RE.match(heading["body"]):
+            if index >= dotted_end:
+                dotted_end = dotted_run_end(lines, index, current["lines"])
+            if index < dotted_end:
+                current["lines"].append(heading["body"])
+                continue
         if heading and "§" not in heading.group("body") and not CIKK_LINE_RE.match(stripped):
             close()
             if ANNEX_HEADING_RE.match(heading.group("body").strip()):
@@ -928,6 +971,38 @@ def numbered_point_paragraphs(lines: list[str]) -> set[str]:
     return {label for label, count in paragraphs.items() if count == 1}
 
 
+def decimal_parents(lines: list[str]) -> set[str]:
+    """Accept decimal runs inside one unbroken top-level list of 1, 2, ... ."""
+    number = 0
+    siblings = 0
+    valid = set()
+    for raw in lines:
+        line = raw.strip()
+        if not line:
+            continue
+        if BEK_LINE_RE.match(line) or EMBEDDED_ARTICLE_LINE_RE.fullmatch(line):
+            return set()
+        integer = DEFINITION_POINT_RE.fullmatch(line)
+        if integer:
+            if (integer[1] != str(number + 1) or "§" in line[:8]
+                    or NUMBERED_HEADING_OR_YEAR_RE.match(line)):
+                return set()
+            if siblings >= 2:
+                valid.add(str(number))
+            number += 1
+            siblings = 0
+            continue
+        if re.match(r"^\d+\.\d", line):
+            row = DOTTED_LINE_RE.match(line)
+            if row and number and siblings >= 0 and row[1] == str(number) and row[2] == str(siblings + 1):
+                siblings += 1
+            else:
+                # Leave the whole group alone on a gap, duplicate or deeper hierarchy.
+                siblings = -1
+    # A following integer sibling confirms the end of each run.
+    return valid
+
+
 def body_provs(sec: str, lines: list[str], quoted: bool) -> tuple[list[Prov], str]:
     intro: list[str] = []
     children: list[tuple[str, str, str, list[str]]] = []
@@ -935,6 +1010,11 @@ def body_provs(sec: str, lines: list[str], quoted: bool) -> tuple[list[Prov], st
     bek = ""
     pont = ""
     numbered_parent = sec
+    current_number = ""
+    numeric_point = ""
+    dotted = set()
+    if not quoted and parse_sec_label(sec) is not None and any(DOTTED_LINE_RE.match(s.strip()) for s in lines):
+        dotted = decimal_parents(lines)
     unique_paragraphs = numbered_point_paragraphs(lines) if not quoted and parse_sec_label(sec) is not None else set()
 
     def close_child() -> None:
@@ -954,19 +1034,37 @@ def body_provs(sec: str, lines: list[str], quoted: bool) -> tuple[list[Prov], st
         bek_m = BEK_LINE_RE.match(stripped)
         al_m = ALPONT_LINE_RE.match(stripped)
         pont_m = PONT_LINE_RE.match(stripped)
-        num_m = NUM_LINE_RE.match(stripped) if "§" not in stripped[:8] else None
+        if dotted:
+            num_m = DEFINITION_POINT_RE.fullmatch(stripped)
+        else:
+            num_m = NUM_LINE_RE.match(stripped) if "§" not in stripped[:8] else None
         if bek_m:
             close_child()
+            current_number = ""
             bek = bek_m.group(1)
             pont = ""
             paragraph_key = f"{sec}/({bek})"
             numbered_parent = paragraph_key if bek.lower() in unique_paragraphs else sec
             current = (paragraph_key, "bekezdes", bek, [bek_m.group(2)])
             continue
+        if dotted and current_number:
+            decimal = DOTTED_LINE_RE.match(stripped)
+            if decimal and current_number in dotted and decimal[1] == current_number:
+                close_child()
+                label = f"{current_number}.{decimal[2]}"
+                numeric_point = label
+                pont = ""
+                current = (f"{numbered_parent}/n:{label}", "pont", label, [decimal[3] or ""])
+                continue
+            if re.match(r"^\d+\.\d", stripped):
+                numeric_point = ""
+                pont = ""
         if al_m and pont:
             close_child()
             letter = al_m.group(1).lower()
             parent = f"{sec}/({bek})/{pont}" if bek else f"{sec}/{pont}"
+            if dotted and numeric_point:
+                parent = f"{numbered_parent}/n:{numeric_point}/{pont}"
             key = f"{parent}/{letter}"
             current = (key, "alpont", letter, [al_m.group(2)])
             continue
@@ -974,16 +1072,19 @@ def body_provs(sec: str, lines: list[str], quoted: bool) -> tuple[list[Prov], st
             close_child()
             pont = pont_m.group(1).lower()
             key = f"{sec}/({bek})/{pont}" if bek else f"{sec}/{pont}"
+            if dotted and numeric_point:
+                key = f"{numbered_parent}/n:{numeric_point}/{pont}"
             current = (key, "pont", pont, [pont_m.group(2)])
             continue
         if num_m:
             close_child()
-            # Keep the existing section-level keys for letters after a number.
+            # Only a verified definition list scopes letters under the numbered row.
             bek = ""
             pont = ""
             number = num_m.group(1)
+            current_number = numeric_point = number
             parent = sec if NUMBERED_HEADING_OR_YEAR_RE.match(stripped) else numbered_parent
-            current = (f"{parent}/n:{number}", "pont", number, [num_m.group(2)])
+            current = (f"{parent}/n:{number}", "pont", number, [num_m.group(2) or ""])
             continue
         if current is not None:
             current[3].append(line)
@@ -996,7 +1097,9 @@ def body_provs(sec: str, lines: list[str], quoted: bool) -> tuple[list[Prov], st
         parent = sec
         if kind == "alpont":
             parent = key.rsplit("/", 1)[0]
-        elif kind == "pont" and "/(" in key:
+        elif kind == "pont" and dotted and "." in label:
+            parent = key.split(".", 1)[0]
+        elif kind == "pont" and ("/(" in key or (dotted and "/n:" in key)):
             parent = key.rsplit("/", 1)[0]
         vacant = operative_text(text) == ""
         provs.append(Prov(key=key, kind=kind, parent=parent, vacant=vacant, quoted=quoted, text=text, label=label))

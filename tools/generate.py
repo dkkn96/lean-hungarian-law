@@ -159,6 +159,12 @@ def golden() -> None:
         ),
     ]
     # Synthetic tails on one paragraph. A rejected tail leaves the paragraph citation intact.
+    cases.extend([
+        ("2099-I", "3", None, "12. § 4.7. pontja", ["12/n:4.7"]),
+        ("2099-I", "3", None, "12. § 4.7. pont d) alpontja", ["12/n:4.7/d"]),
+        ("2099-I", "3", None, "12. § 2099.01.01.", ["12"]),
+        ("2099-I", "3", None, "12. § 4.7.9. pont", ["12"]),
+    ])
     point_list_cases = [
         ("2–4., 7. és a 9–10. pontja", [2, 3, 4, 7, 9, 10]),
         ("1 vagy az 5–7. pontja", [1, 5, 6, 7]),
@@ -542,13 +548,53 @@ def golden() -> None:
         if got != expected:
             failed += 1
             print("FAIL local short name", declaration, citation, got, expected)
+    # Synthetic decimal definition rows can be typeset as Markdown headings.
+    dotted_cases = [
+        ("5. §\n1. Első\n## 1.1. Rész\n## 1.2. Másik\n2. Második",
+         ["5/n:1", "5/n:1.1", "5/n:1.2", "5/n:2"]),
+        ("5. §\n1. Első\n## 1.1. A 6. §\n## 1.2. B\n2. Második\n3. Lista\na) A\nb) B\n4. Új\na) C\nb) D",
+         ["5/n:1", "5/n:1.1", "5/n:1.2", "5/n:2", "5/n:3", "5/n:3/a", "5/n:3/b", "5/n:4", "5/n:4/a", "5/n:4/b"]),
+        ("5. §\n1. Első\n## 2.1. Másik\n2. Második", ["5/n:1"]),
+        ("5. §\n1. Első\n## 1.2. Másik\n2. Második", ["5/n:1"]),
+        ("5. §\n1. Első\n## 1.1. A\n## 1.2. B\n3. Harmadik", ["5/n:1"]),
+        ("5. §\n1. Első\n## 1.1. A\n## 1.2. B\n6. § Másik", ["5/n:1"]),
+        ("5. §\n1. Első\n## Melléklet\n## 1.1. A\n## 1.2. B\n2. Második", ["5/n:1"]),
+        ("## 1.1. Cím\n## 1.2. Cím\n5. § Első", []),
+    ]
+    dotted_cases.extend([
+        ("5. § Lista\n1. A\n1.1. B\n1.2. C\na) D\nb) E\n2. F",
+         ["5/n:1", "5/n:1.1", "5/n:1.2", "5/n:1.2/a", "5/n:1.2/b", "5/n:2"]),
+        ("5. § Lista\n1. A\n1.1. B\n1.2. C\n2.\n3. D",
+         ["5/n:1", "5/n:1.1", "5/n:1.2", "5/n:2", "5/n:3"]),
+        ("5. § Lista\n1. A\n1.1. B\n1.2. C\n1.2. D\n2. E", ["5/n:1", "5/n:2"]),
+        ("5. § Lista\n1. A\n1.1. B\n1.3. C\n2. E", ["5/n:1", "5/n:2"]),
+        ("5. § Lista\n1. A\n1.1. B\n1.2. C\n1.2.1. D\n2. E", ["5/n:1", "5/n:2"]),
+        ("5. § Lista\n1. A\n1.1. B\n1.2. C\n2. E\n1. F", ["5/n:1", "5/n:2"]),
+        ("5. § Lista\n1. A\n1.1. B\n1.2. C\n3. E", ["5/n:1", "5/n:3"]),
+        ("5. § Lista\n1. A\n1.1. B\n1.2. C", ["5/n:1"]),
+        ("5. § Lista\nI. cikk\n1. A\n1.1. B\n1.2. C\n2. D", []),
+    ])
+    for source, expected in dotted_cases:
+        items = build_provisions(read_units(source, False), "2099-I", False)
+        got = [p.key for p in items if p.key.startswith("5/")]
+        if got != expected:
+            failed += 1
+            print("FAIL dotted definition rows", source, got, expected)
+    tree = build_provisions(read_units("5. § Lista\n1. A\n1.1. B\n1.2. C\na) D\naa) F\n2.\n3. E", False),
+                            "2099-I", False)
+    by_key = {p.key: p for p in tree}
+    if not (by_key["5/n:1.2"].parent == "5/n:1" and by_key["5/n:1.2/a"].parent == "5/n:1.2"
+            and by_key["5/n:1.2/a/aa"].parent == "5/n:1.2/a" and by_key["5/n:2"].vacant):
+        failed += 1
+        print("FAIL decimal hierarchy or vacant point")
     if failed:
         raise SystemExit(f"{failed} golden cases failed")
     print(
         f"golden ok ({len(cases)} citation cases, {len(resolution_cases)} resolution cases, "
         f"{len(numbering_cases)} numbering cases, {len(chapter_cases)} chapter cases, "
         f"{len(heading_cases)} heading cases, {len(decree_cases) + len(lists) + len(stops)} decree cases, "
-        f"{len(avt_cases) + 1} Avt cases, {len(local_cases)} local short name cases)"
+        f"{len(avt_cases) + 1} Avt cases, {len(local_cases)} local short name cases, "
+        f"{len(dotted_cases) + 1} dotted list cases)"
     )
 
 
