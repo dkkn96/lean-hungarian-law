@@ -1,4 +1,6 @@
 import HuLaw.Index
+import HuLaw.Faults
+import HuLaw.Sites
 import HuLaw.Keys.K2018_LXIV
 import HuLaw.Keys.K2018_LXV
 import HuLaw.Keys.K2018_LXVI
@@ -119,6 +121,8 @@ import HuLaw.Keys.K2019_III
 import HuLaw.Keys.K2019_IV
 import HuLaw.Keys.K2019_V
 import HuLaw.Keys.K2019_VI
+import HuLaw.Keys.K2018_LXX
+import HuLaw.Keys.K2018_C
 
 set_option maxRecDepth 8192
 set_option maxHeartbeats 0
@@ -3511,7 +3515,7 @@ def refs_a_2018_CXXI_c0 : Array Ref :=
 #[
   { site := "105", targetAct := "2012-CXX", target := "28/(2)", actPos := 1147, provPos := 324 },
   { site := "152", targetAct := "2018-CXXI", target := "7", actPos := 1589, provPos := 8 },
-  { site := "153", targetAct := "2018-LVII", target := "alcim:6/A", actPos := 1554, provPos := 112 },
+  { site := "153", targetAct := "2018-LVII", target := "alcim:6/A A Kormány pénzügyi kötelezettségvállalása", actPos := 1554, provPos := 89 },
   { site := "153", targetAct := "2018-LVII", target := "act", actPos := 1554, provPos := 0 },
   { site := "10/A", targetAct := "2018-CXXI", target := "2/(4)", actPos := 1589, provPos := 226 },
   { site := "154/(1)", targetAct := "2018-CXXI", target := "154/(2)", actPos := 1589, provPos := 214 },
@@ -3768,7 +3772,6 @@ def refs_a_2018_CXXI : Array Ref :=
 
 def faults_a_2018_CXXI_c0 : Array Ref :=
 #[
-  { site := "153", targetAct := "2018-LVII", target := "alcim:6/A", actPos := 1554, provPos := 112 },
   { site := "10/A", targetAct := "2018-CXXI", target := "2/(4)", actPos := 1589, provPos := 226 },
   { site := "155/(1)", targetAct := "2018-CXXI", target := "46/(6)", actPos := 1589, provPos := 226 },
   { site := "155/(2)", targetAct := "2018-CXXI", target := "46/(6)", actPos := 1589, provPos := 226 },
@@ -6934,6 +6937,96 @@ theorem S039_actPositions :
       refs_a_2019_VI,
 ].all
       (fun rs => rs.all (actPositionOk HuLaw.Index.actKeys)) = true := by
+  native_decide
+
+theorem S039_faultReasons :
+    #[
+      faults_a_2018_LXIV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2018_LXIV),
+      faults_a_2018_LXV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2018_LXV),
+      faults_a_2018_LXVI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2018_LXVI),
+      faults_a_2018_LXX.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2018_LXX),
+      faults_a_2018_LXXI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2018_LXXI),
+      faults_a_2018_LXXII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2018_LXXII),
+      faults_a_2018_LXXIII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2018_LXXIII),
+      faults_a_2018_LXXIV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2018_LXXIV),
+      faults_a_2018_LXXV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2018_LXXV),
+      faults_a_2018_LXXX.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2018_LXXX),
+      faults_a_2018_LXXXI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2018_LXXXI),
+      faults_a_2018_LXXXII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2018_LXXXII),
+      faults_a_2018_LXXXVI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2018_LXXXVI),
+      faults_a_2018_LXXXVII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2018_LXXXVII),
+      faults_a_2018_LXXXVIII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2018_LXXXVIII),
+      faults_a_2018_LXXXIX.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2018_LXXXIX),
+      faults_a_2018_C.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2018_C),
+      faults_a_2018_CI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2018_CI),
+      faults_a_2018_CII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2018_CII),
+      faults_a_2018_CIII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2018_CIII),
+      faults_a_2018_CV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2018_CV),
+      faults_a_2018_CVI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2018_CVI),
+      faults_a_2018_CVIII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2018_CVIII),
+      faults_a_2018_CIX.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2018_CIX),
+      faults_a_2018_CX.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2018_CX),
+      faults_a_2018_CXII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2018_CXII),
+      faults_a_2018_CXIV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2018_CXIV),
+      faults_a_2018_CXV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2018_CXV),
+      faults_a_2018_CXVIII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2018_CXVIII),
+      faults_a_2018_CXXI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2018_CXXI),
+      faults_a_2018_CXXV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2018_CXXV),
+      faults_a_2018_CXXVIII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2018_CXXVIII),
+      faults_a_2018_CXXXIII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2018_CXXXIII),
+      faults_a_2018_CXXXV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2018_CXXXV),
+      faults_a_2018_CXXXIX.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2018_CXXXIX),
+      faults_a_2019_I.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2019_I),
+      faults_a_2019_III.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2019_III),
+      faults_a_2019_IV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2019_IV),
+      faults_a_2019_V.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2019_V),
+      faults_a_2019_VI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2019_VI),
+].all id = true := by
+  native_decide
+
+theorem S039_sourceSites :
+    #[
+      sitesOk HuLaw.Keys.p_2018_LXIV 33 refs_a_2018_LXIV,
+      sitesOk HuLaw.Keys.p_2018_LXV 17 refs_a_2018_LXV,
+      sitesOk HuLaw.Keys.p_2018_LXVI 16 refs_a_2018_LXVI,
+      sitesOk HuLaw.Keys.p_2018_LXX 13 refs_a_2018_LXX,
+      sitesOk HuLaw.Keys.p_2018_LXXI 10 refs_a_2018_LXXI,
+      sitesOk HuLaw.Keys.p_2018_LXXII 14 refs_a_2018_LXXII,
+      sitesOk HuLaw.Keys.p_2018_LXXIII 26 refs_a_2018_LXXIII,
+      sitesOk HuLaw.Keys.p_2018_LXXIV 102 refs_a_2018_LXXIV,
+      sitesOk HuLaw.Keys.p_2018_LXXV 60 refs_a_2018_LXXV,
+      sitesOk HuLaw.Keys.p_2018_LXXX 55 refs_a_2018_LXXX,
+      sitesOk HuLaw.Keys.p_2018_LXXXI 22 refs_a_2018_LXXXI,
+      sitesOk HuLaw.Keys.p_2018_LXXXII 438 refs_a_2018_LXXXII,
+      sitesOk HuLaw.Keys.p_2018_LXXXVI 162 refs_a_2018_LXXXVI,
+      sitesOk HuLaw.Keys.p_2018_LXXXVII 50 refs_a_2018_LXXXVII,
+      sitesOk HuLaw.Keys.p_2018_LXXXVIII 26 refs_a_2018_LXXXVIII,
+      sitesOk HuLaw.Keys.p_2018_LXXXIX 379 refs_a_2018_LXXXIX,
+      sitesOk HuLaw.Keys.p_2018_C 7 refs_a_2018_C,
+      sitesOk HuLaw.Keys.p_2018_CI 74 refs_a_2018_CI,
+      sitesOk HuLaw.Keys.p_2018_CII 14 refs_a_2018_CII,
+      sitesOk HuLaw.Keys.p_2018_CIII 200 refs_a_2018_CIII,
+      sitesOk HuLaw.Keys.p_2018_CV 7 refs_a_2018_CV,
+      sitesOk HuLaw.Keys.p_2018_CVI 13 refs_a_2018_CVI,
+      sitesOk HuLaw.Keys.p_2018_CVIII 49 refs_a_2018_CVIII,
+      sitesOk HuLaw.Keys.p_2018_CIX 14 refs_a_2018_CIX,
+      sitesOk HuLaw.Keys.p_2018_CX 176 refs_a_2018_CX,
+      sitesOk HuLaw.Keys.p_2018_CXII 58 refs_a_2018_CXII,
+      sitesOk HuLaw.Keys.p_2018_CXIV 1046 refs_a_2018_CXIV,
+      sitesOk HuLaw.Keys.p_2018_CXV 107 refs_a_2018_CXV,
+      sitesOk HuLaw.Keys.p_2018_CXVIII 51 refs_a_2018_CXVIII,
+      sitesOk HuLaw.Keys.p_2018_CXXI 226 refs_a_2018_CXXI,
+      sitesOk HuLaw.Keys.p_2018_CXXV 3258 refs_a_2018_CXXV,
+      sitesOk HuLaw.Keys.p_2018_CXXVIII 70 refs_a_2018_CXXVIII,
+      sitesOk HuLaw.Keys.p_2018_CXXXIII 107 refs_a_2018_CXXXIII,
+      sitesOk HuLaw.Keys.p_2018_CXXXV 60 refs_a_2018_CXXXV,
+      sitesOk HuLaw.Keys.p_2018_CXXXIX 945 refs_a_2018_CXXXIX,
+      sitesOk HuLaw.Keys.p_2019_I 75 refs_a_2019_I,
+      sitesOk HuLaw.Keys.p_2019_III 55 refs_a_2019_III,
+      sitesOk HuLaw.Keys.p_2019_IV 9 refs_a_2019_IV,
+      sitesOk HuLaw.Keys.p_2019_V 22 refs_a_2019_V,
+      sitesOk HuLaw.Keys.p_2019_VI 32 refs_a_2019_VI,
+].all id = true := by
   native_decide
 
 end HuLaw.Gen

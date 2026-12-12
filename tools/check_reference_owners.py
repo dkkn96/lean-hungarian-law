@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Verify citation ownership and list structure on the pinned snapshot."""
 from collections import Counter
+import re
 import subprocess
 
 from generate import SNAPSHOT_DIR, SNAPSHOT_SHA
@@ -49,9 +50,14 @@ def main():
     def destinations(host, site, section=None):
         rows = Counter()
         for ref in acts[host].refs:
-            if ref.site == site and (section is None or ref.target.split("/", 1)[0] == section):
-                status, key = classify_ref(ref, acts, {})
-                rows[ref.target_act, key, status] += 1
+            if ref.site != site:
+                continue
+            if section is not None:
+                anchor = re.match(r"(?:\d+:)?\d+(?:/[A-Z])?(?=/|$)", ref.target)
+                if not anchor or anchor[0] != section:
+                    continue
+            status, key = classify_ref(ref, acts, {})
+            rows[ref.target_act, key, status] += 1
         return rows
 
     historical = Counter((avt_owner, f"29/(1)/{letter}", "miss_prov") for letter in "ijklmnop")
@@ -108,6 +114,45 @@ def main():
     absent = Counter({("2003-CXXVI", "16", "miss_act"): 3, ("2003-CXXVI", "16/(12)", "miss_act"): 1})
     require(destinations("2007-CLXXXI", "19/(5)", "16") == absent, "Vtv. outside the corpus")
     print("Vtv.: four locally declared Acts, including an absent one, with a separate Nvtv. control")
+
+    require(destinations("1988-I", "20/A", "20") == Counter({("1988-I", "20/(11)/a/ab", "hit"): 1}),
+            "explicit letter parent and subpoint")
+    require(destinations("1988-I", "20/A", "20/A") == Counter({("1988-I", "20/A/b", "miss_prov"): 1}),
+            "separate source-relative target under section 20/A")
+    nested = destinations("1996-LXXXI", "24/A/(20a)")
+    for path in ("b/bd", "b/bg", "c/cb", "c/cf", "d/dc", "d/dg"):
+        require(nested["1996-LXXXI", f"22/C/(1)/{path}", "hit"] == 1, f"joined subgroup {path}")
+    print("Explicit subpoints: letter parents and subsequent groups stay under the cited section")
+
+    # Check every explicit occurrence, including 23 that previously happened
+    # to resolve in the host. A neighbouring list names a different code.
+    selections = ("2011-LXVI", "21/A/(1)/a")
+    explicit = Counter()
+    other = Counter()
+    for ref in acts[selections[0]].refs:
+        if ref.site == selections[1]:
+            (explicit if "§" in ref.raw else other)[ref.target_act] += 1
+    require(explicit == Counter({"2011-CXCIX": 202}), "Kttv. selection")
+    require(other == Counter({"2011-LXVI": 22}), "unqualified references in the selection point")
+    require(all(status in {"hit", "hit_vacant"} for owner, key, status in destinations(*selections)
+                if owner == "2011-CXCIX"), "Kttv. selection keys")
+    neighbours = destinations("2011-LXVI", "21/A/(1)/b")
+    require(sum(neighbours.values()) == 6 and all(owner == "2012-I" for owner, _, _ in neighbours),
+            "Mt. selection in point b")
+    print("Selection lists: 202 explicit Kttv. targets, 22 unqualified references and six Mt. targets")
+
+    repeated = destinations("2012-XXXVI", "124/B/(8)")
+    totals = Counter()
+    for (owner, key, status), count in repeated.items():
+        totals[owner] += count
+    require(totals == Counter({"2011-CXCIX": 42, "2012-XXXVI": 2}), "abbreviated list scope")
+    require(destinations("1995-LXXIII", "29/(2)", "32")["1992-LXXXIV", "32/(1)", "miss_prov"] == 1,
+            "historical provision absent under the qualified Act")
+    heading = destinations("2011-CXII", "52/(1b)")
+    require(sum(n for (owner, key, status), n in heading.items()
+                if owner == "2011-CXII" and "/alcim:24/B " in key and status == "hit") == 1,
+            "slash in a heading number")
+    print("Abbreviated lists and heading labels: historical miss retained, heading 24/B resolved")
 
 
 if __name__ == "__main__":

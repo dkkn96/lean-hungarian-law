@@ -1,4 +1,6 @@
 import HuLaw.Index
+import HuLaw.Faults
+import HuLaw.Sites
 import HuLaw.Keys.K2021_XLV
 import HuLaw.Keys.K2021_XLVI
 import HuLaw.Keys.K2021_XLVII
@@ -5489,6 +5491,96 @@ theorem S044_actPositions :
       refs_a_2021_CXXX,
 ].all
       (fun rs => rs.all (actPositionOk HuLaw.Index.actKeys)) = true := by
+  native_decide
+
+theorem S044_faultReasons :
+    #[
+      faults_a_2021_XLV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2021_XLV),
+      faults_a_2021_XLVI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2021_XLVI),
+      faults_a_2021_XLVII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2021_XLVII),
+      faults_a_2021_XLIX.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2021_XLIX),
+      faults_a_2021_LX.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2021_LX),
+      faults_a_2021_LXI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2021_LXI),
+      faults_a_2021_LXII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2021_LXII),
+      faults_a_2021_LXIV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2021_LXIV),
+      faults_a_2021_LXVI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2021_LXVI),
+      faults_a_2021_LXVII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2021_LXVII),
+      faults_a_2021_LXIX.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2021_LXIX),
+      faults_a_2021_LXXI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2021_LXXI),
+      faults_a_2021_LXXII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2021_LXXII),
+      faults_a_2021_LXXIII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2021_LXXIII),
+      faults_a_2021_LXXX.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2021_LXXX),
+      faults_a_2021_LXXXIV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2021_LXXXIV),
+      faults_a_2021_LXXXVI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2021_LXXXVI),
+      faults_a_2021_LXXXIX.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2021_LXXXIX),
+      faults_a_2021_XCII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2021_XCII),
+      faults_a_2021_XCIII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2021_XCIII),
+      faults_a_2021_XCIV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2021_XCIV),
+      faults_a_2021_XCV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2021_XCV),
+      faults_a_2021_XCIX.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2021_XCIX),
+      faults_a_2021_C.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2021_C),
+      faults_a_2021_CI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2021_CI),
+      faults_a_2021_CIII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2021_CIII),
+      faults_a_2021_CV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2021_CV),
+      faults_a_2021_CVI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2021_CVI),
+      faults_a_2021_CVII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2021_CVII),
+      faults_a_2021_CVIII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2021_CVIII),
+      faults_a_2021_CIX.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2021_CIX),
+      faults_a_2021_CX.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2021_CX),
+      faults_a_2021_CXI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2021_CXI),
+      faults_a_2021_CXV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2021_CXV),
+      faults_a_2021_CXX.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2021_CXX),
+      faults_a_2021_CXXIV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2021_CXXIV),
+      faults_a_2021_CXXV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2021_CXXV),
+      faults_a_2021_CXXVI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2021_CXXVI),
+      faults_a_2021_CXXVII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2021_CXXVII),
+      faults_a_2021_CXXX.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2021_CXXX),
+].all id = true := by
+  native_decide
+
+theorem S044_sourceSites :
+    #[
+      sitesOk HuLaw.Keys.p_2021_XLV 15 refs_a_2021_XLV,
+      sitesOk HuLaw.Keys.p_2021_XLVI 13 refs_a_2021_XLVI,
+      sitesOk HuLaw.Keys.p_2021_XLVII 13 refs_a_2021_XLVII,
+      sitesOk HuLaw.Keys.p_2021_XLIX 23 refs_a_2021_XLIX,
+      sitesOk HuLaw.Keys.p_2021_LX 172 refs_a_2021_LX,
+      sitesOk HuLaw.Keys.p_2021_LXI 20 refs_a_2021_LXI,
+      sitesOk HuLaw.Keys.p_2021_LXII 145 refs_a_2021_LXII,
+      sitesOk HuLaw.Keys.p_2021_LXIV 715 refs_a_2021_LXIV,
+      sitesOk HuLaw.Keys.p_2021_LXVI 13 refs_a_2021_LXVI,
+      sitesOk HuLaw.Keys.p_2021_LXVII 10 refs_a_2021_LXVII,
+      sitesOk HuLaw.Keys.p_2021_LXIX 330 refs_a_2021_LXIX,
+      sitesOk HuLaw.Keys.p_2021_LXXI 14 refs_a_2021_LXXI,
+      sitesOk HuLaw.Keys.p_2021_LXXII 13 refs_a_2021_LXXII,
+      sitesOk HuLaw.Keys.p_2021_LXXIII 13 refs_a_2021_LXXIII,
+      sitesOk HuLaw.Keys.p_2021_LXXX 46 refs_a_2021_LXXX,
+      sitesOk HuLaw.Keys.p_2021_LXXXIV 85 refs_a_2021_LXXXIV,
+      sitesOk HuLaw.Keys.p_2021_LXXXVI 54 refs_a_2021_LXXXVI,
+      sitesOk HuLaw.Keys.p_2021_LXXXIX 103 refs_a_2021_LXXXIX,
+      sitesOk HuLaw.Keys.p_2021_XCII 1080 refs_a_2021_XCII,
+      sitesOk HuLaw.Keys.p_2021_XCIII 1099 refs_a_2021_XCIII,
+      sitesOk HuLaw.Keys.p_2021_XCIV 130 refs_a_2021_XCIV,
+      sitesOk HuLaw.Keys.p_2021_XCV 64 refs_a_2021_XCV,
+      sitesOk HuLaw.Keys.p_2021_XCIX 983 refs_a_2021_XCIX,
+      sitesOk HuLaw.Keys.p_2021_C 771 refs_a_2021_C,
+      sitesOk HuLaw.Keys.p_2021_CI 531 refs_a_2021_CI,
+      sitesOk HuLaw.Keys.p_2021_CIII 51 refs_a_2021_CIII,
+      sitesOk HuLaw.Keys.p_2021_CV 13 refs_a_2021_CV,
+      sitesOk HuLaw.Keys.p_2021_CVI 13 refs_a_2021_CVI,
+      sitesOk HuLaw.Keys.p_2021_CVII 13 refs_a_2021_CVII,
+      sitesOk HuLaw.Keys.p_2021_CVIII 13 refs_a_2021_CVIII,
+      sitesOk HuLaw.Keys.p_2021_CIX 11 refs_a_2021_CIX,
+      sitesOk HuLaw.Keys.p_2021_CX 10 refs_a_2021_CX,
+      sitesOk HuLaw.Keys.p_2021_CXI 41 refs_a_2021_CXI,
+      sitesOk HuLaw.Keys.p_2021_CXV 8 refs_a_2021_CXV,
+      sitesOk HuLaw.Keys.p_2021_CXX 196 refs_a_2021_CXX,
+      sitesOk HuLaw.Keys.p_2021_CXXIV 424 refs_a_2021_CXXIV,
+      sitesOk HuLaw.Keys.p_2021_CXXV 18 refs_a_2021_CXXV,
+      sitesOk HuLaw.Keys.p_2021_CXXVI 10 refs_a_2021_CXXVI,
+      sitesOk HuLaw.Keys.p_2021_CXXVII 27 refs_a_2021_CXXVII,
+      sitesOk HuLaw.Keys.p_2021_CXXX 344 refs_a_2021_CXXX,
+].all id = true := by
   native_decide
 
 end HuLaw.Gen

@@ -96,6 +96,52 @@ Act 2017-CLII, § 23(4) contains two separate lists of sections under Acts 1978-
 
 A citation such as the two disjoint lists in 2005-CXXXV, § 15 can identify the section and the point letters without naming a paragraph. The resolver can recover the omitted paragraph only if the cited section has a single paragraph with lettered points, no competing top-level letters, and all cited letters occur in that paragraph. Both lists now reach § 83(1) of 2012-II. This structural inference affects 237 references at 77 sites, including four references to vacant points. Bare letters and incomplete lists are excluded. Review the intended historical edition and scope of the citation separately.
 
+## Scope of local names and lists
+
+The citation `Vtv. 36. § (1)` at § 2 of Act 2017-LXXIV refers to 2007-CVI.
+Nvtv. in the same provision still refers to 2011-CXCVI. Vtv. has multiple
+expansions in the snapshot. The fallback uses a numbered definition in the
+same Act only after the declaration. Collective, title-only and conflicting
+definitions block it. A known longer name or temporal modifier prevents the
+parser from treating a qualified name as a plain one. An inline quotation in
+an amending provision can still have a narrower scope than the surrounding
+Act. Two cases for review are 1996-CXXIV § 79(2) and 2004-C § 28(6).
+
+At 2011-LXVI § 21/A(1)(a), an explicit selection of sections names Kttv.
+The host defines it at § 18(4) as 2011-CXCIX. The 202 references with a
+section sign include 23 where the old host lookup found a coincidental
+match. The rule leaves 22 unqualified references alone. Point (b) selects
+provisions of Mt. instead. The rule checks a single point with an explicit
+introductory formula and rejects intervening instrument names, sentence
+boundaries and unnumbered section signs. It does not interpret exceptions
+within that point.
+
+A separate rule follows a comma-delimited list immediately after an Act
+abbreviation, including a range or a group of joined sections. A bare
+conjunction after the first section leaves the previous short-name policy
+in place. A locally defined name could plausibly continue across that
+conjunction or apply only to the first citation. The synthetic cases keep
+that distinction visible. At 1995-LXXIII § 29(2), some correctly attributed
+references still have no paragraph in the later edition of 1992-LXXXIV.
+
+At § 20/A of Act 1988-I, the cited `20/(11)/a/ab` includes the parent
+point and the explicit child. The separate `20/A/b` remains missing.
+The parser takes an explicit child list only under one paragraph and one
+letter, with every label matching that parent's initial.
+
+## Heading lookup with slashes
+
+Act 2011-CXII, site `52/(1b)`, cites `24/B. alcím`. The unique heading already
+has the label `alcim:24/B` under Chapter IV. Splitting its path at the last
+slash discarded the number and returned only the suffix and title. A slash
+in a short title could also hide an ordinary label.
+
+The lookup now removes the heading's recorded parent path and compares the
+remaining label. Distinct parents can still have the same child label. Such
+matches stay separate so the resolver can report ambiguity. On the pinned
+snapshot, 40 references from 38 sites now resolve to 27 distinct headings.
+The provision keys and the number of references are unchanged.
+
 ## Read by hand, and what they were
 
 The samples below were read in the snapshot. Two of them were also read on the NJT page named. They are not counted as defects in the Acts.

@@ -1,4 +1,6 @@
 import HuLaw.Index
+import HuLaw.Faults
+import HuLaw.Sites
 import HuLaw.Keys.K2014_XXXVIII
 import HuLaw.Keys.K2013_CCXXXVII
 import HuLaw.Keys.K2013_CXXXIX
@@ -105,6 +107,10 @@ import HuLaw.Keys.K2015_XXII
 import HuLaw.Keys.K2015_XXIII
 import HuLaw.Keys.K2015_XXIV
 import HuLaw.Keys.K2015_XXV
+import HuLaw.Keys.K2014_XLVII
+import HuLaw.Keys.K2014_XLVIII
+import HuLaw.Keys.K2014_LXX
+import HuLaw.Keys.K2014_CIII
 
 set_option maxRecDepth 8192
 set_option maxHeartbeats 0
@@ -1457,7 +1463,7 @@ def refs_a_2014_LXXVI_c0 : Array Ref :=
   { site := "19/e", targetAct := "2014-LXXVI", target := "33/(1)", actPos := 1302, provPos := 369 },
   { site := "21/(1)/a", targetAct := "2014-LXXVI", target := "part:A KUTATÁSI KIVÁLÓSÁGI TANÁCS/fejezet:V/alcim:11 Az NKFI Alap Kutatási Alaprészének terhére nyújtott támogatások", actPos := 1302, provPos := 270 },
   { site := "21/(1)/b", targetAct := "2014-LXXVI", target := "part:A KUTATÁSI KIVÁLÓSÁGI TANÁCS/fejezet:V/alcim:12 Az NKFI Alap Innovációs Alaprészének terhére nyújtott támogatások", actPos := 1302, provPos := 304 },
-  { site := "21/(1)/c", targetAct := "2014-LXXVI", target := "alcim:12/A", actPos := 1302, provPos := 530 },
+  { site := "21/(1)/c", targetAct := "2014-LXXVI", target := "part:A KUTATÁSI KIVÁLÓSÁGI TANÁCS/fejezet:V/alcim:12/A Az NKFI Alap Missziók Alaprészének terhére nyújtott támogatások", actPos := 1302, provPos := 326 },
   { site := "22/C", targetAct := "2014-LXXVI", target := "25/(3)", actPos := 1302, provPos := 290 },
   { site := "22/C", targetAct := "2014-LXXVI", target := "29/(3)", actPos := 1302, provPos := 323 },
   { site := "22/C", targetAct := "2014-LXXVI", target := "29/B/(4)", actPos := 1302, provPos := 354 },
@@ -1654,7 +1660,6 @@ def faults_a_2014_LXXVI_c0 : Array Ref :=
   { site := "3/n:2", targetAct := "2014-LXXVI", target := "3/(1)/c", actPos := 1302, provPos := 530 },
   { site := "3/n:2", targetAct := "2014-LXXVI", target := "3/(1)/d", actPos := 1302, provPos := 530 },
   { site := "16/(14)", targetAct := "2014-LXXVI", target := "3/(10)/n:2", actPos := 1302, provPos := 530 },
-  { site := "21/(1)/c", targetAct := "2014-LXXVI", target := "alcim:12/A", actPos := 1302, provPos := 530 },
   { site := "22/E/c", targetAct := "2014-LXXVI", target := "22/b", actPos := 1302, provPos := 530 },
   { site := "46/(4)", targetAct := "2014-LXXVI", target := "3/(1)/c", actPos := 1302, provPos := 530 },
   { site := "47/(1)", targetAct := "2014-LXXVI", target := "3/(1)/b", actPos := 1302, provPos := 530 },
@@ -5654,6 +5659,96 @@ theorem S032_actPositions :
       refs_a_2015_XXV,
 ].all
       (fun rs => rs.all (actPositionOk HuLaw.Index.actKeys)) = true := by
+  native_decide
+
+theorem S032_faultReasons :
+    #[
+      faults_a_2014_XXXVIII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2014_XXXVIII),
+      faults_a_2014_XL.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2014_XL),
+      faults_a_2014_XLII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2014_XLII),
+      faults_a_2014_XLIV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2014_XLIV),
+      faults_a_2014_XLV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2014_XLV),
+      faults_a_2014_XLVI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2014_XLVI),
+      faults_a_2014_XLVII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2014_XLVII),
+      faults_a_2014_XLVIII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2014_XLVIII),
+      faults_a_2014_XLIX.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2014_XLIX),
+      faults_a_2014_L.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2014_L),
+      faults_a_2014_LI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2014_LI),
+      faults_a_2014_LII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2014_LII),
+      faults_a_2014_LIII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2014_LIII),
+      faults_a_2014_LVI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2014_LVI),
+      faults_a_2014_LVII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2014_LVII),
+      faults_a_2014_LVIII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2014_LVIII),
+      faults_a_2014_LXIII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2014_LXIII),
+      faults_a_2014_LXIV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2014_LXIV),
+      faults_a_2014_LXVIII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2014_LXVIII),
+      faults_a_2014_LXIX.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2014_LXIX),
+      faults_a_2014_LXX.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2014_LXX),
+      faults_a_2014_LXXV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2014_LXXV),
+      faults_a_2014_LXXVI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2014_LXXVI),
+      faults_a_2014_LXXVII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2014_LXXVII),
+      faults_a_2014_LXXX.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2014_LXXX),
+      faults_a_2014_LXXXI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2014_LXXXI),
+      faults_a_2014_LXXXII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2014_LXXXII),
+      faults_a_2014_LXXXIII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2014_LXXXIII),
+      faults_a_2014_LXXXVIII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2014_LXXXVIII),
+      faults_a_2014_CIII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2014_CIII),
+      faults_a_2015_III.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2015_III),
+      faults_a_2015_VII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2015_VII),
+      faults_a_2015_XVIII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2015_XVIII),
+      faults_a_2015_XIX.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2015_XIX),
+      faults_a_2015_XX.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2015_XX),
+      faults_a_2015_XXI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2015_XXI),
+      faults_a_2015_XXII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2015_XXII),
+      faults_a_2015_XXIII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2015_XXIII),
+      faults_a_2015_XXIV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2015_XXIV),
+      faults_a_2015_XXV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2015_XXV),
+].all id = true := by
+  native_decide
+
+theorem S032_sourceSites :
+    #[
+      sitesOk HuLaw.Keys.p_2014_XXXVIII 159 refs_a_2014_XXXVIII,
+      sitesOk HuLaw.Keys.p_2014_XL 365 refs_a_2014_XL,
+      sitesOk HuLaw.Keys.p_2014_XLII 69 refs_a_2014_XLII,
+      sitesOk HuLaw.Keys.p_2014_XLIV 47 refs_a_2014_XLIV,
+      sitesOk HuLaw.Keys.p_2014_XLV 18 refs_a_2014_XLV,
+      sitesOk HuLaw.Keys.p_2014_XLVI 28 refs_a_2014_XLVI,
+      sitesOk HuLaw.Keys.p_2014_XLVII 9 refs_a_2014_XLVII,
+      sitesOk HuLaw.Keys.p_2014_XLVIII 13 refs_a_2014_XLVIII,
+      sitesOk HuLaw.Keys.p_2014_XLIX 38 refs_a_2014_XLIX,
+      sitesOk HuLaw.Keys.p_2014_L 39 refs_a_2014_L,
+      sitesOk HuLaw.Keys.p_2014_LI 20 refs_a_2014_LI,
+      sitesOk HuLaw.Keys.p_2014_LII 54 refs_a_2014_LII,
+      sitesOk HuLaw.Keys.p_2014_LIII 28 refs_a_2014_LIII,
+      sitesOk HuLaw.Keys.p_2014_LVI 24 refs_a_2014_LVI,
+      sitesOk HuLaw.Keys.p_2014_LVII 83 refs_a_2014_LVII,
+      sitesOk HuLaw.Keys.p_2014_LVIII 33 refs_a_2014_LVIII,
+      sitesOk HuLaw.Keys.p_2014_LXIII 43 refs_a_2014_LXIII,
+      sitesOk HuLaw.Keys.p_2014_LXIV 25 refs_a_2014_LXIV,
+      sitesOk HuLaw.Keys.p_2014_LXVIII 32 refs_a_2014_LXVIII,
+      sitesOk HuLaw.Keys.p_2014_LXIX 14 refs_a_2014_LXIX,
+      sitesOk HuLaw.Keys.p_2014_LXX 34 refs_a_2014_LXX,
+      sitesOk HuLaw.Keys.p_2014_LXXV 124 refs_a_2014_LXXV,
+      sitesOk HuLaw.Keys.p_2014_LXXVI 530 refs_a_2014_LXXVI,
+      sitesOk HuLaw.Keys.p_2014_LXXVII 187 refs_a_2014_LXXVII,
+      sitesOk HuLaw.Keys.p_2014_LXXX 10 refs_a_2014_LXXX,
+      sitesOk HuLaw.Keys.p_2014_LXXXI 10 refs_a_2014_LXXXI,
+      sitesOk HuLaw.Keys.p_2014_LXXXII 10 refs_a_2014_LXXXII,
+      sitesOk HuLaw.Keys.p_2014_LXXXIII 289 refs_a_2014_LXXXIII,
+      sitesOk HuLaw.Keys.p_2014_LXXXVIII 3901 refs_a_2014_LXXXVIII,
+      sitesOk HuLaw.Keys.p_2014_CIII 5 refs_a_2014_CIII,
+      sitesOk HuLaw.Keys.p_2015_III 86 refs_a_2015_III,
+      sitesOk HuLaw.Keys.p_2015_VII 84 refs_a_2015_VII,
+      sitesOk HuLaw.Keys.p_2015_XVIII 9 refs_a_2015_XVIII,
+      sitesOk HuLaw.Keys.p_2015_XIX 32 refs_a_2015_XIX,
+      sitesOk HuLaw.Keys.p_2015_XX 62 refs_a_2015_XX,
+      sitesOk HuLaw.Keys.p_2015_XXI 86 refs_a_2015_XXI,
+      sitesOk HuLaw.Keys.p_2015_XXII 21 refs_a_2015_XXII,
+      sitesOk HuLaw.Keys.p_2015_XXIII 64 refs_a_2015_XXIII,
+      sitesOk HuLaw.Keys.p_2015_XXIV 32 refs_a_2015_XXIV,
+      sitesOk HuLaw.Keys.p_2015_XXV 26 refs_a_2015_XXV,
+].all id = true := by
   native_decide
 
 end HuLaw.Gen

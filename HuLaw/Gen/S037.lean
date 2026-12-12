@@ -1,4 +1,6 @@
 import HuLaw.Index
+import HuLaw.Faults
+import HuLaw.Sites
 import HuLaw.Keys.K2017_CXIII
 import HuLaw.Keys.K2017_CXIV
 import HuLaw.Keys.K2017_CXV
@@ -93,6 +95,15 @@ import HuLaw.Keys.K2018_VIII
 import HuLaw.Keys.K2018_IX
 import HuLaw.Keys.K2018_X
 import HuLaw.Keys.K2018_XII
+import HuLaw.Keys.K2017_CXXIV
+import HuLaw.Keys.K2017_CXL
+import HuLaw.Keys.K2017_CXLIX
+import HuLaw.Keys.K2017_CLXVII
+import HuLaw.Keys.K2017_CLXIX
+import HuLaw.Keys.K2017_CLXXI
+import HuLaw.Keys.K2017_CLXXII
+import HuLaw.Keys.K2018_I
+import HuLaw.Keys.K2018_XI
 
 set_option maxRecDepth 8192
 set_option maxHeartbeats 0
@@ -303,7 +314,7 @@ def refs_a_2017_CXVIII_c1 : Array Ref :=
   { site := "22/K/(5)", targetAct := "2017-CXVIII", target := "22/G/(1)/e", actPos := 1485, provPos := 227 },
   { site := "22/K/(7)", targetAct := "2017-CXVIII", target := "22/K/(6)", actPos := 1485, provPos := 258 },
   { site := "22/L/(1)", targetAct := "2017-CXVIII", target := "22/L", actPos := 1485, provPos := 263 },
-  { site := "22/L/(1)", targetAct := "2017-CXVIII", target := "alcim:7/A", actPos := 1485, provPos := 279 },
+  { site := "22/L/(1)", targetAct := "2017-CXVIII", target := "fejezet:II EGYES BÍRÓSÁGI NEMPERES ELJÁRÁSOK/alcim:7/A A kapcsolattartásra vonatkozó határozat végrehajtása iránti eljárás", actPos := 1485, provPos := 162 },
   { site := "22/L/(1)", targetAct := "2017-CXVIII", target := "22/L/(2)", actPos := 1485, provPos := 265 },
   { site := "22/L/(1)", targetAct := "2017-CXVIII", target := "22/L/(3)", actPos := 1485, provPos := 266 },
   { site := "22/L/(1)", targetAct := "2017-CXVIII", target := "22/L/(4)", actPos := 1485, provPos := 267 },
@@ -321,7 +332,7 @@ def refs_a_2017_CXVIII_c1 : Array Ref :=
   { site := "22/L/(10)", targetAct := "2017-CXVIII", target := "22/L/(3)", actPos := 1485, provPos := 266 },
   { site := "22/L/(10)", targetAct := "2017-CXVIII", target := "22/L/(4)", actPos := 1485, provPos := 267 },
   { site := "22/L/(10)", targetAct := "2017-CXVIII", target := "22/L/(5)", actPos := 1485, provPos := 268 },
-  { site := "25", targetAct := "2017-CXVIII", target := "alcim:7/A", actPos := 1485, provPos := 279 },
+  { site := "25", targetAct := "2017-CXVIII", target := "fejezet:II EGYES BÍRÓSÁGI NEMPERES ELJÁRÁSOK/alcim:7/A A kapcsolattartásra vonatkozó határozat végrehajtása iránti eljárás", actPos := 1485, provPos := 162 },
   { site := "26", targetAct := "2017-CXVIII", target := "22/L", actPos := 1485, provPos := 263 },
 ]
 
@@ -331,8 +342,6 @@ def refs_a_2017_CXVIII : Array Ref :=
 def faults_a_2017_CXVIII_c0 : Array Ref :=
 #[
   { site := "22/F/(1)", targetAct := "2017-CXVIII", target := "22/F/(1)/c", actPos := 1485, provPos := 279 },
-  { site := "22/L/(1)", targetAct := "2017-CXVIII", target := "alcim:7/A", actPos := 1485, provPos := 279 },
-  { site := "25", targetAct := "2017-CXVIII", target := "alcim:7/A", actPos := 1485, provPos := 279 },
 ]
 
 def faults_a_2017_CXVIII : Array Ref :=
@@ -1954,7 +1963,7 @@ def refs_a_2017_CLI_c0 : Array Ref :=
   { site := "51/(2)", targetAct := "2017-CLI", target := "51/(1)", actPos := 1496, provPos := 292 },
   { site := "51/(3)", targetAct := "2017-CLI", target := "51/(1)", actPos := 1496, provPos := 292 },
   { site := "51/(4)", targetAct := "2017-CLI", target := "51/(3)", actPos := 1496, provPos := 294 },
-  { site := "54/(4)", targetAct := "2017-CLI", target := "alcim:34/A", actPos := 1496, provPos := 942 },
+  { site := "54/(4)", targetAct := "2017-CLI", target := "fejezet:IV AZ ADÓIGAZGATÁSI ELJÁRÁS ÁLTALÁNOS SZABÁLYAI/alcim:34/A Elektronikus hírközlő hálózat útján történő meghallgatás", actPos := 1496, provPos := 441 },
   { site := "57/(2)", targetAct := "2017-CLI", target := "60/(1)", actPos := 1496, provPos := 351 },
   { site := "57/(2)", targetAct := "2017-CLI", target := "37", actPos := 1496, provPos := 192 },
   { site := "61/(1)", targetAct := "2017-CLI", target := "45/(1)", actPos := 1496, provPos := 241 },
@@ -2110,7 +2119,6 @@ def refs_a_2017_CLI : Array Ref :=
 def faults_a_2017_CLI_c0 : Array Ref :=
 #[
   { site := "36/(4)/e", targetAct := "2017-CLI", target := "195/A/(1)", actPos := 1496, provPos := 942 },
-  { site := "54/(4)", targetAct := "2017-CLI", target := "alcim:34/A", actPos := 1496, provPos := 942 },
   { site := "87/A/(2)", targetAct := "2017-CLI", target := "87/A/(4a)", actPos := 1496, provPos := 942 },
   { site := "87/A/(3)", targetAct := "2017-CLI", target := "87/A/(4a)", actPos := 1496, provPos := 942 },
   { site := "87/A/(4)", targetAct := "2017-CLI", target := "87/A/(4a)", actPos := 1496, provPos := 942 },
@@ -4739,6 +4747,96 @@ theorem S037_actPositions :
       refs_a_2018_XII,
 ].all
       (fun rs => rs.all (actPositionOk HuLaw.Index.actKeys)) = true := by
+  native_decide
+
+theorem S037_faultReasons :
+    #[
+      faults_a_2017_CXIII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2017_CXIII),
+      faults_a_2017_CXIV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2017_CXIV),
+      faults_a_2017_CXV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2017_CXV),
+      faults_a_2017_CXVI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2017_CXVI),
+      faults_a_2017_CXVII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2017_CXVII),
+      faults_a_2017_CXVIII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2017_CXVIII),
+      faults_a_2017_CXXIV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2017_CXXIV),
+      faults_a_2017_CXXV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2017_CXXV),
+      faults_a_2017_CXXVIII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2017_CXXVIII),
+      faults_a_2017_CXL.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2017_CXL),
+      faults_a_2017_CXLI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2017_CXLI),
+      faults_a_2017_CXLII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2017_CXLII),
+      faults_a_2017_CXLVII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2017_CXLVII),
+      faults_a_2017_CXLVIII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2017_CXLVIII),
+      faults_a_2017_CXLIX.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2017_CXLIX),
+      faults_a_2017_CL.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2017_CL),
+      faults_a_2017_CLI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2017_CLI),
+      faults_a_2017_CLII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2017_CLII),
+      faults_a_2017_CLIII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2017_CLIII),
+      faults_a_2017_CLXVI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2017_CLXVI),
+      faults_a_2017_CLXVII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2017_CLXVII),
+      faults_a_2017_CLXVIII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2017_CLXVIII),
+      faults_a_2017_CLXIX.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2017_CLXIX),
+      faults_a_2017_CLXXI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2017_CLXXI),
+      faults_a_2017_CLXXII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2017_CLXXII),
+      faults_a_2017_CLXXIII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2017_CLXXIII),
+      faults_a_2017_CLXXIV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2017_CLXXIV),
+      faults_a_2017_CLXXVI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2017_CLXXVI),
+      faults_a_2017_CLXXXV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2017_CLXXXV),
+      faults_a_2017_CLXXXVI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2017_CLXXXVI),
+      faults_a_2017_CXCI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2017_CXCI),
+      faults_a_2017_CXCVIII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2017_CXCVIII),
+      faults_a_2018_I.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2018_I),
+      faults_a_2018_VI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2018_VI),
+      faults_a_2018_VII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2018_VII),
+      faults_a_2018_VIII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2018_VIII),
+      faults_a_2018_IX.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2018_IX),
+      faults_a_2018_X.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2018_X),
+      faults_a_2018_XI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2018_XI),
+      faults_a_2018_XII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2018_XII),
+].all id = true := by
+  native_decide
+
+theorem S037_sourceSites :
+    #[
+      sitesOk HuLaw.Keys.p_2017_CXIII 21 refs_a_2017_CXIII,
+      sitesOk HuLaw.Keys.p_2017_CXIV 15 refs_a_2017_CXIV,
+      sitesOk HuLaw.Keys.p_2017_CXV 63 refs_a_2017_CXV,
+      sitesOk HuLaw.Keys.p_2017_CXVI 33 refs_a_2017_CXVI,
+      sitesOk HuLaw.Keys.p_2017_CXVII 35 refs_a_2017_CXVII,
+      sitesOk HuLaw.Keys.p_2017_CXVIII 279 refs_a_2017_CXVIII,
+      sitesOk HuLaw.Keys.p_2017_CXXIV 31 refs_a_2017_CXXIV,
+      sitesOk HuLaw.Keys.p_2017_CXXV 130 refs_a_2017_CXXV,
+      sitesOk HuLaw.Keys.p_2017_CXXVIII 109 refs_a_2017_CXXVIII,
+      sitesOk HuLaw.Keys.p_2017_CXL 22 refs_a_2017_CXL,
+      sitesOk HuLaw.Keys.p_2017_CXLI 55 refs_a_2017_CXLI,
+      sitesOk HuLaw.Keys.p_2017_CXLII 70 refs_a_2017_CXLII,
+      sitesOk HuLaw.Keys.p_2017_CXLVII 54 refs_a_2017_CXLVII,
+      sitesOk HuLaw.Keys.p_2017_CXLVIII 23 refs_a_2017_CXLVIII,
+      sitesOk HuLaw.Keys.p_2017_CXLIX 4 refs_a_2017_CXLIX,
+      sitesOk HuLaw.Keys.p_2017_CL 2194 refs_a_2017_CL,
+      sitesOk HuLaw.Keys.p_2017_CLI 942 refs_a_2017_CLI,
+      sitesOk HuLaw.Keys.p_2017_CLII 1771 refs_a_2017_CLII,
+      sitesOk HuLaw.Keys.p_2017_CLIII 957 refs_a_2017_CLIII,
+      sitesOk HuLaw.Keys.p_2017_CLXVI 14 refs_a_2017_CLXVI,
+      sitesOk HuLaw.Keys.p_2017_CLXVII 216 refs_a_2017_CLXVII,
+      sitesOk HuLaw.Keys.p_2017_CLXVIII 17 refs_a_2017_CLXVIII,
+      sitesOk HuLaw.Keys.p_2017_CLXIX 40 refs_a_2017_CLXIX,
+      sitesOk HuLaw.Keys.p_2017_CLXXI 8 refs_a_2017_CLXXI,
+      sitesOk HuLaw.Keys.p_2017_CLXXII 8 refs_a_2017_CLXXII,
+      sitesOk HuLaw.Keys.p_2017_CLXXIII 61 refs_a_2017_CLXXIII,
+      sitesOk HuLaw.Keys.p_2017_CLXXIV 16 refs_a_2017_CLXXIV,
+      sitesOk HuLaw.Keys.p_2017_CLXXVI 26 refs_a_2017_CLXXVI,
+      sitesOk HuLaw.Keys.p_2017_CLXXXV 409 refs_a_2017_CLXXXV,
+      sitesOk HuLaw.Keys.p_2017_CLXXXVI 147 refs_a_2017_CLXXXVI,
+      sitesOk HuLaw.Keys.p_2017_CXCI 54 refs_a_2017_CXCI,
+      sitesOk HuLaw.Keys.p_2017_CXCVIII 11 refs_a_2017_CXCVIII,
+      sitesOk HuLaw.Keys.p_2018_I 5 refs_a_2018_I,
+      sitesOk HuLaw.Keys.p_2018_VI 17 refs_a_2018_VI,
+      sitesOk HuLaw.Keys.p_2018_VII 13 refs_a_2018_VII,
+      sitesOk HuLaw.Keys.p_2018_VIII 13 refs_a_2018_VIII,
+      sitesOk HuLaw.Keys.p_2018_IX 13 refs_a_2018_IX,
+      sitesOk HuLaw.Keys.p_2018_X 19 refs_a_2018_X,
+      sitesOk HuLaw.Keys.p_2018_XI 15 refs_a_2018_XI,
+      sitesOk HuLaw.Keys.p_2018_XII 13 refs_a_2018_XII,
+].all id = true := by
   native_decide
 
 end HuLaw.Gen

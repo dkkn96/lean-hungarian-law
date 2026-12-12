@@ -18,6 +18,8 @@ Run the following checks after providing the pinned input described in [REPRODUC
 
 ```sh
 python3 tools/generate.py golden
+python3 tools/test_check_keys.py
+python3 tools/check_faults.py
 python3 tools/check_reference_owners.py
 python3 tools/generate.py emit
 python3 tools/check_keys.py
@@ -26,6 +28,8 @@ sh tools/build-sequential.sh
 ```
 
 The snapshot test checks all 28 point references in § 76 of Act `2017-CL` and 14 control references in § 74/A against the indexed targets in Act `2017-CLIII`. It also checks all 19 selected points in three provisions that cite Government Decree 179/2023. Those references fall outside the Acts-only index. Further tests cover the eight historical Avt. letters, locally defined names, vacant points and two lists with deliberate gaps.
+
+The same test distinguishes four locally declared uses of Vtv., the explicit Kttv. list in Act `2011-LXVI` and the neighbouring list that names Mt. It also checks the scope of subsequent paragraphs and the heading label `24/B`. The two synthetic test scripts need no snapshot. They exercise rejected output fields and malformed reference arrays, respectively.
 
 ## Röviden, magyarul
 
@@ -50,9 +54,9 @@ Two public pipelines were the models:
 | Acts, including the Fundamental Law | 2,048 |
 | Provisions (sections, articles, paragraphs, points, chapters, annexes as one node) | 434,334 |
 | References the parser kept | 248,817 |
-| Resolved to a provision | 218,967 |
+| Resolved to a provision | 219,007 |
 | of which the provision is vacant or only a repeal placeholder | 11,823 |
-| Named provision is not in that Act | 20,168 |
+| Named provision is not in that Act | 20,128 |
 | Named Act is not in the snapshot | 7,430 |
 | References in section groups of a government decree (outside the Act snapshot) | 336 |
 | Structural label that matches more than one provision (set aside) | 35 |
@@ -61,6 +65,12 @@ Two public pipelines were the models:
 Lean checks the 246,565 references that are in scope (resolved, vacant, missing provision, missing Act). Each Act's theorem states the unresolved ones exactly. The build fails if that list disagrees with the index. The summary also counts 336 references to government decrees, 35 ambiguous labels and 1,881 citations in quoted treaty text.
 
 Each shard also checks every stored Act position against the ordered Act identifiers in `HuLaw/Index.lean`. A reference to an absent Act must use the catalog size as its position and name an Act outside the catalog. This check covers references to missing provisions too. It tests agreement with the generated catalog. The choice of Acts and their order still come from the generator.
+
+Each unresolved row has a further check. For an absent Act the provision position must be zero and the lookup must have no first key. For a known Act the position must be the first gap after a nonempty sequence of keys, and none of those keys may equal the target. This catches a real provision incorrectly listed as missing even if the same wrong position appears in both generated arrays.
+
+`HuLaw.checkedFault_iff` proves what the combined checks mean for any lookup that reads the cited Act's finite key array. The proof assumes this correspondence. The generated checks run on the emitted lookup functions. They do not independently establish that those functions cover the source edition.
+
+The source side is checked as well. Each shard visits the keys of each citing Act in order. A reference can be consumed only when its site matches the current key. Repeated sites are allowed and provisions without references can be skipped. The core Lean theorem `HuLaw.sourceSite_exists` proves that every accepted row has a source key in the supplied lookup. This does not establish that the text at that site contains the citation or that every citation was extracted.
 
 The generated theorems use `native_decide`: Lean's compiler runs the comparison, and the kernel accepts the result. Kernel `decide`, which reduces the comparison inside the proof, is what `HuLaw/Smoke.lean` uses. On a long citation list the kernel reduction does not fit in one process, so the statute-book theorems use the compiler.
 
@@ -100,6 +110,9 @@ The code in this repository (the parser, the Lean checker, the docs) is under th
 | Path | Role |
 |---|---|
 | `HuLaw/Basic.lean` | `Ref`, and the check that an index lands on the named provision |
+| `HuLaw/Faults.lean` | Executable checks for missing Acts and missing provision keys |
+| `HuLaw/FaultSpec.lean` | Characterization of the combined checks for a finite key array |
+| `HuLaw/Sites.lean` | Ordered source-site check and proof of source key membership |
 | `HuLaw/Smoke.lean` | Handwritten checks of hits, misses and stale Act positions |
 | `HuLaw/Index.lean` | The ordered Act identifiers, without importing the provision modules |
 | `HuLaw/Keys/` | One file per Act: the provision key at each index |

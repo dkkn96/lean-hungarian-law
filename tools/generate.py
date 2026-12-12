@@ -335,6 +335,27 @@ def golden() -> None:
     if state.get("konyv") != "1 BEVEZETŐ RENDELKEZÉSEK":
         failed += 1
         print("FAIL title", state)
+    # A slash may occur in a label or a title as well as between levels.
+    headings = build_provisions(
+        read_units(
+            "## I. Fejezet\n## 24/B. Példa\n1. § X.\n"
+            "## II. Fejezet\n## 24/B. Másik\n2. § Y.\n"
+            "## 25. Minta A/B\n3. § Z.\n",
+            False,
+        ),
+        "2099-I",
+        False,
+    )
+    for label, expected in (
+        ("alcim:24/B", ["fejezet:I/alcim:24/B Példa", "fejezet:II/alcim:24/B Másik"]),
+        ("alcim:25", ["fejezet:II/alcim:25 Minta A/B"]),
+        ("alcim:24", []),
+        ("fejezet:II", ["fejezet:II"]),
+    ):
+        got = structural_hits(headings, label)
+        if got != expected:
+            failed += 1
+            print("FAIL heading lookup", label, got, expected)
     units = read_units(
         normalize(
             "5. § Az 1. §-ban emlitett egyezmények szövege a következő:\n"
@@ -1107,7 +1128,13 @@ def write_lean(acts: list[Act], rows: list[dict]) -> None:
                 if target in known and target not in seen:
                     seen.add(target)
                     cited.append(target)
-        body = ["import HuLaw.Index\n"]
+        # A host with only external targets still needs its own source keys.
+        for row in chunk:
+            host = row["act"].key
+            if host not in seen:
+                seen.add(host)
+                cited.append(host)
+        body = ["import HuLaw.Index\nimport HuLaw.Faults\nimport HuLaw.Sites\n"]
         for target in cited:
             body.append(f"import HuLaw.Keys.{key_module(target)}\n")
         body.append("\nset_option maxRecDepth 8192\nset_option maxHeartbeats 0\n\n")
@@ -1146,6 +1173,29 @@ def write_lean(acts: list[Act], rows: list[dict]) -> None:
             f"theorem {name}_actPositions :\n"
             f"    {array_literal(arrays, indent='      ')}.all\n"
             "      (fun rs => rs.all (actPositionOk HuLaw.Index.actKeys)) = true := by\n"
+            "  native_decide\n\n"
+        )
+        # Distinguish a missing name from a stale position in the fault list.
+        checks = []
+        for row in chunk:
+            ident = lean_name(row["act"].key)
+            checks.append(
+                f"faults_{ident}.all (faultOkAt HuLaw.Index.actKeys.size lookup_{ident})"
+            )
+        body.append(
+            f"theorem {name}_faultReasons :\n"
+            f"    {array_literal(checks, indent='      ')}.all id = true := by\n"
+            "  native_decide\n\n"
+        )
+        # Walk the source keys once per host, including those with no citations.
+        checks = []
+        for row in chunk:
+            act = row["act"]
+            fun = "p_" + act.key.replace("-", "_")
+            checks.append(f"sitesOk HuLaw.Keys.{fun} {len(act.provs)} refs_{lean_name(act.key)}")
+        body.append(
+            f"theorem {name}_sourceSites :\n"
+            f"    {array_literal(checks, indent='      ')}.all id = true := by\n"
             "  native_decide\n\n"
         )
         body.append("end HuLaw.Gen\n")

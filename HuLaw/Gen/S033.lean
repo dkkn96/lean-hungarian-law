@@ -1,4 +1,6 @@
 import HuLaw.Index
+import HuLaw.Faults
+import HuLaw.Sites
 import HuLaw.Keys.K2015_XXVI
 import HuLaw.Keys.K2015_XXVII
 import HuLaw.Keys.K2015_XXVIII
@@ -136,6 +138,8 @@ import HuLaw.Keys.K2015_CLXXIII
 import HuLaw.Keys.K2010_CLXXXV
 import HuLaw.Keys.K2015_CLXXIV
 import HuLaw.Keys.K2015_CLXXVI
+import HuLaw.Keys.K2015_CXXI
+import HuLaw.Keys.K2015_CLXXV
 
 set_option maxRecDepth 8192
 set_option maxHeartbeats 0
@@ -465,7 +469,7 @@ def refs_a_2015_XLII_c0 : Array Ref :=
   { site := "1/(10)", targetAct := "2015-XLII", target := "305", actPos := 1326, provPos := 3638 },
   { site := "1/(10)", targetAct := "2015-XLII", target := "306", actPos := 1326, provPos := 3654 },
   { site := "1/(10)", targetAct := "2015-XLII", target := "307", actPos := 1326, provPos := 3660 },
-  { site := "1/(11)", targetAct := "2015-XLII", target := "alcim:124/A", actPos := 1326, provPos := 4608 },
+  { site := "1/(11)", targetAct := "2015-XLII", target := "resz:73 szolgálatteljesítési időben foglalkoztatás/part:A RENDVÉDELMI SZERVNÉL MŰKÖDŐ EGÉSZSÉGÜGYI SZOLGÁLTATÓNÁL FOGLALKOZTATOTTAKRA/fejezet:XXXI EGYES RENDVÉDELMI SZERVEKRE VONATKOZÓ ELTÉRŐ RENDELKEZÉSEK/alcim:124/A A szerződéses határvadász jogviszonya", actPos := 1326, provPos := 3792 },
   { site := "1/A/(2)", targetAct := "2015-XLII", target := "1/A/(1)", actPos := 1326, provPos := 32 },
   { site := "2/n:22", targetAct := "2015-XLII", target := "resz:73 szolgálatteljesítési időben foglalkoztatás/fejezet:XXVII A RENDVÉDELMI TISZTJELÖLT", actPos := 1326, provPos := 2613 },
   { site := "2/n:24", targetAct := "1994-XXXIV", target := "6/A", actPos := 198, provPos := 154 },
@@ -1942,7 +1946,7 @@ def refs_a_2015_XLII_c22 : Array Ref :=
   { site := "287/C/(11a)", targetAct := "2015-XLII", target := "resz:73 szolgálatteljesítési időben foglalkoztatás/fejezet:XIX KÁRTÉRÍTÉSI FELELŐSSÉG ÉS KÁRTALANÍTÁS", actPos := 1326, provPos := 2246 },
   { site := "287/C/(12)", targetAct := "2015-XLII", target := "287/C", actPos := 1326, provPos := 2685 },
   { site := "287/C/(14)", targetAct := "2015-XLII", target := "287/C/(15)", actPos := 1326, provPos := 2713 },
-  { site := "287/C/(15)/a", targetAct := "2012-I", target := "alcim:24/A", actPos := 1102, provPos := 2104 },
+  { site := "287/C/(15)/a", targetAct := "2012-I", target := "resz:2 A MUNKAVISZONY/fejezet:VII A MUNKAVISZONY LÉTESÍTÉSE/alcim:24/A A munkaviszony létesítésének különös feltételei", actPos := 1102, provPos := 240 },
   { site := "287/C/(15)/a", targetAct := "2012-I", target := "act", actPos := 1102, provPos := 0 },
   { site := "287/C/(15a)", targetAct := "2015-XLII", target := "fejezet:VI A SZOLGÁLATI VISZONY LÉTESÍTÉSE/alcim:29 A kifogástalan életvitel ellenőrzése", actPos := 1326, provPos := 360 },
   { site := "287/C/(16)", targetAct := "2015-XLII", target := "287/C/(15)/a", actPos := 1326, provPos := 2714 },
@@ -3286,7 +3290,7 @@ def refs_a_2015_XLII_c41 : Array Ref :=
   { site := "376/b", targetAct := "2015-XLII", target := "376/(5a)", actPos := 1326, provPos := 4608 },
   { site := "377/(1)", targetAct := "2015-XLII", target := "330/(3)", actPos := 1326, provPos := 4608 },
   { site := "377/(1)", targetAct := "2015-XLII", target := "330/(3)", actPos := 1326, provPos := 4608 },
-  { site := "377/(1)", targetAct := "2015-XLII", target := "alcim:50/A", actPos := 1326, provPos := 4608 },
+  { site := "377/(1)", targetAct := "2015-XLII", target := "fejezet:IX A SZOLGÁLATI VISZONY MEGSZŰNÉSE/alcim:50/A Rendvédelmi egészségkárosodási keresetkiegészítés és rendvédelmi", actPos := 1326, provPos := 870 },
   { site := "377/(2)", targetAct := "2015-XLII", target := "330/(3)", actPos := 1326, provPos := 4608 },
 ]
 
@@ -3367,7 +3371,6 @@ def faults_a_2015_XLII_c0 : Array Ref :=
 #[
   { site := "1/(6)", targetAct := "2015-XLII", target := "342/(4)", actPos := 1326, provPos := 4608 },
   { site := "1/(7)", targetAct := "2015-XLII", target := "290/B", actPos := 1326, provPos := 4608 },
-  { site := "1/(11)", targetAct := "2015-XLII", target := "alcim:124/A", actPos := 1326, provPos := 4608 },
   { site := "69/(1)/e", targetAct := "1994-XXXIV", target := "7/E/(1)/f", actPos := 198, provPos := 1716 },
   { site := "82/G/(3)", targetAct := "2015-XLII", target := "82/G/(4)/c", actPos := 1326, provPos := 4608 },
   { site := "86/(2)/c", targetAct := "1995-CXXV", target := "33/(6)", actPos := 253, provPos := 1220 },
@@ -3395,7 +3398,6 @@ def faults_a_2015_XLII_c0 : Array Ref :=
   { site := "280/(3)", targetAct := "2015-XLII", target := "280/(3)/i", actPos := 1326, provPos := 4608 },
   { site := "280/(3)", targetAct := "2015-XLII", target := "280/(3)/j", actPos := 1326, provPos := 4608 },
   { site := "280/(4)", targetAct := "1996-XLIII", target := "341/D", actPos := 2048, provPos := 0 },
-  { site := "287/C/(15)/a", targetAct := "2012-I", target := "alcim:24/A", actPos := 1102, provPos := 2104 },
   { site := "287/L/(3)/d", targetAct := "1978-IV", target := "fejezet:X", actPos := 2048, provPos := 0 },
   { site := "287/L/(3)/d", targetAct := "1978-IV", target := "fejezet:XV", actPos := 2048, provPos := 0 },
   { site := "287/L/(3)/d", targetAct := "1978-IV", target := "fejezet:XV", actPos := 2048, provPos := 0 },
@@ -3429,12 +3431,12 @@ def faults_a_2015_XLII_c0 : Array Ref :=
   { site := "352/b", targetAct := "1996-XLIII", target := "101", actPos := 2048, provPos := 0 },
   { site := "352/b", targetAct := "2015-XLII", target := "100/A", actPos := 1326, provPos := 4608 },
   { site := "352/b", targetAct := "2015-XLII", target := "100/B", actPos := 1326, provPos := 4608 },
+  { site := "352/b", targetAct := "2015-XLII", target := "103/B", actPos := 1326, provPos := 4608 },
+  { site := "352/b", targetAct := "2015-XLII", target := "104/A", actPos := 1326, provPos := 4608 },
 ]
 
 def faults_a_2015_XLII_c1 : Array Ref :=
 #[
-  { site := "352/b", targetAct := "2015-XLII", target := "103/B", actPos := 1326, provPos := 4608 },
-  { site := "352/b", targetAct := "2015-XLII", target := "104/A", actPos := 1326, provPos := 4608 },
   { site := "352/b", targetAct := "2015-XLII", target := "245/I", actPos := 1326, provPos := 4608 },
   { site := "352/b", targetAct := "2015-XLII", target := "254/(2)/a", actPos := 1326, provPos := 4608 },
   { site := "352/b", targetAct := "2015-XLII", target := "293/(1)", actPos := 1326, provPos := 4608 },
@@ -3471,7 +3473,6 @@ def faults_a_2015_XLII_c1 : Array Ref :=
   { site := "376/b", targetAct := "2015-XLII", target := "376/(5a)", actPos := 1326, provPos := 4608 },
   { site := "377/(1)", targetAct := "2015-XLII", target := "330/(3)", actPos := 1326, provPos := 4608 },
   { site := "377/(1)", targetAct := "2015-XLII", target := "330/(3)", actPos := 1326, provPos := 4608 },
-  { site := "377/(1)", targetAct := "2015-XLII", target := "alcim:50/A", actPos := 1326, provPos := 4608 },
   { site := "377/(2)", targetAct := "2015-XLII", target := "330/(3)", actPos := 1326, provPos := 4608 },
   { site := "378/(1)", targetAct := "2025-LXXI", target := "act", actPos := 2048, provPos := 0 },
   { site := "379/A/(9)/c", targetAct := "2015-XLII", target := "alcim:127", actPos := 1326, provPos := 4608 },
@@ -8440,6 +8441,96 @@ theorem S033_actPositions :
       refs_a_2015_CLXXVI,
 ].all
       (fun rs => rs.all (actPositionOk HuLaw.Index.actKeys)) = true := by
+  native_decide
+
+theorem S033_faultReasons :
+    #[
+      faults_a_2015_XXVI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2015_XXVI),
+      faults_a_2015_XXVII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2015_XXVII),
+      faults_a_2015_XXVIII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2015_XXVIII),
+      faults_a_2015_XXIX.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2015_XXIX),
+      faults_a_2015_XXX.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2015_XXX),
+      faults_a_2015_XLI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2015_XLI),
+      faults_a_2015_XLII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2015_XLII),
+      faults_a_2015_LVII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2015_LVII),
+      faults_a_2015_LIX.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2015_LIX),
+      faults_a_2015_LXIX.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2015_LXIX),
+      faults_a_2015_LXX.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2015_LXX),
+      faults_a_2015_LXXI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2015_LXXI),
+      faults_a_2015_LXXII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2015_LXXII),
+      faults_a_2015_LXXIV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2015_LXXIV),
+      faults_a_2015_LXXV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2015_LXXV),
+      faults_a_2015_LXXXIV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2015_LXXXIV),
+      faults_a_2015_LXXXIX.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2015_LXXXIX),
+      faults_a_2015_XC.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2015_XC),
+      faults_a_2015_XCI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2015_XCI),
+      faults_a_2015_XCII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2015_XCII),
+      faults_a_2015_XCVII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2015_XCVII),
+      faults_a_2015_CII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2015_CII),
+      faults_a_2015_CV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2015_CV),
+      faults_a_2015_CXVI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2015_CXVI),
+      faults_a_2015_CXXI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2015_CXXI),
+      faults_a_2015_CXXII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2015_CXXII),
+      faults_a_2015_CXXIII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2015_CXXIII),
+      faults_a_2015_CXXIV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2015_CXXIV),
+      faults_a_2015_CXLIII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2015_CXLIII),
+      faults_a_2015_CXLV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2015_CXLV),
+      faults_a_2015_CL.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2015_CL),
+      faults_a_2015_CLVII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2015_CLVII),
+      faults_a_2015_CLVIII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2015_CLVIII),
+      faults_a_2015_CLIX.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2015_CLIX),
+      faults_a_2015_CLX.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2015_CLX),
+      faults_a_2015_CLXI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2015_CLXI),
+      faults_a_2015_CLXXIII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2015_CLXXIII),
+      faults_a_2015_CLXXIV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2015_CLXXIV),
+      faults_a_2015_CLXXV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2015_CLXXV),
+      faults_a_2015_CLXXVI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2015_CLXXVI),
+].all id = true := by
+  native_decide
+
+theorem S033_sourceSites :
+    #[
+      sitesOk HuLaw.Keys.p_2015_XXVI 19 refs_a_2015_XXVI,
+      sitesOk HuLaw.Keys.p_2015_XXVII 24 refs_a_2015_XXVII,
+      sitesOk HuLaw.Keys.p_2015_XXVIII 18 refs_a_2015_XXVIII,
+      sitesOk HuLaw.Keys.p_2015_XXIX 127 refs_a_2015_XXIX,
+      sitesOk HuLaw.Keys.p_2015_XXX 238 refs_a_2015_XXX,
+      sitesOk HuLaw.Keys.p_2015_XLI 65 refs_a_2015_XLI,
+      sitesOk HuLaw.Keys.p_2015_XLII 4608 refs_a_2015_XLII,
+      sitesOk HuLaw.Keys.p_2015_LVII 965 refs_a_2015_LVII,
+      sitesOk HuLaw.Keys.p_2015_LIX 21 refs_a_2015_LIX,
+      sitesOk HuLaw.Keys.p_2015_LXIX 116 refs_a_2015_LXIX,
+      sitesOk HuLaw.Keys.p_2015_LXX 38 refs_a_2015_LXX,
+      sitesOk HuLaw.Keys.p_2015_LXXI 77 refs_a_2015_LXXI,
+      sitesOk HuLaw.Keys.p_2015_LXXII 88 refs_a_2015_LXXII,
+      sitesOk HuLaw.Keys.p_2015_LXXIV 6 refs_a_2015_LXXIV,
+      sitesOk HuLaw.Keys.p_2015_LXXV 29 refs_a_2015_LXXV,
+      sitesOk HuLaw.Keys.p_2015_LXXXIV 22 refs_a_2015_LXXXIV,
+      sitesOk HuLaw.Keys.p_2015_LXXXIX 25 refs_a_2015_LXXXIX,
+      sitesOk HuLaw.Keys.p_2015_XC 10 refs_a_2015_XC,
+      sitesOk HuLaw.Keys.p_2015_XCI 39 refs_a_2015_XCI,
+      sitesOk HuLaw.Keys.p_2015_XCII 67 refs_a_2015_XCII,
+      sitesOk HuLaw.Keys.p_2015_XCVII 301 refs_a_2015_XCVII,
+      sitesOk HuLaw.Keys.p_2015_CII 204 refs_a_2015_CII,
+      sitesOk HuLaw.Keys.p_2015_CV 1230 refs_a_2015_CV,
+      sitesOk HuLaw.Keys.p_2015_CXVI 47 refs_a_2015_CXVI,
+      sitesOk HuLaw.Keys.p_2015_CXXI 17 refs_a_2015_CXXI,
+      sitesOk HuLaw.Keys.p_2015_CXXII 31 refs_a_2015_CXXII,
+      sitesOk HuLaw.Keys.p_2015_CXXIII 229 refs_a_2015_CXXIII,
+      sitesOk HuLaw.Keys.p_2015_CXXIV 167 refs_a_2015_CXXIV,
+      sitesOk HuLaw.Keys.p_2015_CXLIII 2364 refs_a_2015_CXLIII,
+      sitesOk HuLaw.Keys.p_2015_CXLV 150 refs_a_2015_CXLV,
+      sitesOk HuLaw.Keys.p_2015_CL 43 refs_a_2015_CL,
+      sitesOk HuLaw.Keys.p_2015_CLVII 18 refs_a_2015_CLVII,
+      sitesOk HuLaw.Keys.p_2015_CLVIII 130 refs_a_2015_CLVIII,
+      sitesOk HuLaw.Keys.p_2015_CLIX 44 refs_a_2015_CLIX,
+      sitesOk HuLaw.Keys.p_2015_CLX 23 refs_a_2015_CLX,
+      sitesOk HuLaw.Keys.p_2015_CLXI 14 refs_a_2015_CLXI,
+      sitesOk HuLaw.Keys.p_2015_CLXXIII 49 refs_a_2015_CLXXIII,
+      sitesOk HuLaw.Keys.p_2015_CLXXIV 22 refs_a_2015_CLXXIV,
+      sitesOk HuLaw.Keys.p_2015_CLXXV 5 refs_a_2015_CLXXV,
+      sitesOk HuLaw.Keys.p_2015_CLXXVI 31 refs_a_2015_CLXXVI,
+].all id = true := by
   native_decide
 
 end HuLaw.Gen

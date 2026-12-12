@@ -1,4 +1,6 @@
 import HuLaw.Index
+import HuLaw.Faults
+import HuLaw.Sites
 import HuLaw.Keys.K2011_LXXVII
 import HuLaw.Keys.K2012_LXXV
 import HuLaw.Keys.K2011_LXXX
@@ -103,6 +105,9 @@ import HuLaw.Keys.K1997_LXXXIII
 import HuLaw.Keys.K1998_LXXXIV
 import HuLaw.Keys.K1995_CXVII
 import HuLaw.Keys.K2011_CLXIII
+import HuLaw.Keys.K2011_CXXXVI
+import HuLaw.Keys.K2011_CXXXVIII
+import HuLaw.Keys.K2011_CLVII
 
 set_option maxRecDepth 8192
 set_option maxHeartbeats 0
@@ -2082,7 +2087,7 @@ def refs_a_2011_CXII_c7 : Array Ref :=
   { site := "51/A/(2)", targetAct := "2011-CXII", target := "14", actPos := 1054, provPos := 157 },
   { site := "52/(1a)", targetAct := "2011-CXII", target := "31/(1)", actPos := 1054, provPos := 470 },
   { site := "52/(1b)", targetAct := "2011-CXII", target := "63/A/(2)", actPos := 1054, provPos := 899 },
-  { site := "52/(1b)", targetAct := "2011-CXII", target := "alcim:24/B", actPos := 1054, provPos := 1212 },
+  { site := "52/(1b)", targetAct := "2011-CXII", target := "part:17-19/fejezet:IV A KÖZÉRDEKŰ ADATOK KÖZZÉTÉTELE/alcim:24/B A Központi Információs Közadat-nyilvántartás", actPos := 1054, provPos := 546 },
   { site := "53/(1)", targetAct := "2011-CXII", target := "53/(2)", actPos := 1054, provPos := 699 },
   { site := "53/(1)", targetAct := "2011-CXII", target := "53/(3)", actPos := 1054, provPos := 702 },
   { site := "53/(3)/b", targetAct := "2011-CXII", target := "52/(3)", actPos := 1054, provPos := 695 },
@@ -2091,8 +2096,8 @@ def refs_a_2011_CXII_c7 : Array Ref :=
   { site := "53/(5)/a", targetAct := "2011-CXII", target := "53/(3)", actPos := 1054, provPos := 702 },
   { site := "53/(5)/a", targetAct := "2011-CXII", target := "53/(4)", actPos := 1054, provPos := 711 },
   { site := "53/(5a)", targetAct := "2011-CXII", target := "63/A/(2)", actPos := 1054, provPos := 899 },
-  { site := "53/(5a)", targetAct := "2011-CXII", target := "alcim:33/A", actPos := 1054, provPos := 1212 },
-  { site := "53/(5a)", targetAct := "2011-CXII", target := "alcim:24/B", actPos := 1054, provPos := 1212 },
+  { site := "53/(5a)", targetAct := "2011-CXII", target := "part:17-19/fejezet:VI A HATÓSÁG ELJÁRÁSAI/alcim:33/A Átláthatósági hatósági eljárás", actPos := 1054, provPos := 896 },
+  { site := "53/(5a)", targetAct := "2011-CXII", target := "part:17-19/fejezet:IV A KÖZÉRDEKŰ ADATOK KÖZZÉTÉTELE/alcim:24/B A Központi Információs Közadat-nyilvántartás", actPos := 1054, provPos := 546 },
   { site := "54/(2)", targetAct := "2011-CXII", target := "54/(1)", actPos := 1054, provPos := 720 },
   { site := "54/(2)", targetAct := "2011-CXII", target := "54/(1)/d", actPos := 1054, provPos := 724 },
   { site := "54/(2)", targetAct := "2011-CXII", target := "54/(1)/e", actPos := 1054, provPos := 725 },
@@ -2185,19 +2190,19 @@ def refs_a_2011_CXII_c8 : Array Ref :=
   { site := "63/(2b)", targetAct := "2011-CXII", target := "63/(2)", actPos := 1054, provPos := 880 },
   { site := "63/(3)", targetAct := "2011-CXII", target := "63/(2)", actPos := 1054, provPos := 880 },
   { site := "63/(7)", targetAct := "2011-CXII", target := "63/(2)", actPos := 1054, provPos := 880 },
-  { site := "63/A/(1)", targetAct := "2011-CXII", target := "alcim:24/B", actPos := 1054, provPos := 1212 },
-  { site := "63/A/(3)", targetAct := "2011-CXII", target := "alcim:24/B", actPos := 1054, provPos := 1212 },
+  { site := "63/A/(1)", targetAct := "2011-CXII", target := "part:17-19/fejezet:IV A KÖZÉRDEKŰ ADATOK KÖZZÉTÉTELE/alcim:24/B A Központi Információs Közadat-nyilvántartás", actPos := 1054, provPos := 546 },
+  { site := "63/A/(3)", targetAct := "2011-CXII", target := "part:17-19/fejezet:IV A KÖZÉRDEKŰ ADATOK KÖZZÉTÉTELE/alcim:24/B A Központi Információs Közadat-nyilvántartás", actPos := 1054, provPos := 546 },
   { site := "63/A/(4)", targetAct := "2011-CXII", target := "63/A/(3)", actPos := 1054, provPos := 900 },
   { site := "63/A/(5)", targetAct := "2011-CXII", target := "63/A/(2)", actPos := 1054, provPos := 899 },
-  { site := "63/A/(5)/c", targetAct := "2011-CXII", target := "alcim:24/B", actPos := 1054, provPos := 1212 },
-  { site := "63/B/(2)", targetAct := "2011-CXII", target := "alcim:24/B", actPos := 1054, provPos := 1212 },
-  { site := "63/B/(2)/b", targetAct := "2011-CXII", target := "alcim:24/B", actPos := 1054, provPos := 1212 },
+  { site := "63/A/(5)/c", targetAct := "2011-CXII", target := "part:17-19/fejezet:IV A KÖZÉRDEKŰ ADATOK KÖZZÉTÉTELE/alcim:24/B A Központi Információs Közadat-nyilvántartás", actPos := 1054, provPos := 546 },
+  { site := "63/B/(2)", targetAct := "2011-CXII", target := "part:17-19/fejezet:IV A KÖZÉRDEKŰ ADATOK KÖZZÉTÉTELE/alcim:24/B A Központi Információs Közadat-nyilvántartás", actPos := 1054, provPos := 546 },
+  { site := "63/B/(2)/b", targetAct := "2011-CXII", target := "part:17-19/fejezet:IV A KÖZÉRDEKŰ ADATOK KÖZZÉTÉTELE/alcim:24/B A Központi Információs Közadat-nyilvántartás", actPos := 1054, provPos := 546 },
   { site := "63/B/(2)/b", targetAct := "2011-CXII", target := "63/B/(2)/a", actPos := 1054, provPos := 910 },
-  { site := "63/B/(3)", targetAct := "2011-CXII", target := "alcim:24/B", actPos := 1054, provPos := 1212 },
+  { site := "63/B/(3)", targetAct := "2011-CXII", target := "part:17-19/fejezet:IV A KÖZÉRDEKŰ ADATOK KÖZZÉTÉTELE/alcim:24/B A Központi Információs Közadat-nyilvántartás", actPos := 1054, provPos := 546 },
   { site := "63/B/(3)", targetAct := "2011-CXII", target := "63/B/(2)/b", actPos := 1054, provPos := 911 },
-  { site := "63/B/(4)", targetAct := "2011-CXII", target := "alcim:24/B", actPos := 1054, provPos := 1212 },
+  { site := "63/B/(4)", targetAct := "2011-CXII", target := "part:17-19/fejezet:IV A KÖZÉRDEKŰ ADATOK KÖZZÉTÉTELE/alcim:24/B A Központi Információs Közadat-nyilvántartás", actPos := 1054, provPos := 546 },
   { site := "63/B/(4)", targetAct := "2011-CXII", target := "63/B/(3)", actPos := 1054, provPos := 912 },
-  { site := "63/B/(5)", targetAct := "2011-CXII", target := "alcim:24/B", actPos := 1054, provPos := 1212 },
+  { site := "63/B/(5)", targetAct := "2011-CXII", target := "part:17-19/fejezet:IV A KÖZÉRDEKŰ ADATOK KÖZZÉTÉTELE/alcim:24/B A Központi Információs Közadat-nyilvántartás", actPos := 1054, provPos := 546 },
   { site := "64/(1)", targetAct := "2011-CXII", target := "56/(1)", actPos := 1054, provPos := 744 },
   { site := "64/(1)", targetAct := "2011-CXII", target := "56/(2)", actPos := 1054, provPos := 745 },
   { site := "64/(2)", targetAct := "2011-CXII", target := "31/(5)", actPos := 1054, provPos := 474 },
@@ -2615,17 +2620,6 @@ def faults_a_2011_CXII_c0 : Array Ref :=
   { site := "13/(1)", targetAct := "2011-CXII", target := "fejezet:4", actPos := 1054, provPos := 1212 },
   { site := "13/(1)", targetAct := "2011-CXII", target := "fejezet:5", actPos := 1054, provPos := 1212 },
   { site := "20/b", targetAct := "2011-CXII", target := "20/(2)/b", actPos := 1054, provPos := 1212 },
-  { site := "52/(1b)", targetAct := "2011-CXII", target := "alcim:24/B", actPos := 1054, provPos := 1212 },
-  { site := "53/(5a)", targetAct := "2011-CXII", target := "alcim:33/A", actPos := 1054, provPos := 1212 },
-  { site := "53/(5a)", targetAct := "2011-CXII", target := "alcim:24/B", actPos := 1054, provPos := 1212 },
-  { site := "63/A/(1)", targetAct := "2011-CXII", target := "alcim:24/B", actPos := 1054, provPos := 1212 },
-  { site := "63/A/(3)", targetAct := "2011-CXII", target := "alcim:24/B", actPos := 1054, provPos := 1212 },
-  { site := "63/A/(5)/c", targetAct := "2011-CXII", target := "alcim:24/B", actPos := 1054, provPos := 1212 },
-  { site := "63/B/(2)", targetAct := "2011-CXII", target := "alcim:24/B", actPos := 1054, provPos := 1212 },
-  { site := "63/B/(2)/b", targetAct := "2011-CXII", target := "alcim:24/B", actPos := 1054, provPos := 1212 },
-  { site := "63/B/(3)", targetAct := "2011-CXII", target := "alcim:24/B", actPos := 1054, provPos := 1212 },
-  { site := "63/B/(4)", targetAct := "2011-CXII", target := "alcim:24/B", actPos := 1054, provPos := 1212 },
-  { site := "63/B/(5)", targetAct := "2011-CXII", target := "alcim:24/B", actPos := 1054, provPos := 1212 },
   { site := "64/A/(1)/c", targetAct := "2011-CXII", target := "64/A/(5)", actPos := 1054, provPos := 1212 },
   { site := "64/A/(1)/d", targetAct := "2011-CXII", target := "64/A/(3)/a", actPos := 1054, provPos := 1212 },
   { site := "64/A/(1)/e", targetAct := "2011-CXII", target := "64/A/(3)/b", actPos := 1054, provPos := 1212 },
@@ -6644,6 +6638,96 @@ theorem S026_actPositions :
       refs_a_2011_CLXIII,
 ].all
       (fun rs => rs.all (actPositionOk HuLaw.Index.actKeys)) = true := by
+  native_decide
+
+theorem S026_faultReasons :
+    #[
+      faults_a_2011_LXXVII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2011_LXXVII),
+      faults_a_2011_LXXX.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2011_LXXX),
+      faults_a_2011_LXXXIII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2011_LXXXIII),
+      faults_a_2011_LXXXIV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2011_LXXXIV),
+      faults_a_2011_LXXXV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2011_LXXXV),
+      faults_a_2011_XCIII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2011_XCIII),
+      faults_a_2011_XCVII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2011_XCVII),
+      faults_a_2011_CI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2011_CI),
+      faults_a_2011_CII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2011_CII),
+      faults_a_2011_CIII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2011_CIII),
+      faults_a_2011_CVI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2011_CVI),
+      faults_a_2011_CIX.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2011_CIX),
+      faults_a_2011_CX.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2011_CX),
+      faults_a_2011_CXI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2011_CXI),
+      faults_a_2011_CXII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2011_CXII),
+      faults_a_2011_CXVII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2011_CXVII),
+      faults_a_2011_CXVIII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2011_CXVIII),
+      faults_a_2011_CXIX.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2011_CXIX),
+      faults_a_2011_CXX.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2011_CXX),
+      faults_a_2011_CXXII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2011_CXXII),
+      faults_a_2011_CXXIII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2011_CXXIII),
+      faults_a_2011_CXXVII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2011_CXXVII),
+      faults_a_2011_CXXVIII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2011_CXXVIII),
+      faults_a_2011_CXXXII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2011_CXXXII),
+      faults_a_2011_CXXXIII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2011_CXXXIII),
+      faults_a_2011_CXXXVI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2011_CXXXVI),
+      faults_a_2011_CXXXVII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2011_CXXXVII),
+      faults_a_2011_CXXXVIII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2011_CXXXVIII),
+      faults_a_2011_CXXXIX.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2011_CXXXIX),
+      faults_a_2011_CXLII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2011_CXLII),
+      faults_a_2011_CXLIII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2011_CXLIII),
+      faults_a_2011_CXLIV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2011_CXLIV),
+      faults_a_2011_CXLV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2011_CXLV),
+      faults_a_2011_CLI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2011_CLI),
+      faults_a_2011_CLII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2011_CLII),
+      faults_a_2011_CLIV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2011_CLIV),
+      faults_a_2011_CLVII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2011_CLVII),
+      faults_a_2011_CLXI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2011_CLXI),
+      faults_a_2011_CLXII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2011_CLXII),
+      faults_a_2011_CLXIII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2011_CLXIII),
+].all id = true := by
+  native_decide
+
+theorem S026_sourceSites :
+    #[
+      sitesOk HuLaw.Keys.p_2011_LXXVII 164 refs_a_2011_LXXVII,
+      sitesOk HuLaw.Keys.p_2011_LXXX 37 refs_a_2011_LXXX,
+      sitesOk HuLaw.Keys.p_2011_LXXXIII 46 refs_a_2011_LXXXIII,
+      sitesOk HuLaw.Keys.p_2011_LXXXIV 94 refs_a_2011_LXXXIV,
+      sitesOk HuLaw.Keys.p_2011_LXXXV 465 refs_a_2011_LXXXV,
+      sitesOk HuLaw.Keys.p_2011_XCIII 123 refs_a_2011_XCIII,
+      sitesOk HuLaw.Keys.p_2011_XCVII 13 refs_a_2011_XCVII,
+      sitesOk HuLaw.Keys.p_2011_CI 24 refs_a_2011_CI,
+      sitesOk HuLaw.Keys.p_2011_CII 140 refs_a_2011_CII,
+      sitesOk HuLaw.Keys.p_2011_CIII 130 refs_a_2011_CIII,
+      sitesOk HuLaw.Keys.p_2011_CVI 243 refs_a_2011_CVI,
+      sitesOk HuLaw.Keys.p_2011_CIX 410 refs_a_2011_CIX,
+      sitesOk HuLaw.Keys.p_2011_CX 174 refs_a_2011_CX,
+      sitesOk HuLaw.Keys.p_2011_CXI 533 refs_a_2011_CXI,
+      sitesOk HuLaw.Keys.p_2011_CXII 1212 refs_a_2011_CXII,
+      sitesOk HuLaw.Keys.p_2011_CXVII 109 refs_a_2011_CXVII,
+      sitesOk HuLaw.Keys.p_2011_CXVIII 69 refs_a_2011_CXVIII,
+      sitesOk HuLaw.Keys.p_2011_CXIX 48 refs_a_2011_CXIX,
+      sitesOk HuLaw.Keys.p_2011_CXX 24 refs_a_2011_CXX,
+      sitesOk HuLaw.Keys.p_2011_CXXII 204 refs_a_2011_CXXII,
+      sitesOk HuLaw.Keys.p_2011_CXXIII 11 refs_a_2011_CXXIII,
+      sitesOk HuLaw.Keys.p_2011_CXXVII 43 refs_a_2011_CXXVII,
+      sitesOk HuLaw.Keys.p_2011_CXXVIII 724 refs_a_2011_CXXVIII,
+      sitesOk HuLaw.Keys.p_2011_CXXXII 450 refs_a_2011_CXXXII,
+      sitesOk HuLaw.Keys.p_2011_CXXXIII 120 refs_a_2011_CXXXIII,
+      sitesOk HuLaw.Keys.p_2011_CXXXVI 5 refs_a_2011_CXXXVI,
+      sitesOk HuLaw.Keys.p_2011_CXXXVII 43 refs_a_2011_CXXXVII,
+      sitesOk HuLaw.Keys.p_2011_CXXXVIII 29 refs_a_2011_CXXXVIII,
+      sitesOk HuLaw.Keys.p_2011_CXXXIX 152 refs_a_2011_CXXXIX,
+      sitesOk HuLaw.Keys.p_2011_CXLII 28 refs_a_2011_CXLII,
+      sitesOk HuLaw.Keys.p_2011_CXLIII 58 refs_a_2011_CXLIII,
+      sitesOk HuLaw.Keys.p_2011_CXLIV 76 refs_a_2011_CXLIV,
+      sitesOk HuLaw.Keys.p_2011_CXLV 49 refs_a_2011_CXLV,
+      sitesOk HuLaw.Keys.p_2011_CLI 521 refs_a_2011_CLI,
+      sitesOk HuLaw.Keys.p_2011_CLII 10 refs_a_2011_CLII,
+      sitesOk HuLaw.Keys.p_2011_CLIV 239 refs_a_2011_CLIV,
+      sitesOk HuLaw.Keys.p_2011_CLVII 6 refs_a_2011_CLVII,
+      sitesOk HuLaw.Keys.p_2011_CLXI 1241 refs_a_2011_CLXI,
+      sitesOk HuLaw.Keys.p_2011_CLXII 1461 refs_a_2011_CLXII,
+      sitesOk HuLaw.Keys.p_2011_CLXIII 487 refs_a_2011_CLXIII,
+].all id = true := by
   native_decide
 
 end HuLaw.Gen

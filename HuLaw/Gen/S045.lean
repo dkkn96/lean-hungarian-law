@@ -1,4 +1,6 @@
 import HuLaw.Index
+import HuLaw.Faults
+import HuLaw.Sites
 import HuLaw.Keys.K2011_CXCVI
 import HuLaw.Keys.K2007_CVI
 import HuLaw.Keys.K2021_CXXXII
@@ -146,6 +148,8 @@ import HuLaw.Keys.K2022_XLIV
 import HuLaw.Keys.K2022_XLV
 import HuLaw.Keys.K2022_XLVII
 import HuLaw.Keys.K2022_XLIX
+import HuLaw.Keys.K2022_XXXIV
+import HuLaw.Keys.K2022_XLVI
 
 set_option maxRecDepth 8192
 set_option maxHeartbeats 0
@@ -882,7 +886,7 @@ def refs_a_2021_CXL_c4 : Array Ref :=
   { site := "113/b", targetAct := "2021-CXL", target := "resz:2 A HONVÉDSÉG/fejezet:XIII GYAKORLATOK ÉS KIKÉPZÉSEK", actPos := 1805, provPos := 965 },
   { site := "113/b", targetAct := "2021-CXL", target := "resz:3 KATONAI VÁLSÁGKEZELÉS/fejezet:XV HONVÉDELMI VÁLSÁGHELYZET", actPos := 1805, provPos := 1002 },
   { site := "113/b", targetAct := "2021-CXL", target := "resz:3 KATONAI VÁLSÁGKEZELÉS/fejezet:XVI A VÁRATLAN TÁMADÁS ELHÁRÍTÁSA", actPos := 1805, provPos := 1020 },
-  { site := "113/b", targetAct := "2021-CXL", target := "alcim:11/A", actPos := 1805, provPos := 1110 },
+  { site := "113/b", targetAct := "2021-CXL", target := "resz:1 A HONVÉDELEM ALAPJAI/fejezet:II A HONVÉDELEM IRÁNYÍTÁSA/alcim:11/A A Honvéd Vezérkar főnökének normatív utasítása", actPos := 1805, provPos := 250 },
   { site := "113/c", targetAct := "AT", target := "cikk:XXXI/(3)", actPos := 1010, provPos := 233 },
   { site := "113/c", targetAct := "AT", target := "cikk:XXXI/(4)", actPos := 1010, provPos := 234 },
   { site := "113/c", targetAct := "AT", target := "cikk:XXXI/(5)", actPos := 1010, provPos := 235 },
@@ -935,7 +939,6 @@ def faults_a_2021_CXL_c0 : Array Ref :=
   { site := "17/A/d", targetAct := "2021-CXL", target := "17/c", actPos := 1805, provPos := 1110 },
   { site := "107/(2)/c", targetAct := "2021-CXL", target := "107/(7)", actPos := 1805, provPos := 1110 },
   { site := "113/a", targetAct := "2021-CXL", target := "113/(5)", actPos := 1805, provPos := 1110 },
-  { site := "113/b", targetAct := "2021-CXL", target := "alcim:11/A", actPos := 1805, provPos := 1110 },
   { site := "113/e", targetAct := "2021-CXL", target := "118/b", actPos := 1805, provPos := 1110 },
   { site := "113/e", targetAct := "2021-CXL", target := "113/(3)", actPos := 1805, provPos := 1110 },
   { site := "113/e", targetAct := "2021-CXL", target := "113/(5)", actPos := 1805, provPos := 1110 },
@@ -3210,7 +3213,7 @@ def refs_a_2022_XXII_c0 : Array Ref :=
   { site := "1/c", targetAct := "2007-LXXXVI", target := "act", actPos := 816, provPos := 0 },
   { site := "1/d", targetAct := "2008-XL", target := "act", actPos := 868, provPos := 0 },
   { site := "1/e", targetAct := "2011-CCIX", target := "act", actPos := 1099, provPos := 0 },
-  { site := "1/(2)", targetAct := "2022-XXII", target := "alcim:9/A", actPos := 1825, provPos := 653 },
+  { site := "1/(2)", targetAct := "2022-XXII", target := "fejezet:I A TERÜLETI KÖZIGAZGATÁS MŰKÖDÉSÉVEL ÖSSZEFÜGGŐ RENDELKEZÉSEK/alcim:9/A Kötelező csatlakozás az adatváltozás-kezelési szolgáltatáshoz", actPos := 1825, provPos := 229 },
   { site := "1/(2)/a", targetAct := "2003-C", target := "act", actPos := 623, provPos := 0 },
   { site := "1/(2)/b", targetAct := "2005-XVIII", target := "act", actPos := 683, provPos := 0 },
   { site := "1/(2)/c", targetAct := "2007-LXXXVI", target := "act", actPos := 816, provPos := 0 },
@@ -3477,7 +3480,6 @@ def refs_a_2022_XXII : Array Ref :=
 def faults_a_2022_XXII_c0 : Array Ref :=
 #[
   { site := "1/b", targetAct := "2005-XVIII", target := "3/r", actPos := 683, provPos := 622 },
-  { site := "1/(2)", targetAct := "2022-XXII", target := "alcim:9/A", actPos := 1825, provPos := 653 },
   { site := "15/(3)", targetAct := "2022-XXII", target := "15/(3)/b", actPos := 1825, provPos := 653 },
   { site := "15/(8)", targetAct := "1992-LXVI", target := "1/(1)/n:3", actPos := 163, provPos := 1098 },
   { site := "17/A/a", targetAct := "2005-XVIII", target := "3/r", actPos := 683, provPos := 622 },
@@ -4498,7 +4500,7 @@ def refs_a_2022_XXVII_c1 : Array Ref :=
   { site := "19/B/(2)", targetAct := "2022-XXVII", target := "19/A/(1)/n:10", actPos := 1828, provPos := 146 },
   { site := "19/B/(2)", targetAct := "2022-XXVII", target := "19/A/(1)/n:11", actPos := 1828, provPos := 147 },
   { site := "19/B/(2)", targetAct := "2022-XXVII", target := "19/A/(1)/n:12", actPos := 1828, provPos := 148 },
-  { site := "19/B/(4)", targetAct := "2022-XXVII", target := "alcim:7/A", actPos := 1828, provPos := 577 },
+  { site := "19/B/(4)", targetAct := "2022-XXVII", target := "resz:1 AZ INTEGRITÁS HATÓSÁG/fejezet:III A HATÓSÁG ELJÁRÁSA/alcim:7/A A Hatóság vagyonnyilatkozati vizsgálati eljárása", actPos := 1828, provPos := 134 },
   { site := "19/B/(6)", targetAct := "2017-CXXV", target := "10/(1)", actPos := 1487, provPos := 79 },
   { site := "19/B/(6)", targetAct := "2022-XXVII", target := "19/B/(4)", actPos := 1828, provPos := 181 },
   { site := "19/B/(7)", targetAct := "2022-XXVII", target := "19/B", actPos := 1828, provPos := 177 },
@@ -4709,7 +4711,6 @@ def refs_a_2022_XXVII : Array Ref :=
 def faults_a_2022_XXVII_c0 : Array Ref :=
 #[
   { site := "19/A/(9)", targetAct := "2022-XXVII", target := "19/A/(9)/b", actPos := 1828, provPos := 577 },
-  { site := "19/B/(4)", targetAct := "2022-XXVII", target := "alcim:7/A", actPos := 1828, provPos := 577 },
   { site := "24/(2)", targetAct := "2022-XXVII", target := "24/(2)/b", actPos := 1828, provPos := 577 },
   { site := "69/(2)", targetAct := "2022-XXVII", target := "92/c", actPos := 1828, provPos := 577 },
   { site := "69/(4)", targetAct := "2022-XXVII", target := "92/b", actPos := 1828, provPos := 577 },
@@ -5341,6 +5342,96 @@ theorem S045_actPositions :
       refs_a_2022_XLIX,
 ].all
       (fun rs => rs.all (actPositionOk HuLaw.Index.actKeys)) = true := by
+  native_decide
+
+theorem S045_faultReasons :
+    #[
+      faults_a_2021_CXXXII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2021_CXXXII),
+      faults_a_2021_CXXXIII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2021_CXXXIII),
+      faults_a_2021_CXXXVII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2021_CXXXVII),
+      faults_a_2021_CXXXVIII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2021_CXXXVIII),
+      faults_a_2021_CXXXIX.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2021_CXXXIX),
+      faults_a_2021_CXL.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2021_CXL),
+      faults_a_2021_CXLII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2021_CXLII),
+      faults_a_2021_CXLIII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2021_CXLIII),
+      faults_a_2021_CXLIV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2021_CXLIV),
+      faults_a_2021_CXLV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2021_CXLV),
+      faults_a_2021_CXLVI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2021_CXLVI),
+      faults_a_2021_CXLIX.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2021_CXLIX),
+      faults_a_2022_IV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2022_IV),
+      faults_a_2022_V.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2022_V),
+      faults_a_2022_VII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2022_VII),
+      faults_a_2022_VIII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2022_VIII),
+      faults_a_2022_IX.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2022_IX),
+      faults_a_2022_X.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2022_X),
+      faults_a_2022_XI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2022_XI),
+      faults_a_2022_XII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2022_XII),
+      faults_a_2022_XIII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2022_XIII),
+      faults_a_2022_XIV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2022_XIV),
+      faults_a_2022_XVI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2022_XVI),
+      faults_a_2022_XVII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2022_XVII),
+      faults_a_2022_XXI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2022_XXI),
+      faults_a_2022_XXII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2022_XXII),
+      faults_a_2022_XXIV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2022_XXIV),
+      faults_a_2022_XXV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2022_XXV),
+      faults_a_2022_XXVII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2022_XXVII),
+      faults_a_2022_XXXIII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2022_XXXIII),
+      faults_a_2022_XXXIV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2022_XXXIV),
+      faults_a_2022_XXXV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2022_XXXV),
+      faults_a_2022_XXXVI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2022_XXXVI),
+      faults_a_2022_XXXVII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2022_XXXVII),
+      faults_a_2022_XXXVIII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2022_XXXVIII),
+      faults_a_2022_XLIV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2022_XLIV),
+      faults_a_2022_XLV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2022_XLV),
+      faults_a_2022_XLVI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2022_XLVI),
+      faults_a_2022_XLVII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2022_XLVII),
+      faults_a_2022_XLIX.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2022_XLIX),
+].all id = true := by
+  native_decide
+
+theorem S045_sourceSites :
+    #[
+      sitesOk HuLaw.Keys.p_2021_CXXXII 102 refs_a_2021_CXXXII,
+      sitesOk HuLaw.Keys.p_2021_CXXXIII 121 refs_a_2021_CXXXIII,
+      sitesOk HuLaw.Keys.p_2021_CXXXVII 43 refs_a_2021_CXXXVII,
+      sitesOk HuLaw.Keys.p_2021_CXXXVIII 12 refs_a_2021_CXXXVIII,
+      sitesOk HuLaw.Keys.p_2021_CXXXIX 25 refs_a_2021_CXXXIX,
+      sitesOk HuLaw.Keys.p_2021_CXL 1110 refs_a_2021_CXL,
+      sitesOk HuLaw.Keys.p_2021_CXLII 66 refs_a_2021_CXLII,
+      sitesOk HuLaw.Keys.p_2021_CXLIII 207 refs_a_2021_CXLIII,
+      sitesOk HuLaw.Keys.p_2021_CXLIV 71 refs_a_2021_CXLIV,
+      sitesOk HuLaw.Keys.p_2021_CXLV 95 refs_a_2021_CXLV,
+      sitesOk HuLaw.Keys.p_2021_CXLVI 267 refs_a_2021_CXLVI,
+      sitesOk HuLaw.Keys.p_2021_CXLIX 58 refs_a_2021_CXLIX,
+      sitesOk HuLaw.Keys.p_2022_IV 346 refs_a_2022_IV,
+      sitesOk HuLaw.Keys.p_2022_V 245 refs_a_2022_V,
+      sitesOk HuLaw.Keys.p_2022_VII 169 refs_a_2022_VII,
+      sitesOk HuLaw.Keys.p_2022_VIII 14 refs_a_2022_VIII,
+      sitesOk HuLaw.Keys.p_2022_IX 13 refs_a_2022_IX,
+      sitesOk HuLaw.Keys.p_2022_X 13 refs_a_2022_X,
+      sitesOk HuLaw.Keys.p_2022_XI 14 refs_a_2022_XI,
+      sitesOk HuLaw.Keys.p_2022_XII 12 refs_a_2022_XII,
+      sitesOk HuLaw.Keys.p_2022_XIII 161 refs_a_2022_XIII,
+      sitesOk HuLaw.Keys.p_2022_XIV 9 refs_a_2022_XIV,
+      sitesOk HuLaw.Keys.p_2022_XVI 15 refs_a_2022_XVI,
+      sitesOk HuLaw.Keys.p_2022_XVII 161 refs_a_2022_XVII,
+      sitesOk HuLaw.Keys.p_2022_XXI 1634 refs_a_2022_XXI,
+      sitesOk HuLaw.Keys.p_2022_XXII 653 refs_a_2022_XXII,
+      sitesOk HuLaw.Keys.p_2022_XXIV 352 refs_a_2022_XXIV,
+      sitesOk HuLaw.Keys.p_2022_XXV 491 refs_a_2022_XXV,
+      sitesOk HuLaw.Keys.p_2022_XXVII 577 refs_a_2022_XXVII,
+      sitesOk HuLaw.Keys.p_2022_XXXIII 13 refs_a_2022_XXXIII,
+      sitesOk HuLaw.Keys.p_2022_XXXIV 19 refs_a_2022_XXXIV,
+      sitesOk HuLaw.Keys.p_2022_XXXV 14 refs_a_2022_XXXV,
+      sitesOk HuLaw.Keys.p_2022_XXXVI 15 refs_a_2022_XXXVI,
+      sitesOk HuLaw.Keys.p_2022_XXXVII 10 refs_a_2022_XXXVII,
+      sitesOk HuLaw.Keys.p_2022_XXXVIII 20 refs_a_2022_XXXVIII,
+      sitesOk HuLaw.Keys.p_2022_XLIV 376 refs_a_2022_XLIV,
+      sitesOk HuLaw.Keys.p_2022_XLV 206 refs_a_2022_XLV,
+      sitesOk HuLaw.Keys.p_2022_XLVI 5 refs_a_2022_XLVI,
+      sitesOk HuLaw.Keys.p_2022_XLVII 29 refs_a_2022_XLVII,
+      sitesOk HuLaw.Keys.p_2022_XLIX 12 refs_a_2022_XLIX,
+].all id = true := by
   native_decide
 
 end HuLaw.Gen

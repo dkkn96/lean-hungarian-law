@@ -1,4 +1,6 @@
 import HuLaw.Index
+import HuLaw.Faults
+import HuLaw.Sites
 import HuLaw.Keys.K2025_CIII
 import HuLaw.Keys.K2025_CIV
 import HuLaw.Keys.K2005_L
@@ -82,6 +84,8 @@ import HuLaw.Keys.K2018_CXXV
 import HuLaw.Keys.K2011_CXII
 import HuLaw.Keys.K2025_XCII
 import HuLaw.Keys.K2026_LIII
+import HuLaw.Keys.K2025_CXIII
+import HuLaw.Keys.K2026_XV
 
 set_option maxRecDepth 8192
 set_option maxHeartbeats 0
@@ -2640,6 +2644,96 @@ theorem S050_actPositions :
       refs_a_2026_LIII,
 ].all
       (fun rs => rs.all (actPositionOk HuLaw.Index.actKeys)) = true := by
+  native_decide
+
+theorem S050_faultReasons :
+    #[
+      faults_a_2025_CIII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2025_CIII),
+      faults_a_2025_CIV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2025_CIV),
+      faults_a_2025_CV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2025_CV),
+      faults_a_2025_CVI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2025_CVI),
+      faults_a_2025_CVII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2025_CVII),
+      faults_a_2025_CVIII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2025_CVIII),
+      faults_a_2025_CIX.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2025_CIX),
+      faults_a_2025_CXI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2025_CXI),
+      faults_a_2025_CXIII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2025_CXIII),
+      faults_a_2025_CXIV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2025_CXIV),
+      faults_a_2025_CXV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2025_CXV),
+      faults_a_2025_CXVI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2025_CXVI),
+      faults_a_2025_CXXVIII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2025_CXXVIII),
+      faults_a_2025_CXXXV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2025_CXXXV),
+      faults_a_2025_CXXXVI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2025_CXXXVI),
+      faults_a_2026_I.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2026_I),
+      faults_a_2026_II.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2026_II),
+      faults_a_2026_IV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2026_IV),
+      faults_a_2026_V.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2026_V),
+      faults_a_2026_VI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2026_VI),
+      faults_a_2026_VII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2026_VII),
+      faults_a_2026_VIII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2026_VIII),
+      faults_a_2026_IX.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2026_IX),
+      faults_a_2026_X.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2026_X),
+      faults_a_2026_XIII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2026_XIII),
+      faults_a_2026_XIV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2026_XIV),
+      faults_a_2026_XV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2026_XV),
+      faults_a_2026_XVI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2026_XVI),
+      faults_a_2026_XVIII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2026_XVIII),
+      faults_a_2026_XXI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2026_XXI),
+      faults_a_2026_XXIV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2026_XXIV),
+      faults_a_2026_XXVII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2026_XXVII),
+      faults_a_2026_XXX.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2026_XXX),
+      faults_a_2026_XXXIV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2026_XXXIV),
+      faults_a_2026_XXXV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2026_XXXV),
+      faults_a_2026_XLVI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2026_XLVI),
+      faults_a_2026_XLIX.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2026_XLIX),
+      faults_a_2026_L.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2026_L),
+      faults_a_2026_LI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2026_LI),
+      faults_a_2026_LIII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2026_LIII),
+].all id = true := by
+  native_decide
+
+theorem S050_sourceSites :
+    #[
+      sitesOk HuLaw.Keys.p_2025_CIII 14 refs_a_2025_CIII,
+      sitesOk HuLaw.Keys.p_2025_CIV 15 refs_a_2025_CIV,
+      sitesOk HuLaw.Keys.p_2025_CV 14 refs_a_2025_CV,
+      sitesOk HuLaw.Keys.p_2025_CVI 12 refs_a_2025_CVI,
+      sitesOk HuLaw.Keys.p_2025_CVII 21 refs_a_2025_CVII,
+      sitesOk HuLaw.Keys.p_2025_CVIII 14 refs_a_2025_CVIII,
+      sitesOk HuLaw.Keys.p_2025_CIX 13 refs_a_2025_CIX,
+      sitesOk HuLaw.Keys.p_2025_CXI 29 refs_a_2025_CXI,
+      sitesOk HuLaw.Keys.p_2025_CXIII 4 refs_a_2025_CXIII,
+      sitesOk HuLaw.Keys.p_2025_CXIV 65 refs_a_2025_CXIV,
+      sitesOk HuLaw.Keys.p_2025_CXV 28 refs_a_2025_CXV,
+      sitesOk HuLaw.Keys.p_2025_CXVI 59 refs_a_2025_CXVI,
+      sitesOk HuLaw.Keys.p_2025_CXXVIII 113 refs_a_2025_CXXVIII,
+      sitesOk HuLaw.Keys.p_2025_CXXXV 34 refs_a_2025_CXXXV,
+      sitesOk HuLaw.Keys.p_2025_CXXXVI 59 refs_a_2025_CXXXVI,
+      sitesOk HuLaw.Keys.p_2026_I 12 refs_a_2026_I,
+      sitesOk HuLaw.Keys.p_2026_II 16 refs_a_2026_II,
+      sitesOk HuLaw.Keys.p_2026_IV 14 refs_a_2026_IV,
+      sitesOk HuLaw.Keys.p_2026_V 12 refs_a_2026_V,
+      sitesOk HuLaw.Keys.p_2026_VI 14 refs_a_2026_VI,
+      sitesOk HuLaw.Keys.p_2026_VII 13 refs_a_2026_VII,
+      sitesOk HuLaw.Keys.p_2026_VIII 14 refs_a_2026_VIII,
+      sitesOk HuLaw.Keys.p_2026_IX 13 refs_a_2026_IX,
+      sitesOk HuLaw.Keys.p_2026_X 12 refs_a_2026_X,
+      sitesOk HuLaw.Keys.p_2026_XIII 43 refs_a_2026_XIII,
+      sitesOk HuLaw.Keys.p_2026_XIV 287 refs_a_2026_XIV,
+      sitesOk HuLaw.Keys.p_2026_XV 8 refs_a_2026_XV,
+      sitesOk HuLaw.Keys.p_2026_XVI 31 refs_a_2026_XVI,
+      sitesOk HuLaw.Keys.p_2026_XVIII 231 refs_a_2026_XVIII,
+      sitesOk HuLaw.Keys.p_2026_XXI 58 refs_a_2026_XXI,
+      sitesOk HuLaw.Keys.p_2026_XXIV 30 refs_a_2026_XXIV,
+      sitesOk HuLaw.Keys.p_2026_XXVII 70 refs_a_2026_XXVII,
+      sitesOk HuLaw.Keys.p_2026_XXX 17 refs_a_2026_XXX,
+      sitesOk HuLaw.Keys.p_2026_XXXIV 809 refs_a_2026_XXXIV,
+      sitesOk HuLaw.Keys.p_2026_XXXV 112 refs_a_2026_XXXV,
+      sitesOk HuLaw.Keys.p_2026_XLVI 251 refs_a_2026_XLVI,
+      sitesOk HuLaw.Keys.p_2026_XLIX 298 refs_a_2026_XLIX,
+      sitesOk HuLaw.Keys.p_2026_L 13 refs_a_2026_L,
+      sitesOk HuLaw.Keys.p_2026_LI 155 refs_a_2026_LI,
+      sitesOk HuLaw.Keys.p_2026_LIII 37 refs_a_2026_LIII,
+].all id = true := by
   native_decide
 
 end HuLaw.Gen

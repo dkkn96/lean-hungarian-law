@@ -1,4 +1,6 @@
 import HuLaw.Index
+import HuLaw.Faults
+import HuLaw.Sites
 import HuLaw.Keys.K2023_LXV
 import HuLaw.Keys.K2023_LXVI
 import HuLaw.Keys.K2023_LXVII
@@ -120,6 +122,8 @@ import HuLaw.Keys.K2021_IX
 import HuLaw.Keys.K2004_I
 import HuLaw.Keys.K2001_LXII
 import HuLaw.Keys.K2024_XXXIII
+import HuLaw.Keys.K2023_LXXVIII
+import HuLaw.Keys.K2024_V
 
 set_option maxRecDepth 8192
 set_option maxHeartbeats 0
@@ -2712,7 +2716,7 @@ def refs_a_2023_XC_c7 : Array Ref :=
   { site := "146/(7)", targetAct := "2023-XC", target := "146/(3)", actPos := 1897, provPos := 1461 },
   { site := "146/(7)", targetAct := "2023-XC", target := "146/(2)/e", actPos := 1897, provPos := 1460 },
   { site := "146/(8)", targetAct := "2023-XC", target := "146/(7)", actPos := 1897, provPos := 1470 },
-  { site := "147/(2)", targetAct := "2016-CLVI", target := "alcim:6/B", actPos := 1418, provPos := 233 },
+  { site := "147/(2)", targetAct := "2016-CLVI", target := "part:ADATSZOLGÁLTATÁS/alcim:6/B A szálláshely-szolgáltatást igénybe vevők bejelentkezésével kapcsolatos", actPos := 1418, provPos := 150 },
   { site := "147/(2)", targetAct := "2016-CLVI", target := "act", actPos := 1418, provPos := 0 },
   { site := "147/(3)", targetAct := "2023-XC", target := "147/(2)", actPos := 1897, provPos := 1482 },
   { site := "147/A", targetAct := "2023-XC", target := "147/A/(8)", actPos := 1897, provPos := 3037 },
@@ -3397,7 +3401,6 @@ def faults_a_2023_XC_c1 : Array Ref :=
   { site := "68/(1)", targetAct := "2023-XC", target := "68/(1)/c", actPos := 1897, provPos := 3037 },
   { site := "132/(2)", targetAct := "2023-XC", target := "132/(2)/b", actPos := 1897, provPos := 3037 },
   { site := "132/(9)", targetAct := "2023-XC", target := "132/(9)/f", actPos := 1897, provPos := 3037 },
-  { site := "147/(2)", targetAct := "2016-CLVI", target := "alcim:6/B", actPos := 1418, provPos := 233 },
   { site := "147/A", targetAct := "2023-XC", target := "147/A/(8)", actPos := 1897, provPos := 3037 },
   { site := "150/(1)/b/be", targetAct := "2023-XC", target := "150/(1)/e", actPos := 1897, provPos := 3037 },
   { site := "150/(1)/b/be", targetAct := "2023-XC", target := "150/(1)/f", actPos := 1897, provPos := 3037 },
@@ -3454,11 +3457,11 @@ def faults_a_2023_XC_c1 : Array Ref :=
   { site := "286/(15)", targetAct := "2007-II", target := "fejezet:I", actPos := 2048, provPos := 0 },
   { site := "286/(16)", targetAct := "2007-II", target := "fejezet:IX", actPos := 2048, provPos := 0 },
   { site := "286/(16)", targetAct := "2007-II", target := "act", actPos := 2048, provPos := 0 },
+  { site := "291/a", targetAct := "2023-XC", target := "350/b", actPos := 1897, provPos := 3037 },
 ]
 
 def faults_a_2023_XC_c2 : Array Ref :=
 #[
-  { site := "291/a", targetAct := "2023-XC", target := "350/b", actPos := 1897, provPos := 3037 },
   { site := "291/a", targetAct := "2023-XC", target := "350/d", actPos := 1897, provPos := 3037 },
   { site := "291/a", targetAct := "2023-XC", target := "350/f", actPos := 1897, provPos := 3037 },
   { site := "291/a", targetAct := "2023-XC", target := "350/g", actPos := 1897, provPos := 3037 },
@@ -7987,6 +7990,96 @@ theorem S047_actPositions :
       refs_a_2024_XXXIII,
 ].all
       (fun rs => rs.all (actPositionOk HuLaw.Index.actKeys)) = true := by
+  native_decide
+
+theorem S047_faultReasons :
+    #[
+      faults_a_2023_LXV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2023_LXV),
+      faults_a_2023_LXVI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2023_LXVI),
+      faults_a_2023_LXVII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2023_LXVII),
+      faults_a_2023_LXVIII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2023_LXVIII),
+      faults_a_2023_LXIX.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2023_LXIX),
+      faults_a_2023_LXX.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2023_LXX),
+      faults_a_2023_LXXI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2023_LXXI),
+      faults_a_2023_LXXIV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2023_LXXIV),
+      faults_a_2023_LXXV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2023_LXXV),
+      faults_a_2023_LXXVIII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2023_LXXVIII),
+      faults_a_2023_LXXIX.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2023_LXXIX),
+      faults_a_2023_LXXX.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2023_LXXX),
+      faults_a_2023_LXXXI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2023_LXXXI),
+      faults_a_2023_LXXXIII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2023_LXXXIII),
+      faults_a_2023_LXXXIV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2023_LXXXIV),
+      faults_a_2023_LXXXVII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2023_LXXXVII),
+      faults_a_2023_LXXXIX.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2023_LXXXIX),
+      faults_a_2023_XC.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2023_XC),
+      faults_a_2023_XCII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2023_XCII),
+      faults_a_2023_C.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2023_C),
+      faults_a_2023_CI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2023_CI),
+      faults_a_2023_CII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2023_CII),
+      faults_a_2023_CIII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2023_CIII),
+      faults_a_2023_CIV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2023_CIV),
+      faults_a_2023_CV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2023_CV),
+      faults_a_2023_CVIII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2023_CVIII),
+      faults_a_2024_I.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2024_I),
+      faults_a_2024_III.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2024_III),
+      faults_a_2024_IV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2024_IV),
+      faults_a_2024_V.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2024_V),
+      faults_a_2024_VI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2024_VI),
+      faults_a_2024_VII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2024_VII),
+      faults_a_2024_XII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2024_XII),
+      faults_a_2024_XXI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2024_XXI),
+      faults_a_2024_XXII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2024_XXII),
+      faults_a_2024_XXIII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2024_XXIII),
+      faults_a_2024_XXV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2024_XXV),
+      faults_a_2024_XXIX.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2024_XXIX),
+      faults_a_2024_XXXII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2024_XXXII),
+      faults_a_2024_XXXIII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2024_XXXIII),
+].all id = true := by
+  native_decide
+
+theorem S047_sourceSites :
+    #[
+      sitesOk HuLaw.Keys.p_2023_LXV 13 refs_a_2023_LXV,
+      sitesOk HuLaw.Keys.p_2023_LXVI 13 refs_a_2023_LXVI,
+      sitesOk HuLaw.Keys.p_2023_LXVII 13 refs_a_2023_LXVII,
+      sitesOk HuLaw.Keys.p_2023_LXVIII 13 refs_a_2023_LXVIII,
+      sitesOk HuLaw.Keys.p_2023_LXIX 615 refs_a_2023_LXIX,
+      sitesOk HuLaw.Keys.p_2023_LXX 189 refs_a_2023_LXX,
+      sitesOk HuLaw.Keys.p_2023_LXXI 13 refs_a_2023_LXXI,
+      sitesOk HuLaw.Keys.p_2023_LXXIV 56 refs_a_2023_LXXIV,
+      sitesOk HuLaw.Keys.p_2023_LXXV 27 refs_a_2023_LXXV,
+      sitesOk HuLaw.Keys.p_2023_LXXVIII 6 refs_a_2023_LXXVIII,
+      sitesOk HuLaw.Keys.p_2023_LXXIX 14 refs_a_2023_LXXIX,
+      sitesOk HuLaw.Keys.p_2023_LXXX 13 refs_a_2023_LXXX,
+      sitesOk HuLaw.Keys.p_2023_LXXXI 13 refs_a_2023_LXXXI,
+      sitesOk HuLaw.Keys.p_2023_LXXXIII 272 refs_a_2023_LXXXIII,
+      sitesOk HuLaw.Keys.p_2023_LXXXIV 754 refs_a_2023_LXXXIV,
+      sitesOk HuLaw.Keys.p_2023_LXXXVII 95 refs_a_2023_LXXXVII,
+      sitesOk HuLaw.Keys.p_2023_LXXXIX 207 refs_a_2023_LXXXIX,
+      sitesOk HuLaw.Keys.p_2023_XC 3037 refs_a_2023_XC,
+      sitesOk HuLaw.Keys.p_2023_XCII 10 refs_a_2023_XCII,
+      sitesOk HuLaw.Keys.p_2023_C 2935 refs_a_2023_C,
+      sitesOk HuLaw.Keys.p_2023_CI 821 refs_a_2023_CI,
+      sitesOk HuLaw.Keys.p_2023_CII 487 refs_a_2023_CII,
+      sitesOk HuLaw.Keys.p_2023_CIII 1315 refs_a_2023_CIII,
+      sitesOk HuLaw.Keys.p_2023_CIV 214 refs_a_2023_CIV,
+      sitesOk HuLaw.Keys.p_2023_CV 107 refs_a_2023_CV,
+      sitesOk HuLaw.Keys.p_2023_CVIII 594 refs_a_2023_CVIII,
+      sitesOk HuLaw.Keys.p_2024_I 13 refs_a_2024_I,
+      sitesOk HuLaw.Keys.p_2024_III 12 refs_a_2024_III,
+      sitesOk HuLaw.Keys.p_2024_IV 14 refs_a_2024_IV,
+      sitesOk HuLaw.Keys.p_2024_V 6 refs_a_2024_V,
+      sitesOk HuLaw.Keys.p_2024_VI 13 refs_a_2024_VI,
+      sitesOk HuLaw.Keys.p_2024_VII 124 refs_a_2024_VII,
+      sitesOk HuLaw.Keys.p_2024_XII 343 refs_a_2024_XII,
+      sitesOk HuLaw.Keys.p_2024_XXI 13 refs_a_2024_XXI,
+      sitesOk HuLaw.Keys.p_2024_XXII 14 refs_a_2024_XXII,
+      sitesOk HuLaw.Keys.p_2024_XXIII 11 refs_a_2024_XXIII,
+      sitesOk HuLaw.Keys.p_2024_XXV 155 refs_a_2024_XXV,
+      sitesOk HuLaw.Keys.p_2024_XXIX 255 refs_a_2024_XXIX,
+      sitesOk HuLaw.Keys.p_2024_XXXII 199 refs_a_2024_XXXII,
+      sitesOk HuLaw.Keys.p_2024_XXXIII 10 refs_a_2024_XXXIII,
+].all id = true := by
   native_decide
 
 end HuLaw.Gen

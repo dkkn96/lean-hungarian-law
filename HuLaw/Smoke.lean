@@ -1,4 +1,6 @@
 import HuLaw.Basic
+import HuLaw.FaultSpec
+import HuLaw.Sites
 
 /-!
 Hand-written check that the resolver accepts a real index and rejects
@@ -49,6 +51,42 @@ theorem missing_act_sentinel :
     actPositionOk actKeys missing = true ∧
     actPositionOk actKeys { missing with actPos := 3 } = false ∧
     actPositionOk actKeys { missing with targetAct := "AT" } = false := by
+  decide
+
+private def atPosition (act : String) (i : Nat) : Option String := (lookup act)[i]?
+
+private def miss : Ref := refs[2]'(by decide)
+
+theorem fault_sentinels :
+    faultOkAt actKeys.size atPosition miss = true ∧
+    faultOkAt actKeys.size atPosition missing = true ∧
+    faultOkAt actKeys.size atPosition { missing with provPos := 1 } = false ∧
+    faultOkAt actKeys.size atPosition { miss with provPos := 0 } = false ∧
+    faultOkAt actKeys.size atPosition { miss with provPos := 2 } = false ∧
+    faultOkAt actKeys.size atPosition { miss with provPos := 4 } = false := by
+  decide
+
+-- A reference to a real key can pass the previous comparison if both arrays
+-- have the same incorrect out-of-bounds index.
+private def falseMiss : Ref := { miss with target := "6:519" }
+
+theorem present_key_marked_missing :
+    unresolvedAt atPosition #[falseMiss] = #[falseMiss] ∧
+    faultOkAt actKeys.size atPosition falseMiss = false := by
+  decide
+
+theorem internal_gap_in_lookup :
+    faultOkAt actKeys.size (fun act i => if i == 1 then none else atPosition act i) miss = false := by
+  decide
+
+private def hostKey (i : Nat) : Option String := #["act", "1", "1/A", "2"][i]?
+
+theorem source_sites :
+    sitesOk hostKey 4 refs = true ∧
+    sitesOk hostKey 0 #[] = true ∧
+    sitesOk hostKey 3 refs = false ∧
+    sitesOk hostKey 4 #[{ miss with site := "3" }] = false ∧
+    sitesOk hostKey 4 #[miss, stale] = false := by
   decide
 
 end HuLaw.Smoke
