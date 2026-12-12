@@ -489,13 +489,38 @@ def golden() -> None:
     if len(local_refs) != 1 or local_refs[0].target_act == "2017-CLIII":
         failed += 1
         print("FAIL local declaration did not suppress the official short name")
+    # The same two-part short name can designate different Acts in different hosts.
+    definition = "2099. évi II. törvény (a továbbiakban: Példa. tv.)"
+    other = "2099. évi III. törvény (a továbbiakban: Példa. tv.)"
+    local_cases = [
+        (definition, "Példa. tv. 7. §", [("2099-II", "7")]),
+        (other, "Példa. tv. 7. §", [("2099-III", "7")]),
+        (definition, "Példa. tv. 7–8. §", [("2099-II", "7"), ("2099-II", "8")]),
+        (definition, "Példa. tv. 7. és 8. §", [("2099-II", "7"), ("2099-II", "8")]),
+        (definition, "Példa. tv. 7. § és a 8. §", [("2099-II", "7"), ("2099-I", "8")]),
+        (definition, "Példa. tv. szerint a 7. §", [("2099-I", "7")]),
+        (definition, "MásPélda. tv. 7. §", [("2099-I", "7")]),
+        (definition + " " + other, "Példa. tv. 7. §", [("2099-I", "7")]),
+        (definition + " " + definition, "Példa. tv. 7. §", [("2099-II", "7")]),
+        ("Példa törvény (a továbbiakban: Példa. tv.)", "Példa. tv. 7. §", [("2099-I", "7")]),
+        (definition.replace("továbbiakban:", "továbbiakban együtt:"), "Példa. tv. 7. §", [("2099-I", "7")]),
+        ("", "Példa. tv. 7. §", [("2099-I", "7")]),
+    ]
+    for declaration, citation, expected in local_cases:
+        units = read_units(f"1. § A {declaration}\n2. § {citation}", False)
+        host.provs = build_provisions(units, host.key, False)
+        cite_act(host, {})
+        got = [(r.target_act, r.target) for r in host.refs if r.site == "2"]
+        if got != expected:
+            failed += 1
+            print("FAIL local short name", declaration, citation, got, expected)
     if failed:
         raise SystemExit(f"{failed} golden cases failed")
     print(
         f"golden ok ({len(cases)} citation cases, {len(resolution_cases)} resolution cases, "
         f"{len(numbering_cases)} numbering cases, {len(chapter_cases)} chapter cases, "
         f"{len(heading_cases)} heading cases, {len(decree_cases) + len(lists) + len(stops)} decree cases, "
-        f"{len(avt_cases) + 1} Avt cases)"
+        f"{len(avt_cases) + 1} Avt cases, {len(local_cases)} local short name cases)"
     )
 
 

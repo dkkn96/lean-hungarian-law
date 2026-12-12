@@ -46,7 +46,11 @@ SEED_ABBREV = {
 # Statutory short names that may introduce a section directly when global
 # abbreviation lookup is inconclusive. See Act 2017-CLIII, § 132.
 SECTION_SHORT_NAMES = {"Avt": "2017-CLIII"}
-DIRECT_SHORT_NAME_RE = re.compile(r"(?<![\w.])([A-ZÁÉÍÓÖŐÚÜŰ]\w*)\.[ \t]+(?=\d)")
+SHORT_TOKEN = r"[A-ZÁÉÍÓÖŐÚÜŰ]\w*"
+DIRECT_SHORT_NAME_RE = re.compile(rf"(?<![\w.])({SHORT_TOKEN}(?:\. tv)?)\.[ \t]+(?=\d)")
+TV_DECLARATION_RE = re.compile(
+    rf"\(\s*a továbbiakban(?P<joint>\s+együtt)?\s*:\s*(?P<name>{SHORT_TOKEN}\. tv)\.\s*\)"
+)
 
 ACT_RE = re.compile(
     r"(?<!\d)(?P<year>\d{4})\.\s*évi\s+(?P<roman>[IVXLCDM]+)\.\s*törvény\w*",
@@ -1408,6 +1412,26 @@ def inherited_act(
     return None
 
 
+def local_tv_names(provs: list[Prov]) -> dict[str, str]:
+    """Only unambiguous two-part short names defined next to a numbered Act."""
+    targets: dict[str, set[str]] = {}
+    for prov in provs:
+        if prov.quoted or ". tv." not in prov.text or "továbbiakban" not in prov.text:
+            continue
+        for definition in TV_DECLARATION_RE.finditer(prov.text):
+            before = prov.text[:definition.start()].rstrip()
+            acts = list(ACT_RE.finditer(before))
+            target = ""
+            if not definition["joint"] and acts and acts[-1].end() == len(before):
+                last = acts[-1]
+                roman = roman_of(last["roman"])
+                if roman:
+                    target = f"{last['year']}-{roman}"
+            # A collective or title-only definition also blocks a conflicting use.
+            targets.setdefault(definition["name"], set()).add(target)
+    return {name: next(iter(keys)) for name, keys in targets.items() if len(keys) == 1 and "" not in keys}
+
+
 def cite_act(act: Act, abbrev: dict[str, str]) -> None:
     sections = section_list(act.provs)
     # A numbered definition in this Act can qualify or contradict an official
@@ -1420,6 +1444,7 @@ def cite_act(act: Act, abbrev: dict[str, str]) -> None:
             for name, target in abbrev_declarations(prov.text, ""):
                 if target and name in fallbacks and target != fallbacks[name]:
                     del fallbacks[name]
+    fallbacks.update(local_tv_names(act.provs))
     is_at = act.key == "AT"
     text_of = {prov.key: prov.text for prov in act.provs}
     parent_of = {prov.key: prov.parent for prov in act.provs}
