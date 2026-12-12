@@ -90,6 +90,12 @@ In the integrated snapshot this restores 14 formerly missing targets, refines si
 
 A line starting with a full numbered Act citation keeps its year as citation text. The isolated test removes 101 spurious four-digit point keys in six Acts, including 96 in Act 2010-XV. A genuine point with a four-digit label is still accepted.
 
+### Ownership in long lists and missing paragraph numbers
+
+Act 2017-CLII, § 23(4) contains two separate lists of sections under Acts 1978-IV and 2012-C. The start of each list eventually falls outside the 180-character lookback window. Carry the explicitly numbered Act through consecutive section groups joined by punctuation or a list conjunction. Stop on intervening prose, line breaks or another named Act. The isolated change affects 109 targets at three source sites. Of these, 72 resolve, 31 point to absent Acts and six point to paragraphs of §§ 249 and 379 of 2012-C. The two section labels exist in this snapshot but have no operative text or indexed paragraphs.
+
+A citation such as the two disjoint lists in 2005-CXXXV, § 15 can identify the section and the point letters without naming a paragraph. The resolver can recover the omitted paragraph only if the cited section has a single paragraph with lettered points, no competing top-level letters, and all cited letters occur in that paragraph. Both lists now reach § 83(1) of 2012-II. This structural inference affects 237 references at 77 sites, including four references to vacant points. Bare letters and incomplete lists are excluded. Review the intended historical edition and scope of the citation separately.
+
 ## Read by hand, and what they were
 
 The samples below were read in the snapshot. Two of them were also read on the NJT page named. They are not counted as defects in the Acts.

@@ -78,9 +78,22 @@ def main():
     own = Counter(("2010-CLXXXV", f"57/(2)/{label}", "hit") for label in "abcde")
     require(destinations("2010-CLXXXV", "57/(3)", "57") == own, "preserve only the five explicit § 57 points")
     for site in ("15/(1)/e", "15/(2)/b"):
-        letters = Counter(("2012-II", "83/" + letter, "miss_prov") for letter in "bcdehi")
+        letters = Counter(("2012-II", "83/(1)/" + letter, "hit") for letter in "bcdehi")
         require(destinations("2005-CXXXV", site, "83") == letters, f"disjoint ranges at {site}")
     print("Letter lists: 15 mixed targets and two disjoint lists with no extra f) or g)")
+
+    # Two distinct codes are named in the same provision, each followed by a list.
+    long_groups = destinations("2017-CLII", "23/(4)")
+    for owner, target, status in (
+        ("1978-IV", "258/C/(2)", "miss_act"),
+        ("2012-C", "186/(1)", "hit"),
+        ("2012-C", "249/(1)", "miss_prov"),
+        ("2012-C", "379/(6)", "miss_prov"),
+    ):
+        require(long_groups[owner, target, status] == 1, f"qualified list at {owner} {target}")
+        require(not any(a == "2017-CLII" and key == target for a, key, _ in long_groups),
+                f"duplicate host citation at {target}")
+    print("Long lists: distinct owners preserved across the two named Acts")
 
 
 if __name__ == "__main__":
