@@ -1,5 +1,6 @@
 import HuLaw.Index
 import HuLaw.Faults
+import HuLaw.Sites
 import HuLaw.Keys.K1998_XX
 import HuLaw.Keys.K2023_C
 import HuLaw.Keys.K1998_XXVI
@@ -86,6 +87,20 @@ import HuLaw.Keys.K1999_XII
 import HuLaw.Keys.K1995_XVI
 import HuLaw.Keys.K1999_XIV
 import HuLaw.Keys.K1999_XVI
+import HuLaw.Keys.K1998_XV
+import HuLaw.Keys.K1998_XVI
+import HuLaw.Keys.K1998_XLII
+import HuLaw.Keys.K1998_XLIII
+import HuLaw.Keys.K1998_L
+import HuLaw.Keys.K1998_LI
+import HuLaw.Keys.K1998_LIII
+import HuLaw.Keys.K1999_IV
+import HuLaw.Keys.K1999_V
+import HuLaw.Keys.K1999_VIII
+import HuLaw.Keys.K1999_IX
+import HuLaw.Keys.K1999_XIII
+import HuLaw.Keys.K1999_XV
+import HuLaw.Keys.K1999_XVII
 
 set_option maxRecDepth 8192
 set_option maxHeartbeats 0
@@ -3635,6 +3650,51 @@ theorem S009_faultReasons :
       faults_a_1999_XV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_1999_XV),
       faults_a_1999_XVI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_1999_XVI),
       faults_a_1999_XVII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_1999_XVII),
+].all id = true := by
+  native_decide
+
+theorem S009_sourceSites :
+    #[
+      sitesOk HuLaw.Keys.p_1998_XV 32 refs_a_1998_XV,
+      sitesOk HuLaw.Keys.p_1998_XVI 21 refs_a_1998_XVI,
+      sitesOk HuLaw.Keys.p_1998_XX 57 refs_a_1998_XX,
+      sitesOk HuLaw.Keys.p_1998_XXVI 254 refs_a_1998_XXVI,
+      sitesOk HuLaw.Keys.p_1998_XXVII 361 refs_a_1998_XXVII,
+      sitesOk HuLaw.Keys.p_1998_XXVIII 465 refs_a_1998_XXVIII,
+      sitesOk HuLaw.Keys.p_1998_XXXIX 121 refs_a_1998_XXXIX,
+      sitesOk HuLaw.Keys.p_1998_XLII 70 refs_a_1998_XLII,
+      sitesOk HuLaw.Keys.p_1998_XLIII 19 refs_a_1998_XLIII,
+      sitesOk HuLaw.Keys.p_1998_XLIV 48 refs_a_1998_XLIV,
+      sitesOk HuLaw.Keys.p_1998_XLVI 35 refs_a_1998_XLVI,
+      sitesOk HuLaw.Keys.p_1998_XLVII 11 refs_a_1998_XLVII,
+      sitesOk HuLaw.Keys.p_1998_XLVIII 128 refs_a_1998_XLVIII,
+      sitesOk HuLaw.Keys.p_1998_XLIX 47 refs_a_1998_XLIX,
+      sitesOk HuLaw.Keys.p_1998_L 62 refs_a_1998_L,
+      sitesOk HuLaw.Keys.p_1998_LI 13 refs_a_1998_LI,
+      sitesOk HuLaw.Keys.p_1998_LIII 8 refs_a_1998_LIII,
+      sitesOk HuLaw.Keys.p_1998_LIV 64 refs_a_1998_LIV,
+      sitesOk HuLaw.Keys.p_1998_LV 66 refs_a_1998_LV,
+      sitesOk HuLaw.Keys.p_1998_LXX 112 refs_a_1998_LXX,
+      sitesOk HuLaw.Keys.p_1998_LXXV 13 refs_a_1998_LXXV,
+      sitesOk HuLaw.Keys.p_1998_LXXXIV 430 refs_a_1998_LXXXIV,
+      sitesOk HuLaw.Keys.p_1998_XC 803 refs_a_1998_XC,
+      sitesOk HuLaw.Keys.p_1998_XCI 208 refs_a_1998_XCI,
+      sitesOk HuLaw.Keys.p_1999_I 21 refs_a_1999_I,
+      sitesOk HuLaw.Keys.p_1999_II 21 refs_a_1999_II,
+      sitesOk HuLaw.Keys.p_1999_IV 12 refs_a_1999_IV,
+      sitesOk HuLaw.Keys.p_1999_V 9 refs_a_1999_V,
+      sitesOk HuLaw.Keys.p_1999_VI 55 refs_a_1999_VI,
+      sitesOk HuLaw.Keys.p_1999_VII 45 refs_a_1999_VII,
+      sitesOk HuLaw.Keys.p_1999_VIII 21 refs_a_1999_VIII,
+      sitesOk HuLaw.Keys.p_1999_IX 19 refs_a_1999_IX,
+      sitesOk HuLaw.Keys.p_1999_X 41 refs_a_1999_X,
+      sitesOk HuLaw.Keys.p_1999_XI 42 refs_a_1999_XI,
+      sitesOk HuLaw.Keys.p_1999_XII 11 refs_a_1999_XII,
+      sitesOk HuLaw.Keys.p_1999_XIII 22 refs_a_1999_XIII,
+      sitesOk HuLaw.Keys.p_1999_XIV 41 refs_a_1999_XIV,
+      sitesOk HuLaw.Keys.p_1999_XV 43 refs_a_1999_XV,
+      sitesOk HuLaw.Keys.p_1999_XVI 44 refs_a_1999_XVI,
+      sitesOk HuLaw.Keys.p_1999_XVII 22 refs_a_1999_XVII,
 ].all id = true := by
   native_decide
 

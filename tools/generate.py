@@ -489,7 +489,13 @@ def write_lean(acts: list[Act], rows: list[dict]) -> None:
                 if target in known and target not in seen:
                     seen.add(target)
                     cited.append(target)
-        body = ["import HuLaw.Index\nimport HuLaw.Faults\n"]
+        # A host with only external targets still needs its own source keys.
+        for row in chunk:
+            host = row["act"].key
+            if host not in seen:
+                seen.add(host)
+                cited.append(host)
+        body = ["import HuLaw.Index\nimport HuLaw.Faults\nimport HuLaw.Sites\n"]
         for target in cited:
             body.append(f"import HuLaw.Keys.{key_module(target)}\n")
         body.append("\nset_option maxRecDepth 8192\nset_option maxHeartbeats 0\n\n")
@@ -539,6 +545,17 @@ def write_lean(acts: list[Act], rows: list[dict]) -> None:
             )
         body.append(
             f"theorem {name}_faultReasons :\n"
+            f"    {array_literal(checks, indent='      ')}.all id = true := by\n"
+            "  native_decide\n\n"
+        )
+        # Walk the source keys once per host, including those with no citations.
+        checks = []
+        for row in chunk:
+            act = row["act"]
+            fun = "p_" + act.key.replace("-", "_")
+            checks.append(f"sitesOk HuLaw.Keys.{fun} {len(act.provs)} refs_{lean_name(act.key)}")
+        body.append(
+            f"theorem {name}_sourceSites :\n"
             f"    {array_literal(checks, indent='      ')}.all id = true := by\n"
             "  native_decide\n\n"
         )

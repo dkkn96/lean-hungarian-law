@@ -1,5 +1,6 @@
 import HuLaw.Index
 import HuLaw.Faults
+import HuLaw.Sites
 import HuLaw.Keys.K1928_XXIX
 import HuLaw.Keys.K1928_XXXI
 import HuLaw.Keys.K1928_XXXII
@@ -40,6 +41,9 @@ import HuLaw.Keys.K1936_XX
 import HuLaw.Keys.K1936_XXVIII
 import HuLaw.Keys.K1936_XXX
 import HuLaw.Keys.K1937_IX
+import HuLaw.Keys.K1929_XIII
+import HuLaw.Keys.K1929_XXII
+import HuLaw.Keys.K1930_IX
 
 set_option maxRecDepth 8192
 set_option maxHeartbeats 0
@@ -1157,6 +1161,51 @@ theorem S001_faultReasons :
       faults_a_1936_XXVIII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_1936_XXVIII),
       faults_a_1936_XXX.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_1936_XXX),
       faults_a_1937_IX.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_1937_IX),
+].all id = true := by
+  native_decide
+
+theorem S001_sourceSites :
+    #[
+      sitesOk HuLaw.Keys.p_1928_XXIX 31 refs_a_1928_XXIX,
+      sitesOk HuLaw.Keys.p_1928_XXXI 18 refs_a_1928_XXXI,
+      sitesOk HuLaw.Keys.p_1928_XXXII 33 refs_a_1928_XXXII,
+      sitesOk HuLaw.Keys.p_1928_XXXIX 64 refs_a_1928_XXXIX,
+      sitesOk HuLaw.Keys.p_1929_XIII 24 refs_a_1929_XIII,
+      sitesOk HuLaw.Keys.p_1929_XXII 61 refs_a_1929_XXII,
+      sitesOk HuLaw.Keys.p_1929_XXXVII 8 refs_a_1929_XXXVII,
+      sitesOk HuLaw.Keys.p_1929_XXXIX 26 refs_a_1929_XXXIX,
+      sitesOk HuLaw.Keys.p_1929_XL 28 refs_a_1929_XL,
+      sitesOk HuLaw.Keys.p_1929_XLIII 13 refs_a_1929_XLIII,
+      sitesOk HuLaw.Keys.p_1930_I 21 refs_a_1930_I,
+      sitesOk HuLaw.Keys.p_1930_IX 14 refs_a_1930_IX,
+      sitesOk HuLaw.Keys.p_1930_X 39 refs_a_1930_X,
+      sitesOk HuLaw.Keys.p_1930_XIV 29 refs_a_1930_XIV,
+      sitesOk HuLaw.Keys.p_1930_XV 24 refs_a_1930_XV,
+      sitesOk HuLaw.Keys.p_1930_XXXIII 307 refs_a_1930_XXXIII,
+      sitesOk HuLaw.Keys.p_1930_XXXV 30 refs_a_1930_XXXV,
+      sitesOk HuLaw.Keys.p_1930_XXXVII 52 refs_a_1930_XXXVII,
+      sitesOk HuLaw.Keys.p_1931_V 27 refs_a_1931_V,
+      sitesOk HuLaw.Keys.p_1931_VI 37 refs_a_1931_VI,
+      sitesOk HuLaw.Keys.p_1931_X 35 refs_a_1931_X,
+      sitesOk HuLaw.Keys.p_1931_XII 26 refs_a_1931_XII,
+      sitesOk HuLaw.Keys.p_1931_XXIV 82 refs_a_1931_XXIV,
+      sitesOk HuLaw.Keys.p_1931_XXIX 35 refs_a_1931_XXIX,
+      sitesOk HuLaw.Keys.p_1931_XXXI 21 refs_a_1931_XXXI,
+      sitesOk HuLaw.Keys.p_1932_XIX 16 refs_a_1932_XIX,
+      sitesOk HuLaw.Keys.p_1933_III 18 refs_a_1933_III,
+      sitesOk HuLaw.Keys.p_1933_VIII 110 refs_a_1933_VIII,
+      sitesOk HuLaw.Keys.p_1933_XI 41 refs_a_1933_XI,
+      sitesOk HuLaw.Keys.p_1933_XV 15 refs_a_1933_XV,
+      sitesOk HuLaw.Keys.p_1934_V 10 refs_a_1934_V,
+      sitesOk HuLaw.Keys.p_1935_I 4 refs_a_1935_I,
+      sitesOk HuLaw.Keys.p_1935_XIX 19 refs_a_1935_XIX,
+      sitesOk HuLaw.Keys.p_1935_XXII 24 refs_a_1935_XXII,
+      sitesOk HuLaw.Keys.p_1936_XIII 67 refs_a_1936_XIII,
+      sitesOk HuLaw.Keys.p_1936_XVI 39 refs_a_1936_XVI,
+      sitesOk HuLaw.Keys.p_1936_XX 23 refs_a_1936_XX,
+      sitesOk HuLaw.Keys.p_1936_XXVIII 63 refs_a_1936_XXVIII,
+      sitesOk HuLaw.Keys.p_1936_XXX 153 refs_a_1936_XXX,
+      sitesOk HuLaw.Keys.p_1937_IX 25 refs_a_1937_IX,
 ].all id = true := by
   native_decide
 

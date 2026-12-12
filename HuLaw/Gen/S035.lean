@@ -1,5 +1,6 @@
 import HuLaw.Index
 import HuLaw.Faults
+import HuLaw.Sites
 import HuLaw.Keys.K2006_LXV
 import HuLaw.Keys.K2011_CLXXXI
 import HuLaw.Keys.K2016_CIV
@@ -64,6 +65,10 @@ import HuLaw.Keys.K2017_XII
 import HuLaw.Keys.K2017_XVII
 import HuLaw.Keys.K2017_XVIII
 import HuLaw.Keys.K2017_XIX
+import HuLaw.Keys.K2016_XCIX
+import HuLaw.Keys.K2016_CVI
+import HuLaw.Keys.K2016_CXV
+import HuLaw.Keys.K2016_CXL
 
 set_option maxRecDepth 8192
 set_option maxHeartbeats 0
@@ -3256,6 +3261,51 @@ theorem S035_faultReasons :
       faults_a_2017_XVII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2017_XVII),
       faults_a_2017_XVIII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2017_XVIII),
       faults_a_2017_XIX.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2017_XIX),
+].all id = true := by
+  native_decide
+
+theorem S035_sourceSites :
+    #[
+      sitesOk HuLaw.Keys.p_2016_XCIX 16 refs_a_2016_XCIX,
+      sitesOk HuLaw.Keys.p_2016_CIV 294 refs_a_2016_CIV,
+      sitesOk HuLaw.Keys.p_2016_CV 75 refs_a_2016_CV,
+      sitesOk HuLaw.Keys.p_2016_CVI 6 refs_a_2016_CVI,
+      sitesOk HuLaw.Keys.p_2016_CXV 4 refs_a_2016_CXV,
+      sitesOk HuLaw.Keys.p_2016_CXXIII 57 refs_a_2016_CXXIII,
+      sitesOk HuLaw.Keys.p_2016_CXXIV 23 refs_a_2016_CXXIV,
+      sitesOk HuLaw.Keys.p_2016_CXXX 3572 refs_a_2016_CXXX,
+      sitesOk HuLaw.Keys.p_2016_CXXXI 48 refs_a_2016_CXXXI,
+      sitesOk HuLaw.Keys.p_2016_CXXXII 110 refs_a_2016_CXXXII,
+      sitesOk HuLaw.Keys.p_2016_CXL 310 refs_a_2016_CXL,
+      sitesOk HuLaw.Keys.p_2016_CXLII 22 refs_a_2016_CXLII,
+      sitesOk HuLaw.Keys.p_2016_CL 872 refs_a_2016_CL,
+      sitesOk HuLaw.Keys.p_2016_CLI 19 refs_a_2016_CLI,
+      sitesOk HuLaw.Keys.p_2016_CLII 44 refs_a_2016_CLII,
+      sitesOk HuLaw.Keys.p_2016_CLIII 9 refs_a_2016_CLIII,
+      sitesOk HuLaw.Keys.p_2016_CLIV 70 refs_a_2016_CLIV,
+      sitesOk HuLaw.Keys.p_2016_CLV 491 refs_a_2016_CLV,
+      sitesOk HuLaw.Keys.p_2016_CLVI 233 refs_a_2016_CLVI,
+      sitesOk HuLaw.Keys.p_2016_CLVII 16 refs_a_2016_CLVII,
+      sitesOk HuLaw.Keys.p_2016_CLXX 16 refs_a_2016_CLXX,
+      sitesOk HuLaw.Keys.p_2016_CLXXVII 43 refs_a_2016_CLXXVII,
+      sitesOk HuLaw.Keys.p_2016_CLXXVIII 55 refs_a_2016_CLXXVIII,
+      sitesOk HuLaw.Keys.p_2016_CLXXXVIII 60 refs_a_2016_CLXXXVIII,
+      sitesOk HuLaw.Keys.p_2016_CLXXXIX 47 refs_a_2016_CLXXXIX,
+      sitesOk HuLaw.Keys.p_2016_CXC 70 refs_a_2016_CXC,
+      sitesOk HuLaw.Keys.p_2017_I 1150 refs_a_2017_I,
+      sitesOk HuLaw.Keys.p_2017_III 19 refs_a_2017_III,
+      sitesOk HuLaw.Keys.p_2017_IV 9 refs_a_2017_IV,
+      sitesOk HuLaw.Keys.p_2017_V 9 refs_a_2017_V,
+      sitesOk HuLaw.Keys.p_2017_VI 21 refs_a_2017_VI,
+      sitesOk HuLaw.Keys.p_2017_VII 17 refs_a_2017_VII,
+      sitesOk HuLaw.Keys.p_2017_VIII 89 refs_a_2017_VIII,
+      sitesOk HuLaw.Keys.p_2017_IX 45 refs_a_2017_IX,
+      sitesOk HuLaw.Keys.p_2017_X 35 refs_a_2017_X,
+      sitesOk HuLaw.Keys.p_2017_XI 12 refs_a_2017_XI,
+      sitesOk HuLaw.Keys.p_2017_XII 29 refs_a_2017_XII,
+      sitesOk HuLaw.Keys.p_2017_XVII 10 refs_a_2017_XVII,
+      sitesOk HuLaw.Keys.p_2017_XVIII 9 refs_a_2017_XVIII,
+      sitesOk HuLaw.Keys.p_2017_XIX 10 refs_a_2017_XIX,
 ].all id = true := by
   native_decide
 

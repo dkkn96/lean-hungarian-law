@@ -1,5 +1,6 @@
 import HuLaw.Basic
 import HuLaw.FaultSpec
+import HuLaw.Sites
 
 /-!
 Hand-written check that the resolver accepts a real index and rejects
@@ -76,6 +77,16 @@ theorem present_key_marked_missing :
 
 theorem internal_gap_in_lookup :
     faultOkAt actKeys.size (fun act i => if i == 1 then none else atPosition act i) miss = false := by
+  decide
+
+private def hostKey (i : Nat) : Option String := #["act", "1", "1/A", "2"][i]?
+
+theorem source_sites :
+    sitesOk hostKey 4 refs = true ∧
+    sitesOk hostKey 0 #[] = true ∧
+    sitesOk hostKey 3 refs = false ∧
+    sitesOk hostKey 4 #[{ miss with site := "3" }] = false ∧
+    sitesOk hostKey 4 #[miss, stale] = false := by
   decide
 
 end HuLaw.Smoke

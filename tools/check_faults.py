@@ -19,10 +19,10 @@ def act(name):
     return Act(name, "", int(year), roman, "", "", "", "", "", [top, provision])
 
 
-def run(root, *args, rejects=False):
+def run(root, *args, rejects=None):
     process = subprocess.run(args, cwd=root, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     if rejects:
-        checks = ("native_decide", "faultOkAt", "is false")
+        checks = ("native_decide", rejects, "is false")
         if not process.returncode or process.stdout.count("error:") != 1 or not all(s in process.stdout for s in checks):
             raise SystemExit(f"Expected a failed decision for the fault reason, got {process.stdout[:2000]}")
     elif process.returncode:
@@ -33,7 +33,7 @@ def exercise(root):
     gen.ROOT = root
     (root / "HuLaw").mkdir()
     for name in ("lean-toolchain", "lakefile.toml", "HuLaw/Basic.lean", "HuLaw/Smoke.lean", "HuLaw/Faults.lean",
-                 "HuLaw/FaultSpec.lean"):
+                 "HuLaw/FaultSpec.lean", "HuLaw/Sites.lean"):
         shutil.copyfile(ROOT / name, root / name)
     acts = [act("2098-I"), act("2099-II")]
     references = [
@@ -61,7 +61,17 @@ def exercise(root):
         if source.count(before) != 2:
             raise SystemExit(f"Unexpected occurrence count for {reason}")
         shard.write_text(source.replace(before, after))
-        run(root, "lake", "env", "lean", str(shard), rejects=True)
+        run(root, "lake", "env", "lean", str(shard), rejects="faultOkAt")
+        print(f"PASS rejected {reason}")
+    for reason, before, after, count in (
+        ("bad site on hit", 'site := "1", targetAct := "2099-II"', 'site := "8", targetAct := "2099-II"', 1),
+        ("bad site on miss", 'site := "1", targetAct := "2098-I"', 'site := "8", targetAct := "2098-I"', 2),
+        ("out-of-order site", 'site := "1", targetAct := "2097-III"', 'site := "act", targetAct := "2097-III"', 2),
+    ):
+        if source.count(before) != count:
+            raise SystemExit(f"Unexpected occurrence count for {reason}")
+        shard.write_text(source.replace(before, after))
+        run(root, "lake", "env", "lean", str(shard), rejects="sitesOk")
         print(f"PASS rejected {reason}")
     shard.write_text(source)
     run(root, "lake", "env", "lean", str(shard))

@@ -1,5 +1,6 @@
 import HuLaw.Index
 import HuLaw.Faults
+import HuLaw.Sites
 import HuLaw.Keys.K2013_LXXVII
 import HuLaw.Keys.K2004_XXXIV
 import HuLaw.Keys.K2013_V
@@ -113,6 +114,8 @@ import HuLaw.Keys.K2013_CLXXVII
 import HuLaw.Keys.K2006_X
 import HuLaw.Keys.K2010_CLXXXV
 import HuLaw.Keys.K2013_CLXXXI
+import HuLaw.Keys.K2013_CXLVI
+import HuLaw.Keys.K2013_CLXXII
 
 set_option maxRecDepth 8192
 set_option maxHeartbeats 0
@@ -6891,6 +6894,51 @@ theorem S030_faultReasons :
       faults_a_2013_CLXXVI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2013_CLXXVI),
       faults_a_2013_CLXXVII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2013_CLXXVII),
       faults_a_2013_CLXXXI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2013_CLXXXI),
+].all id = true := by
+  native_decide
+
+theorem S030_sourceSites :
+    #[
+      sitesOk HuLaw.Keys.p_2013_LXXVII 415 refs_a_2013_LXXVII,
+      sitesOk HuLaw.Keys.p_2013_LXXXIII 202 refs_a_2013_LXXXIII,
+      sitesOk HuLaw.Keys.p_2013_LXXXVII 136 refs_a_2013_LXXXVII,
+      sitesOk HuLaw.Keys.p_2013_LXXXVIII 742 refs_a_2013_LXXXVIII,
+      sitesOk HuLaw.Keys.p_2013_LXXXIX 16 refs_a_2013_LXXXIX,
+      sitesOk HuLaw.Keys.p_2013_XCII 8 refs_a_2013_XCII,
+      sitesOk HuLaw.Keys.p_2013_CII 1078 refs_a_2013_CII,
+      sitesOk HuLaw.Keys.p_2013_CIV 80 refs_a_2013_CIV,
+      sitesOk HuLaw.Keys.p_2013_CV 85 refs_a_2013_CV,
+      sitesOk HuLaw.Keys.p_2013_CVI 14 refs_a_2013_CVI,
+      sitesOk HuLaw.Keys.p_2013_CXIV 28 refs_a_2013_CXIV,
+      sitesOk HuLaw.Keys.p_2013_CXVIII 57 refs_a_2013_CXVIII,
+      sitesOk HuLaw.Keys.p_2013_CXXI 8 refs_a_2013_CXXI,
+      sitesOk HuLaw.Keys.p_2013_CXXII 779 refs_a_2013_CXXII,
+      sitesOk HuLaw.Keys.p_2013_CXXXIV 72 refs_a_2013_CXXXIV,
+      sitesOk HuLaw.Keys.p_2013_CXXXV 641 refs_a_2013_CXXXV,
+      sitesOk HuLaw.Keys.p_2013_CXXXVI 26 refs_a_2013_CXXXVI,
+      sitesOk HuLaw.Keys.p_2013_CXXXIX 2250 refs_a_2013_CXXXIX,
+      sitesOk HuLaw.Keys.p_2013_CXL 342 refs_a_2013_CXL,
+      sitesOk HuLaw.Keys.p_2013_CXLVI 71 refs_a_2013_CXLVI,
+      sitesOk HuLaw.Keys.p_2013_CXLVII 21 refs_a_2013_CXLVII,
+      sitesOk HuLaw.Keys.p_2013_CXLVIII 38 refs_a_2013_CXLVIII,
+      sitesOk HuLaw.Keys.p_2013_CLI 86 refs_a_2013_CLI,
+      sitesOk HuLaw.Keys.p_2013_CLII 9 refs_a_2013_CLII,
+      sitesOk HuLaw.Keys.p_2013_CLIII 234 refs_a_2013_CLIII,
+      sitesOk HuLaw.Keys.p_2013_CLIV 10 refs_a_2013_CLIV,
+      sitesOk HuLaw.Keys.p_2013_CLV 136 refs_a_2013_CLV,
+      sitesOk HuLaw.Keys.p_2013_CLVII 16 refs_a_2013_CLVII,
+      sitesOk HuLaw.Keys.p_2013_CLXI 39 refs_a_2013_CLXI,
+      sitesOk HuLaw.Keys.p_2013_CLXII 40 refs_a_2013_CLXII,
+      sitesOk HuLaw.Keys.p_2013_CLXIII 55 refs_a_2013_CLXIII,
+      sitesOk HuLaw.Keys.p_2013_CLXVI 11 refs_a_2013_CLXVI,
+      sitesOk HuLaw.Keys.p_2013_CLXX 10 refs_a_2013_CLXX,
+      sitesOk HuLaw.Keys.p_2013_CLXXI 51 refs_a_2013_CLXXI,
+      sitesOk HuLaw.Keys.p_2013_CLXXII 28 refs_a_2013_CLXXII,
+      sitesOk HuLaw.Keys.p_2013_CLXXIV 44 refs_a_2013_CLXXIV,
+      sitesOk HuLaw.Keys.p_2013_CLXXV 171 refs_a_2013_CLXXV,
+      sitesOk HuLaw.Keys.p_2013_CLXXVI 228 refs_a_2013_CLXXVI,
+      sitesOk HuLaw.Keys.p_2013_CLXXVII 246 refs_a_2013_CLXXVII,
+      sitesOk HuLaw.Keys.p_2013_CLXXXI 25 refs_a_2013_CLXXXI,
 ].all id = true := by
   native_decide
 

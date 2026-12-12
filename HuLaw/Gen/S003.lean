@@ -1,5 +1,6 @@
 import HuLaw.Index
 import HuLaw.Faults
+import HuLaw.Sites
 import HuLaw.Keys.K1990_XXXIX
 import HuLaw.Keys.K1990_LXXIV
 import HuLaw.Keys.K2007_LXXXVI
@@ -134,6 +135,10 @@ import HuLaw.Keys.K1992_XXXV
 import HuLaw.Keys.K2001_XX
 import HuLaw.Keys.K2019_XIII
 import HuLaw.Keys.K1992_LI
+import HuLaw.Keys.K1991_LXI
+import HuLaw.Keys.K1991_LXIV
+import HuLaw.Keys.K1992_XXVII
+import HuLaw.Keys.K1992_XXVIII
 
 set_option maxRecDepth 8192
 set_option maxHeartbeats 0
@@ -8856,6 +8861,51 @@ theorem S003_faultReasons :
       faults_a_1992_XXXV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_1992_XXXV),
       faults_a_1992_XLIV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_1992_XLIV),
       faults_a_1992_LI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_1992_LI),
+].all id = true := by
+  native_decide
+
+theorem S003_sourceSites :
+    #[
+      sitesOk HuLaw.Keys.p_1990_XXXIX 59 refs_a_1990_XXXIX,
+      sitesOk HuLaw.Keys.p_1990_LXXIV 73 refs_a_1990_LXXIV,
+      sitesOk HuLaw.Keys.p_1990_LXXXVII 102 refs_a_1990_LXXXVII,
+      sitesOk HuLaw.Keys.p_1990_XCIII 1094 refs_a_1990_XCIII,
+      sitesOk HuLaw.Keys.p_1990_C 658 refs_a_1990_C,
+      sitesOk HuLaw.Keys.p_1990_CIV 182 refs_a_1990_CIV,
+      sitesOk HuLaw.Keys.p_1991_IV 843 refs_a_1991_IV,
+      sitesOk HuLaw.Keys.p_1991_XI 483 refs_a_1991_XI,
+      sitesOk HuLaw.Keys.p_1991_XII 54 refs_a_1991_XII,
+      sitesOk HuLaw.Keys.p_1991_XVI 178 refs_a_1991_XVI,
+      sitesOk HuLaw.Keys.p_1991_XX 317 refs_a_1991_XX,
+      sitesOk HuLaw.Keys.p_1991_XXV 94 refs_a_1991_XXV,
+      sitesOk HuLaw.Keys.p_1991_XXVIII 58 refs_a_1991_XXVIII,
+      sitesOk HuLaw.Keys.p_1991_XXIX 18 refs_a_1991_XXIX,
+      sitesOk HuLaw.Keys.p_1991_XXX 15 refs_a_1991_XXX,
+      sitesOk HuLaw.Keys.p_1991_XXXII 121 refs_a_1991_XXXII,
+      sitesOk HuLaw.Keys.p_1991_XXXIII 247 refs_a_1991_XXXIII,
+      sitesOk HuLaw.Keys.p_1991_XXXIV 983 refs_a_1991_XXXIV,
+      sitesOk HuLaw.Keys.p_1991_XXXVIII 218 refs_a_1991_XXXVIII,
+      sitesOk HuLaw.Keys.p_1991_XXXIX 138 refs_a_1991_XXXIX,
+      sitesOk HuLaw.Keys.p_1991_XLI 1514 refs_a_1991_XLI,
+      sitesOk HuLaw.Keys.p_1991_XLV 106 refs_a_1991_XLV,
+      sitesOk HuLaw.Keys.p_1991_XLIX 1487 refs_a_1991_XLIX,
+      sitesOk HuLaw.Keys.p_1991_LV 88 refs_a_1991_LV,
+      sitesOk HuLaw.Keys.p_1991_LXI 110 refs_a_1991_LXI,
+      sitesOk HuLaw.Keys.p_1991_LXIV 65 refs_a_1991_LXIV,
+      sitesOk HuLaw.Keys.p_1991_LXXI 54 refs_a_1991_LXXI,
+      sitesOk HuLaw.Keys.p_1991_LXXII 33 refs_a_1991_LXXII,
+      sitesOk HuLaw.Keys.p_1991_LXXXII 204 refs_a_1991_LXXXII,
+      sitesOk HuLaw.Keys.p_1992_II 100 refs_a_1992_II,
+      sitesOk HuLaw.Keys.p_1992_XI 44 refs_a_1992_XI,
+      sitesOk HuLaw.Keys.p_1992_XXIV 21 refs_a_1992_XXIV,
+      sitesOk HuLaw.Keys.p_1992_XXVII 42 refs_a_1992_XXVII,
+      sitesOk HuLaw.Keys.p_1992_XXVIII 42 refs_a_1992_XXVIII,
+      sitesOk HuLaw.Keys.p_1992_XXXI 41 refs_a_1992_XXXI,
+      sitesOk HuLaw.Keys.p_1992_XXXII 110 refs_a_1992_XXXII,
+      sitesOk HuLaw.Keys.p_1992_XXXIII 1023 refs_a_1992_XXXIII,
+      sitesOk HuLaw.Keys.p_1992_XXXV 10 refs_a_1992_XXXV,
+      sitesOk HuLaw.Keys.p_1992_XLIV 332 refs_a_1992_XLIV,
+      sitesOk HuLaw.Keys.p_1992_LI 11 refs_a_1992_LI,
 ].all id = true := by
   native_decide
 
