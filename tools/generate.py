@@ -240,6 +240,27 @@ def golden() -> None:
     for tail, labels in letter_lists:
         expected = [f"12/(2)/{label}" for label in labels]
         cases.append(("2099-I", "3", None, "12. § (2) bekezdés " + tail, expected))
+    # The named Act can be more than one lookback window away in a long list.
+    long_prefix = "2099. évi II. törvény " + ", ".join(
+        f"{n}. § (1) bekezdésében" for n in range(1, 13)
+    )
+    long_lists = [
+        (", 13. § (1) bekezdésében", "2099-II"),
+        (", a 13. §-ában", "2099-II"),
+        (" és a 13. §-ában", "2099-II"),
+        (", valamint a 13. §-ában", "2099-II"),
+        (". A 13. §-ában", "2099-I"),
+        (",\n13. §-ában", "2099-I"),
+        (" leírt példa után a 13. §-ában", "2099-I"),
+        (", e törvény 13. §-ában", "2099-I"),
+        (", 2099. évi III. törvény 13. §-ában", "2099-III"),
+    ]
+    for tail, owner in long_lists:
+        rows = cite_text(long_prefix + tail, "2099-I", "20", "20", {}, False, False)
+        if [(r.target_act, r.target.split("/")[0]) for r in rows] != [
+            *(("2099-II", str(n)) for n in range(1, 13)), (owner, "13")
+        ]:
+            raise SystemExit(f"FAIL section owners in list ending {tail!r}")
     # Mixed-width labels must stay under the section that introduces the list.
     for tail, labels in [
         ("b), dc), df)–dh), j)–l) pontja", ["b", "dc", "df", "dg", "dh", "j", "k", "l"]),
@@ -684,7 +705,7 @@ def golden() -> None:
         f"{len(numbering_cases)} numbering cases, {len(chapter_cases)} chapter cases, "
         f"{len(heading_cases)} heading cases, {len(decree_cases) + len(lists) + len(stops)} decree cases, "
         f"{len(avt_cases) + 1} Avt cases, {len(local_cases)} local short name cases, "
-        f"{len(dotted_cases) + 1} dotted list cases, 2 year cases, {len(short_subpoints)} short subpoint cases, 4 abbreviation checks)"
+        f"{len(dotted_cases) + 1} dotted list cases, 2 year cases, {len(short_subpoints)} short subpoint cases, 4 abbreviation checks, {len(long_lists)} long list cases)"
     )
 
 

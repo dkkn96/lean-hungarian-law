@@ -369,9 +369,9 @@ def refs_a_2000_CXVIII_c2 : Array Ref :=
   { site := "28/(1)/b", targetAct := "1992-XXXVIII", target := "86/(7)", actPos := 2048, provPos := 0 },
   { site := "28/(1)/b", targetAct := "1992-XXXVIII", target := "86/A/(4)", actPos := 2048, provPos := 0 },
   { site := "28/(1)/b", targetAct := "1992-XXXVIII", target := "86/B/(2)", actPos := 2048, provPos := 0 },
-  { site := "28/(1)/b", targetAct := "2000-CXVIII", target := "86/C", actPos := 522, provPos := 179 },
-  { site := "28/(1)/b", targetAct := "2000-CXVIII", target := "86/D", actPos := 522, provPos := 179 },
-  { site := "28/(1)/b", targetAct := "2000-CXVIII", target := "126", actPos := 522, provPos := 179 },
+  { site := "28/(1)/b", targetAct := "1992-XXXVIII", target := "86/C", actPos := 2048, provPos := 0 },
+  { site := "28/(1)/b", targetAct := "1992-XXXVIII", target := "86/D", actPos := 2048, provPos := 0 },
+  { site := "28/(1)/b", targetAct := "1992-XXXVIII", target := "126", actPos := 2048, provPos := 0 },
 ]
 
 def refs_a_2000_CXVIII : Array Ref :=
@@ -498,9 +498,9 @@ def faults_a_2000_CXVIII_c1 : Array Ref :=
   { site := "28/(1)/b", targetAct := "1992-XXXVIII", target := "86/(7)", actPos := 2048, provPos := 0 },
   { site := "28/(1)/b", targetAct := "1992-XXXVIII", target := "86/A/(4)", actPos := 2048, provPos := 0 },
   { site := "28/(1)/b", targetAct := "1992-XXXVIII", target := "86/B/(2)", actPos := 2048, provPos := 0 },
-  { site := "28/(1)/b", targetAct := "2000-CXVIII", target := "86/C", actPos := 522, provPos := 179 },
-  { site := "28/(1)/b", targetAct := "2000-CXVIII", target := "86/D", actPos := 522, provPos := 179 },
-  { site := "28/(1)/b", targetAct := "2000-CXVIII", target := "126", actPos := 522, provPos := 179 },
+  { site := "28/(1)/b", targetAct := "1992-XXXVIII", target := "86/C", actPos := 2048, provPos := 0 },
+  { site := "28/(1)/b", targetAct := "1992-XXXVIII", target := "86/D", actPos := 2048, provPos := 0 },
+  { site := "28/(1)/b", targetAct := "1992-XXXVIII", target := "126", actPos := 2048, provPos := 0 },
 ]
 
 def faults_a_2000_CXVIII : Array Ref :=

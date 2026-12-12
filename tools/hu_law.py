@@ -1251,6 +1251,44 @@ def neighbor_section(sections: list[str], current: str, step: int) -> str | None
     return sections[index]
 
 
+SECTION_LIST_START_RE = re.compile(r"[ \t]+(?=\d)")
+SECTION_LIST_NEXT_RE = re.compile(
+    r"[ \t]*(?:,[ \t]*(?:(?:illetve|valamint|továbbá|és|vagy)[ \t]+)?"
+    r"|[ \t]+(?:és|vagy|valamint|illetve)[ \t]+)(?:az?[ \t]+)?(?=\d)"
+)
+
+
+def listed_act_owners(text: str) -> dict[int, str]:
+    """Track only uninterrupted lists introduced directly by a numbered Act."""
+    owners: dict[int, str] = {}
+    if "törvény" not in text or text.count("§") < 2:
+        return owners
+    for act in ACT_RE.finditer(text):
+        roman = roman_of(act["roman"])
+        if not roman or not act[0].endswith("törvény"):
+            continue
+        lead = SECTION_LIST_START_RE.match(text, act.end())
+        if not lead:
+            continue
+        owner = f"{act['year']}-{roman}"
+        pos = lead.end()
+        while section := SEC_RE.match(text, pos):
+            if "\n" in section[0]:
+                break
+            owners[pos] = owner
+            end = section.end()
+            while True:
+                after = parse_tail(text, end)[-1]
+                if after == end or "\n" in text[end:after]:
+                    break
+                end = after
+            separator = SECTION_LIST_NEXT_RE.match(text, end)
+            if not separator:
+                break
+            pos = separator.end()
+    return owners
+
+
 def cite_text(
     text: str,
     current_act: str,
@@ -1287,7 +1325,7 @@ def cite_text(
 
     if section_fallbacks is None:
         section_fallbacks = SECTION_SHORT_NAMES
-    direct_owners = {}
+    direct_owners = listed_act_owners(text)
     if any(name in text for name in section_fallbacks):
         for match in DIRECT_SHORT_NAME_RE.finditer(text):
             name = match[1]
