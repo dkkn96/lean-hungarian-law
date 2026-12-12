@@ -1038,6 +1038,9 @@ def body_provs(sec: str, lines: list[str], quoted: bool) -> tuple[list[Prov], st
             num_m = DEFINITION_POINT_RE.fullmatch(stripped)
         else:
             num_m = NUM_LINE_RE.match(stripped) if "§" not in stripped[:8] else None
+        # A leading year in a fully qualified Act citation belongs to the text.
+        if num_m and ACT_RE.match(stripped):
+            num_m = None
         if bek_m:
             close_child()
             current_number = ""

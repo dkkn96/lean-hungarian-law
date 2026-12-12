@@ -298,6 +298,15 @@ def golden() -> None:
         "2012-C",
         False,
     )
+    # A four-digit label can be a year in a citation or a genuine point number.
+    for row, expected in [
+        ("2099. évi II. törvény", ["act", "1"]),
+        ("2099. Próba", ["act", "1", "1/n:2099"]),
+    ]:
+        parsed = build_provisions(read_units("1. § Bevezetés\n" + row, False), "2099-I", False)
+        if [p.key for p in parsed] != expected or (len(expected) == 2 and row not in parsed[1].text):
+            failed += 1
+            print("FAIL year or point number", row)
     annexed = build_provisions(
         read_units(
             normalize(
@@ -360,7 +369,6 @@ def golden() -> None:
         "5/A/(1a)/n:3": "5/A/(1a)",
         "5/A/(1a)/n:20": "5/A/(1a)",
         "5/A/n:6": "5/A",
-        "5/A/n:2099": "5/A",
         "5/A/n:14": "5/A",
         "5/A/(1a)/n:8": "5/A/(1a)",
     }
@@ -594,7 +602,7 @@ def golden() -> None:
         f"{len(numbering_cases)} numbering cases, {len(chapter_cases)} chapter cases, "
         f"{len(heading_cases)} heading cases, {len(decree_cases) + len(lists) + len(stops)} decree cases, "
         f"{len(avt_cases) + 1} Avt cases, {len(local_cases)} local short name cases, "
-        f"{len(dotted_cases) + 1} dotted list cases)"
+        f"{len(dotted_cases) + 1} dotted list cases, 2 year cases)"
     )
 
 
