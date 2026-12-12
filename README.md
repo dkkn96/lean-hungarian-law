@@ -42,6 +42,10 @@ Lean checks the 245,266 references that are in scope (resolved, vacant, missing 
 
 Each shard also checks every stored Act position against the ordered Act identifiers in `HuLaw/Index.lean`. A reference to an absent Act must use the catalog size as its position and name an Act outside the catalog. This check covers references to missing provisions too. It tests agreement with the generated catalog. The choice of Acts and their order still come from the generator.
 
+Each unresolved row has a further check. For an absent Act the provision position must be zero and the lookup must have no first key. For a known Act the position must be the first gap after a nonempty sequence of keys, and none of those keys may equal the target. This catches a real provision incorrectly listed as missing even if the same wrong position appears in both generated arrays.
+
+`HuLaw.checkedFault_iff` proves what the combined checks mean for any lookup that reads the cited Act's finite key array. The proof assumes this correspondence. The generated checks run on the emitted lookup functions. They do not independently establish that those functions cover the source edition.
+
 The generated theorems use `native_decide`: Lean's compiler runs the comparison, and the kernel accepts the result. Kernel `decide`, which reduces the comparison inside the proof, is what `HuLaw/Smoke.lean` uses. On a long citation list the kernel reduction does not fit in one process, so the statute-book theorems use the compiler.
 
 The shape that is modelled, where the snapshot marks it:
@@ -80,6 +84,8 @@ The code in this repository (the parser, the Lean checker, the docs) is under th
 | Path | Role |
 |---|---|
 | `HuLaw/Basic.lean` | `Ref`, and the check that an index lands on the named provision |
+| `HuLaw/Faults.lean` | Executable checks for missing Acts and missing provision keys |
+| `HuLaw/FaultSpec.lean` | Characterization of the combined checks for a finite key array |
 | `HuLaw/Smoke.lean` | Handwritten checks of hits, misses and stale Act positions |
 | `HuLaw/Index.lean` | The ordered Act identifiers, without importing the provision modules |
 | `HuLaw/Keys/` | One file per Act: the provision key at each index |

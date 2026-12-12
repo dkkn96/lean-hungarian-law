@@ -489,7 +489,7 @@ def write_lean(acts: list[Act], rows: list[dict]) -> None:
                 if target in known and target not in seen:
                     seen.add(target)
                     cited.append(target)
-        body = ["import HuLaw.Index\n"]
+        body = ["import HuLaw.Index\nimport HuLaw.Faults\n"]
         for target in cited:
             body.append(f"import HuLaw.Keys.{key_module(target)}\n")
         body.append("\nset_option maxRecDepth 8192\nset_option maxHeartbeats 0\n\n")
@@ -528,6 +528,18 @@ def write_lean(acts: list[Act], rows: list[dict]) -> None:
             f"theorem {name}_actPositions :\n"
             f"    {array_literal(arrays, indent='      ')}.all\n"
             "      (fun rs => rs.all (actPositionOk HuLaw.Index.actKeys)) = true := by\n"
+            "  native_decide\n\n"
+        )
+        # Distinguish a missing name from a stale position in the fault list.
+        checks = []
+        for row in chunk:
+            ident = lean_name(row["act"].key)
+            checks.append(
+                f"faults_{ident}.all (faultOkAt HuLaw.Index.actKeys.size lookup_{ident})"
+            )
+        body.append(
+            f"theorem {name}_faultReasons :\n"
+            f"    {array_literal(checks, indent='      ')}.all id = true := by\n"
             "  native_decide\n\n"
         )
         body.append("end HuLaw.Gen\n")

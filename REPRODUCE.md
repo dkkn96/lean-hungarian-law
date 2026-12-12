@@ -65,4 +65,6 @@ sh tools/build-sequential.sh
 
 The shards share `HuLaw.Index.actKeys`. In addition to the per-Act unresolved lists, each shard proves that the stored Act positions agree with this catalog, including the sentinel for Acts outside the snapshot. A stale position on a resolved reference fails this check even when lookup by Act name still succeeds.
 
+Each shard also runs the fault checks in `HuLaw/Faults.lean`. The finite-array specification in `HuLaw/FaultSpec.lean` is proved with core Lean and imported by the smoke tests. To exercise rejection without a snapshot, run `python3 tools/check_faults.py` from the checkout. It generates two synthetic Acts in a temporary directory, builds them and changes both reference and fault arrays in step. All five mutations must fail the fault proof, and the original shard must pass again. The test checks the failed decision in the compiler output as well as its exit status.
+
 A later `lake build` of the root is fast once those files have been built. Re-checking the citations means running the script again, or `lake build +HuLaw.Gen.S000` (and the other shards) after the keys exist.

@@ -1,4 +1,5 @@
 import HuLaw.Index
+import HuLaw.Faults
 import HuLaw.Keys.K2026_LV
 import HuLaw.Keys.K2026_LVII
 import HuLaw.Keys.K2026_LVIII
@@ -501,6 +502,19 @@ theorem S051_actPositions :
       refs_a_2026_LXXIV,
 ].all
       (fun rs => rs.all (actPositionOk HuLaw.Index.actKeys)) = true := by
+  native_decide
+
+theorem S051_faultReasons :
+    #[
+      faults_a_2026_LV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2026_LV),
+      faults_a_2026_LVII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2026_LVII),
+      faults_a_2026_LVIII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2026_LVIII),
+      faults_a_2026_LXII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2026_LXII),
+      faults_a_2026_LXVI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2026_LXVI),
+      faults_a_2026_LXVIII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2026_LXVIII),
+      faults_a_2026_LXXIII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2026_LXXIII),
+      faults_a_2026_LXXIV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2026_LXXIV),
+].all id = true := by
   native_decide
 
 end HuLaw.Gen

@@ -1,4 +1,5 @@
 import HuLaw.Index
+import HuLaw.Faults
 import HuLaw.Keys.K2010_CXXXII
 import HuLaw.Keys.K2010_CXXXIII
 import HuLaw.Keys.K2007_I
@@ -4884,6 +4885,51 @@ theorem S025_actPositions :
       refs_a_2011_LXXV,
 ].all
       (fun rs => rs.all (actPositionOk HuLaw.Index.actKeys)) = true := by
+  native_decide
+
+theorem S025_faultReasons :
+    #[
+      faults_a_2010_CXXXII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2010_CXXXII),
+      faults_a_2010_CXXXIII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2010_CXXXIII),
+      faults_a_2010_CXXXV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2010_CXXXV),
+      faults_a_2010_CXL.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2010_CXL),
+      faults_a_2010_CXLVI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2010_CXLVI),
+      faults_a_2010_CLI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2010_CLI),
+      faults_a_2010_CLXVI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2010_CLXVI),
+      faults_a_2010_CLXXXII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2010_CLXXXII),
+      faults_a_2010_CLXXXIV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2010_CLXXXIV),
+      faults_a_2010_CLXXXV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2010_CLXXXV),
+      faults_a_AT.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_AT),
+      faults_a_2011_II.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2011_II),
+      faults_a_2011_III.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2011_III),
+      faults_a_2011_IV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2011_IV),
+      faults_a_2011_V.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2011_V),
+      faults_a_2011_VII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2011_VII),
+      faults_a_2011_VIII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2011_VIII),
+      faults_a_2011_IX.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2011_IX),
+      faults_a_2011_XI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2011_XI),
+      faults_a_2011_XII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2011_XII),
+      faults_a_2011_XV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2011_XV),
+      faults_a_2011_XVI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2011_XVI),
+      faults_a_2011_XVII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2011_XVII),
+      faults_a_2011_XXV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2011_XXV),
+      faults_a_2011_XXVI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2011_XXVI),
+      faults_a_2011_XXVII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2011_XXVII),
+      faults_a_2011_XXVIII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2011_XXVIII),
+      faults_a_2011_XXXIV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2011_XXXIV),
+      faults_a_2011_XXXVI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2011_XXXVI),
+      faults_a_2011_XXXIX.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2011_XXXIX),
+      faults_a_2011_XLII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2011_XLII),
+      faults_a_2011_XLIV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2011_XLIV),
+      faults_a_2011_XLV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2011_XLV),
+      faults_a_2011_XLVIII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2011_XLVIII),
+      faults_a_2011_LVI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2011_LVI),
+      faults_a_2011_LVIII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2011_LVIII),
+      faults_a_2011_LXV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2011_LXV),
+      faults_a_2011_LXVI.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2011_LXVI),
+      faults_a_2011_LXVII.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2011_LXVII),
+      faults_a_2011_LXXV.all (faultOkAt HuLaw.Index.actKeys.size lookup_a_2011_LXXV),
+].all id = true := by
   native_decide
 
 end HuLaw.Gen
