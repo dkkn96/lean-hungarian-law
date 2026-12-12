@@ -333,18 +333,18 @@ def expand_plain_range(left: str, right: str) -> list[str] | None:
 
 
 def expand_letters(body: str, width: int) -> list[str]:
-    found = [item.lower() for item in re.findall(rf"([a-z]{{{width}}})\)", body, flags=re.IGNORECASE)]
-    if "-" in body and len(found) >= 2:
-        start, end = found[0], found[-1]
-        if width == 1 and start <= end and ord(end) - ord(start) <= 20:
-            return [chr(code) for code in range(ord(start), ord(end) + 1)]
-        if width == 2 and start[0] == end[0] and start[1] <= end[1] and ord(end[1]) - ord(start[1]) <= 20:
-            return [start[0] + chr(code) for code in range(ord(start[1]), ord(end[1]) + 1)]
-    out: list[str] = []
-    for letter in found:
-        if letter not in out:
-            out.append(letter)
-    return out
+    """Expand each range independently, preserving first mention order."""
+    labels: list[str] = []
+    for item in re.split(r",|és|vagy", body.lower()):
+        ends = re.findall(rf"([a-z]{{{width}}})\)", item)
+        if len(ends) == 2 and "-" in item:
+            left, right = ends
+            start, end = ord(left[-1]), ord(right[-1])
+            if left[:-1] == right[:-1] and 0 <= end - start <= 20:
+                labels.extend(left[:-1] + chr(code) for code in range(start, end + 1))
+                continue
+        labels.extend(ends)
+    return list(dict.fromkeys(labels))
 
 
 def expand_bekezdes(body: str) -> list[str]:
@@ -1363,6 +1363,11 @@ def cite_text(
         add(match.start(), end, "" if listed else current_act, targets)
     for match in PONT_RE.finditer(text):
         if not free(match.start(), match.end()):
+            continue
+        # An unqualified match can start inside a longer label such as "ba)".
+        # Its suffix alone cannot name point a) of the current paragraph.
+        start = match.start("body")
+        if start and text[start - 1].isalpha():
             continue
         letters = expand_letters(match.group("body"), 1)
         listed = listed_section(match.start())

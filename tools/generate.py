@@ -192,6 +192,34 @@ def golden() -> None:
         (actions.rstrip(", ") + ". A VI. Fejezetében foglalt minta", [parent]),
         (actions.rstrip(", ") + "; a VI. Fejezetében foglalt minta", [parent]),
     ]
+    # Separate ranges can share a single trailing point or subpoint marker.
+    letter_lists = [
+        ("b)–e) vagy h)–i) pontja", ["b", "c", "d", "e", "h", "i"]),
+        ("a), c)–e) pontjai", ["a", "c", "d", "e"]),
+        ("a)–c) és g) pontját", ["a", "b", "c", "g"]),
+        ("k) és b)–d) pontja", ["k", "b", "c", "d"]),
+        ("a)–c), b)–d) és a) pontja", ["a", "b", "c", "d"]),
+        ("b)–d), g) és j)–l) pontja", ["b", "c", "d", "g", "j", "k", "l"]),
+        ("A) – C) VAGY F) pontja", ["a", "b", "c", "f"]),
+        ("ba)–bc) és bf) alpontja", ["ba", "bb", "bc", "bf"]),
+        ("ba)–bc), ca)–cc) alpontja", ["ba", "bb", "bc", "ca", "cb", "cc"]),
+        ("bb)–cd) és cg) alpontja", ["bb", "cd", "cg"]),
+        ("f)–b) és k) pontja", ["f", "b", "k"]),
+        ("a)–z) és c) pontja", ["a", "z", "c"]),
+    ]
+    for tail, labels in letter_lists:
+        expected = [f"12/(2)/{label}" for label in labels]
+        cases.append(("2099-I", "3", None, "12. § (2) bekezdés " + tail, expected))
+    # Free-standing point matches must begin at a full label.
+    cases.extend([
+        ("2099-I", "3", "2", "ba) pontja", []),
+        ("2099-I", "3", "2", "sz) pont", []),
+        ("2099-I", "3", "2", "üa) pont", []),
+        ("2099-I", "3", "2", "a) pontja és ba) pontja", ["3/(2)/a"]),
+        ("2099-I", "3", "2", "az a)–b) és d) pont", ["3/(2)/a", "3/(2)/b", "3/(2)/d"]),
+        ("2099-I", "3", "2", "12. § aa) pont", ["12/aa"]),
+        ("2099-I", "3", "2", "12. § b), dc), df)–dm), f)–i) pontja", ["12"]),
+    ])
     heading_cases = [
         (
             "Addig is tehát, mig a háború törvényeiről kimeritőbb törvénykönyv lesz alkotható, a magas szerződő Felek helyénvalónak tartják megállapítani ezt.",
