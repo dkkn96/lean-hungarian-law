@@ -8,11 +8,13 @@ The check answers one question. Does this citation name a provision that is in t
 
 The public source is <https://github.com/szilagyipal/lean-hungarian-law>.
 
-## Reproduce the numbered-point review
+## Reproduce the structural review
 
-This integration branch combines the numbered-point, chapter-heading and decree-reference changes with support for mixed point lists and the official short name `Avt.`. Its generated files use the snapshot in `REPRODUCE.md`. The two ownership changes can be reviewed separately upstream. [Numbered points](https://github.com/szilagyipal/lean-hungarian-law/pull/2) · [Chapter headings](https://github.com/szilagyipal/lean-hungarian-law/pull/3) · [Decree references](https://github.com/szilagyipal/lean-hungarian-law/pull/4)
+This branch combines five changes proposed upstream. [Numbered points](https://github.com/szilagyipal/lean-hungarian-law/pull/2) · [Chapter headings](https://github.com/szilagyipal/lean-hungarian-law/pull/3) · [Government decrees](https://github.com/szilagyipal/lean-hungarian-law/pull/4) · [Avt.](https://github.com/szilagyipal/lean-hungarian-law/pull/5) · [Act positions in Lean](https://github.com/szilagyipal/lean-hungarian-law/pull/6)
 
-With the pinned input available locally, run:
+It also tests how the parser handles disjoint ranges, nested decimal definitions, omitted parent letters and short names defined in a particular Act. The [corrections log](CORRECTIONS.md) describes the scope and the remaining uncertainties. The Lean checks apply to the emitted catalog and references. Accuracy against the source requires an independent reading.
+
+Run the following checks after providing the pinned input described in [REPRODUCE.md](REPRODUCE.md).
 
 ```sh
 python3 tools/generate.py golden
@@ -23,7 +25,7 @@ git diff --exit-code -- HuLaw HuLaw.lean results data
 sh tools/build-sequential.sh
 ```
 
-The snapshot test checks all 28 point references in § 76 of Act `2017-CL` and 14 control references in § 74/A against the indexed targets in Act `2017-CLIII`. It also checks all 19 selected points in three provisions that cite Government Decree 179/2023. Those references fall outside the Acts-only index.
+The snapshot test checks all 28 point references in § 76 of Act `2017-CL` and 14 control references in § 74/A against the indexed targets in Act `2017-CLIII`. It also checks all 19 selected points in three provisions that cite Government Decree 179/2023. Those references fall outside the Acts-only index. Further tests cover the eight historical Avt. letters, locally defined names, vacant points and two lists with deliberate gaps.
 
 ## Röviden, magyarul
 

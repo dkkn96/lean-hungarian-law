@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify the Avt. and government-decree point lists in the pinned snapshot."""
+"""Verify citation ownership and list structure on the pinned snapshot."""
 from collections import Counter
 import subprocess
 
@@ -45,6 +45,42 @@ def main():
         for n in numbers:
             require(rows["outside", f"25/(2)/n:{n}"] == 1, f"{host} {site}: decree §25(2) point {n}")
         print(f"{host} {site}: {len(numbers)} expected points of decree §25(2), all external")
+
+    def destinations(host, site, section=None):
+        rows = Counter()
+        for ref in acts[host].refs:
+            if ref.site == site and (section is None or ref.target.split("/", 1)[0] == section):
+                status, key = classify_ref(ref, acts, {})
+                rows[ref.target_act, key, status] += 1
+        return rows
+
+    historical = Counter((avt_owner, f"29/(1)/{letter}", "miss_prov") for letter in "ijklmnop")
+    require(destinations("2018-LXXXII", "169/(1)", "29") == historical, "historical Avt. letters")
+    require(destinations("1993-XLVIII", "28/(4a)", "27") == Counter({("2009-LXXVI", "27/(3)", "hit"): 1}),
+            "locally defined Szolg. tv. overrides a coincidental same-Act match")
+    print("Act names: eight historical misses retained and a coincidental local hit corrected")
+
+    points = Counter(("1991-XXXIV", f"37/n:{n}", "hit") for n in (3, 18, 20, 21, 22, 27, 28, 29))
+    require(destinations("1991-XXXIV", "41", "37") == points, "numbered list after decimal headings")
+    shapes = {p.key: p for p in acts["1991-XXXIV"].provs}
+    require(all(f"37/n:{n}" in shapes for n in range(1, 33)), "section 37 integer coverage")
+    require(all(shapes[f"37/n:{n}"].vacant for n in (23, 31)), "section 37 empty points")
+    require(destinations("1990-C", "52/n:71") == Counter({("2005-CLXXXIII", "2/n:5.2/d", "hit"): 1}),
+            "decimal parent and letter")
+    print("Decimal lists: eight restored citations, two empty points and a nested letter")
+
+    expected = Counter(
+        ("2010-CLXXXV", "56/" + label, "hit_vacant" if label == "b" else "hit")
+        for label in "b c d/dc d/df d/dg d/dh d/di d/dj d/dk d/dl d/dm f g h i".split()
+    )
+    require(destinations("2010-CLXXXV", "57/(3)", "56") == expected, "siblings in mixed point list")
+    # The same sentence also names five points of a different paragraph in § 57.
+    own = Counter(("2010-CLXXXV", f"57/(2)/{label}", "hit") for label in "abcde")
+    require(destinations("2010-CLXXXV", "57/(3)", "57") == own, "preserve only the five explicit § 57 points")
+    for site in ("15/(1)/e", "15/(2)/b"):
+        letters = Counter(("2012-II", "83/" + letter, "miss_prov") for letter in "bcdehi")
+        require(destinations("2005-CXXXV", site, "83") == letters, f"disjoint ranges at {site}")
+    print("Letter lists: 15 mixed targets and two disjoint lists with no extra f) or g)")
 
 
 if __name__ == "__main__":

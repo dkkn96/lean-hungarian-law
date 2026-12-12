@@ -72,6 +72,24 @@ The generator records the section reference immediately following `Korm. rendele
 
 The continuation rule requires consecutive section groups made up of citation labels, each ending in `szerinti`. Other intervening words or a new instrument end the match. The counts for `outside` describe references to instruments beyond this Act index. Checking whether the sections exist in the decree would require its own edition and provision index.
 
+## Additional checks in the structural review branch
+
+### Disjoint labels and incomplete matches
+
+In Act 2005-CXXXV, § 15(1) e) and § 15(2) b), the point list for Act 2012-II, § 83 uses b)–e) and h)–i). Expanding the first through the last letter had added f) and g). Each range now expands separately. A free-standing point match also has to start at a full label. For example, the last character of `dm)` cannot name point m) of the source paragraph.
+
+In Act 2010-CLXXXV, § 57(3) points to a group under § 56. This includes b), c), dc), df)–dm) and f)–i). The 15 targets include a vacant b). The mixed-list rule requires at least two distinct subpoints sharing an initial and a separate single-letter point. Hungarian digraphs such as `sz` and `zs` remain outside this inference. A short two-letter target can resolve to a nested key only when the parent exists under the cited container, agrees with the initial and is unique.
+
+A numbered paragraph list can contain more than one range. Each adjacent ascending pair separated by a dash now expands up to the existing difference limit of 20. Suffixed, descending and over-limit pairs retain their endpoints. This recovers 930 in-scope paragraph references and two quoted ones in the isolated comparison with the upstream snapshot. Their presence says nothing about whether all of their targets are still in force.
+
+### Definition lists and years
+
+Act 1991-XXXIV, § 37 and Act 2008-LXVII, § 10 both contain decimal definition labels printed as Markdown headings. A run beginning with N.1 and N.2 can continue a section when it follows point N and is followed by point N+1. The parser also recognizes verified decimal groups in an uninterrupted top-level list. The local checks reject duplicate and skipped labels, deeper groups, embedded article sequences and repeated top-level numbering. The hierarchy is intentionally incomplete. In particular, Act 2005-CLXXXIII, § 2 has a repeated 9.6 label, which remains outside the new keys.
+
+In the integrated snapshot this restores 14 formerly missing targets, refines six section-only targets and recovers 19 additional references. In Act 1991-XXXIV, § 37, points 23 and 31 have labels but no operative text. Act 1990-C, § 52 point 71 now reaches Act 2005-CLXXXIII, § 2 point 5.2 d).
+
+A line starting with a full numbered Act citation keeps its year as citation text. The isolated test removes 101 spurious four-digit point keys in six Acts, including 96 in Act 2010-XV. A genuine point with a four-digit label is still accepted.
+
 ## Read by hand, and what they were
 
 The samples below were read in the snapshot. Two of them were also read on the NJT page named. They are not counted as defects in the Acts.
