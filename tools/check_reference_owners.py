@@ -5,7 +5,7 @@ import re
 import subprocess
 
 from generate import SNAPSHOT_DIR, SNAPSHOT_SHA
-from tools.hu_law import classify_ref, load_corpus
+from tools.hu_law import classify_ref, load_corpus, structural_hits
 
 
 def require(condition, label):
@@ -153,6 +153,13 @@ def main():
                 if owner == "2011-CXII" and "/alcim:24/B " in key and status == "hit") == 1,
             "slash in a heading number")
     print("Abbreviated lists and heading labels: historical miss retained, heading 24/B resolved")
+
+    host = "1996-XXXVIII"
+    options = structural_hits(acts[host].provs, "cim:3")
+    require(len(options) == 4 and options.count("cim:3") == 1, "four title candidates")
+    require(destinations(host, "60/A/(3)")[host, "cim:3", "ambiguous"] == 1,
+            "a bare key does not resolve a repeated title")
+    print("Title 3: one bare and three titled keys, one ambiguous reference")
 
 
 if __name__ == "__main__":

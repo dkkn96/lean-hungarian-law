@@ -142,6 +142,15 @@ matches stay separate so the resolver can report ambiguity. On the pinned
 snapshot, 40 references from 38 sites now resolve to 27 distinct headings.
 The provision keys and the number of references are unchanged.
 
+## A bare heading can still be ambiguous
+
+The citation at 1996-XXXVIII § 60/A(3) has label `cim:3`. One key has no
+title and three others have the same number with different titles. The
+titleless key used to pass the exact-key lookup before the resolver
+considered its alternatives. This one citation now goes to
+`results/ambiguous.jsonl`. The current model needs further context to
+choose among these headings.
+
 ## Read by hand, and what they were
 
 The samples below were read in the snapshot. Two of them were also read on the NJT page named. They are not counted as defects in the Acts.

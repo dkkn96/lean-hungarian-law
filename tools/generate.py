@@ -524,6 +524,21 @@ def golden() -> None:
             amended_by="", njt_url="", path="", provs=build_provisions(read_units(text, False), key, False),
         )
 
+    # A titleless key cannot win an otherwise ambiguous label lookup.
+    repeated = synthetic_act("2099-I", "## 3. CÍM\n1. § X.\n## 3. CÍM MINTA\n2. § X.\n"
+                                      "## 4. CÍM\n3. § X.\n## 5. CÍM PÉLDA\n4. § X.")
+    for label, expected in (
+        ("3. Cím", ("ambiguous", "cim:3")),
+        ("4. Cím", ("hit", "cim:4")),
+        ("5. Cím", ("hit", "cim:5 PÉLDA")),
+        ("6. Cím", ("miss_prov", "cim:6")),
+    ):
+        refs = cite_text(label, repeated.key, "1", "1", {}, False, False)
+        got = [classify_ref(r, {repeated.key: repeated}, {}) for r in refs]
+        if got != [expected]:
+            failed += 1
+            print("FAIL titleless heading", label, got, expected)
+
     # Resolve a short two-letter reference only inside its stated container.
     nested = synthetic_act("2099-I", "3. §\na) A\naa) Első\nab)\nb) B\n"
                                      "4. § (1) A\nc) C\nca) Első\ncs) Második\n"
@@ -847,7 +862,7 @@ def golden() -> None:
         f"{len(numbering_cases)} numbering cases, {len(chapter_cases)} chapter cases, "
         f"{len(heading_cases)} heading cases, {len(decree_cases) + len(lists) + len(stops)} decree cases, "
         f"{len(avt_cases) + 1} Avt cases, {len(local_cases)} local short name cases, "
-        f"{len(dotted_cases) + 1} dotted list cases, 2 year cases, {len(short_subpoints)} short subpoint cases, 4 abbreviation checks, {len(long_lists)} long list cases, {len(short_points)} short point cases, {len(local_names)} local name cases, {len(children)} explicit subpoint cases, {len(local_lists)} selection lists, {len(qualified_lists)} abbreviated lists)"
+        f"{len(dotted_cases) + 1} dotted list cases, 2 year cases, {len(short_subpoints)} short subpoint cases, 4 abbreviation checks, {len(long_lists)} long list cases, {len(short_points)} short point cases, {len(local_names)} local name cases, {len(children)} explicit subpoint cases, {len(local_lists)} selection lists, {len(qualified_lists)} abbreviated lists, 4 titleless heading cases)"
     )
 
 

@@ -2083,6 +2083,11 @@ def classify_ref(ref: RawRef, acts: dict[str, Act], shorts: dict[str, dict[str, 
     keys = provision_map(act)
     target = alias_target(keys, target)
     if target in keys:
+        # A heading without a title can have the same number as a titled
+        # one. An exact label alone does not distinguish the two.
+        if (keys[target].kind in {"konyv", "resz", "cim", "fejezet", "alcim"}
+                and " " not in target and len(structural_hits(act.provs, ref.target)) > 1):
+            return ("ambiguous", ref.target)
         vacant = keys[target].vacant
         return ("hit_vacant" if vacant else "hit", target)
     container, _, label = target.rpartition("/")

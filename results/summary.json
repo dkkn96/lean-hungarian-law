@@ -10,19 +10,19 @@
   "references": 248817,
   "byStatus": {
     "miss_prov": 20128,
-    "hit": 207184,
+    "hit": 207183,
     "miss_act": 7430,
     "quoted": 1881,
     "hit_vacant": 11823,
     "outside": 336,
-    "ambiguous": 35
+    "ambiguous": 36
   },
-  "resolved": 219007,
+  "resolved": 219006,
   "resolvedVacant": 11823,
   "unresolvedProvision": 20128,
   "unresolvedAct": 7430,
-  "ambiguous": 35,
+  "ambiguous": 36,
   "quoted": 1881,
   "abbreviations": 290,
-  "inLean": 246565
+  "inLean": 246564
 }
