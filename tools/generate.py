@@ -19,6 +19,8 @@ sys.path.insert(0, str(ROOT))
 
 from tools.check_keys import check_tree  # noqa: E402
 from tools.hu_law import (  # noqa: E402
+    abbrev_declarations,
+    last_act_in,
     Act,
     apply_headings,
     build_provisions,
@@ -660,6 +662,21 @@ def golden() -> None:
             and by_key["5/n:1.2/a/aa"].parent == "5/n:1.2/a" and by_key["5/n:2"].vacant):
         failed += 1
         print("FAIL decimal hierarchy or vacant point")
+    # Reusing a matcher must never reuse the previous Act mapping.
+    mutable = {"Példa": "2099-II"}
+    for owner in ("2099-II", "2099-III"):
+        mutable["Példa"] = owner
+        if last_act_in("Példa. ", "2099-I", mutable) != owner:
+            failed += 1
+            print("FAIL stale abbreviation owner")
+    mutable["Példa.h"] = "2099-IV"
+    if last_act_in("Példa.h. ", "2099-I", mutable) != "2099-IV":
+        failed += 1
+        print("FAIL stale abbreviation pattern")
+    definition = "2099. évi II. törvény (a\u00a0továbbiakban: Példa.)"
+    if list(abbrev_declarations(definition, "2099-I")) != [("Példa", "2099-II")]:
+        failed += 1
+        print("FAIL normalized abbreviation declaration")
     if failed:
         raise SystemExit(f"{failed} golden cases failed")
     print(
@@ -667,7 +684,7 @@ def golden() -> None:
         f"{len(numbering_cases)} numbering cases, {len(chapter_cases)} chapter cases, "
         f"{len(heading_cases)} heading cases, {len(decree_cases) + len(lists) + len(stops)} decree cases, "
         f"{len(avt_cases) + 1} Avt cases, {len(local_cases)} local short name cases, "
-        f"{len(dotted_cases) + 1} dotted list cases, 2 year cases, {len(short_subpoints)} short subpoint cases)"
+        f"{len(dotted_cases) + 1} dotted list cases, 2 year cases, {len(short_subpoints)} short subpoint cases, 4 abbreviation checks)"
     )
 
 

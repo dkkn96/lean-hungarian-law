@@ -10,6 +10,7 @@ from __future__ import annotations
 import re
 from collections import Counter
 from dataclasses import dataclass, field
+from functools import lru_cache
 from pathlib import Path
 
 ROMAN_VALUES = {"I": 1, "V": 5, "X": 10, "L": 50, "C": 100, "D": 500, "M": 1000}
@@ -60,6 +61,7 @@ ABBR_DEF_RE = re.compile(
     r"(?P<window>.{0,240}?törvény\w*)\s*\(\s*a továbbiakban(?:\s+együtt)?\s*:\s*(?P<name>[^)]+)\)",
     re.IGNORECASE | re.DOTALL,
 )
+ABBR_TRIGGER_RE = re.compile(r"továbbiakban", re.IGNORECASE)
 SEC_RANGE_RE = re.compile(
     r"(?<![\d:/])(?P<a>(?:\d+:)?\d+(?:/[A-Z])?)\.?\s*-\s*(?P<b>(?:\d+:)?\d+(?:/[A-Z])?)\s*\.\s*§"
 )
@@ -467,6 +469,18 @@ def snippet(text: str, start: int, end: int) -> str:
     return raw[:180]
 
 
+@lru_cache(maxsize=32)
+def abbrev_matcher(keys: tuple[str, ...]) -> tuple[tuple[str, ...], re.Pattern[str]]:
+    """Reuse the ordered names and regex. Look up their current values at each call."""
+    names = tuple(sorted(keys, key=len, reverse=True))
+    pattern = re.compile(
+        r"(?<![A-Za-zÁÉÍÓÖŐÚÜŰáéíóöőúüű])(?:"
+        + "|".join(re.escape(name) for name in names)
+        + r")\.(?![A-Za-zÁÉÍÓÖŐÚÜŰáéíóöőúüű])"
+    )
+    return names, pattern
+
+
 def last_act_in(window: str, current: str, abbrev: dict[str, str], fallback: str | None = None) -> str:
     """`current` is the host Act (`e törvény`). `fallback` is an Act named in a parent chapeau."""
     candidates: list[tuple[int, str]] = []
@@ -482,13 +496,8 @@ def last_act_in(window: str, current: str, abbrev: dict[str, str], fallback: str
     for match in E_TORVENY_RE.finditer(window):
         candidates.append((match.end(), current))
     if abbrev:
-        names = sorted(abbrev, key=len, reverse=True)
-        pattern = (
-            r"(?<![A-Za-zÁÉÍÓÖŐÚÜŰáéíóöőúüű])(?:"
-            + "|".join(re.escape(name) for name in names)
-            + r")\.(?![A-Za-zÁÉÍÓÖŐÚÜŰáéíóöőúüű])"
-        )
-        for match in re.finditer(pattern, window):
+        names, pattern = abbrev_matcher(tuple(abbrev))
+        for match in pattern.finditer(window):
             between = window[match.end():]
             if re.search(r"Fejezet|Könyv|melléklet|\bCím|\bRész|cikk", between, re.IGNORECASE):
                 continue
@@ -1481,13 +1490,8 @@ def cite_text(
         add(match.start(), match.end(), f"{match.group('year')}-{roman}", ["act"])
 
     if abbrev:
-        names = sorted(abbrev, key=len, reverse=True)
-        pattern = (
-            r"(?<![A-Za-zÁÉÍÓÖŐÚÜŰáéíóöőúüű])(?:"
-            + "|".join(re.escape(name) for name in names)
-            + r")\.(?![A-Za-zÁÉÍÓÖŐÚÜŰáéíóöőúüű])"
-        )
-        for match in re.finditer(pattern, text):
+        names, pattern = abbrev_matcher(tuple(abbrev))
+        for match in pattern.finditer(text):
             if not free(match.start(), match.end()):
                 continue
             follow = text[match.end() : match.end() + 40]
@@ -1630,6 +1634,9 @@ def cite_act(act: Act, abbrev: dict[str, str]) -> None:
 
 
 def abbrev_declarations(text: str, current_act: str):
+    # This word is mandatory in ABBR_DEF_RE and unchanged by normalize().
+    if not ABBR_TRIGGER_RE.search(text):
+        return
     for match in ABBR_DEF_RE.finditer(normalize(text)):
         window = match.group("window")
         act_matches = list(ACT_RE.finditer(window))
