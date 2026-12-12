@@ -95,7 +95,7 @@ NUM_PONT_SEQUENCE_RE = re.compile(
 # A matching first character alone does not establish a subpoint hierarchy.
 DIGRAPHS = {"cs", "dz", "gy", "ly", "ny", "sz", "ty", "zs"}
 ALPONT_RE = re.compile(
-    r"\s*(?P<body>[a-z]{2}\)(?:\s*(?:-|és|vagy|,)\s*[a-z]{2}\))*)\s*(?:alpont|pont)\w*",
+    r"\s*(?P<body>[a-z]{2}\)(?:\s*(?:-|és|vagy|,)\s*[a-z]{2}\))*)\s*(?P<kind>alpont|pont)\w*",
     re.IGNORECASE,
 )
 PONT_RE = re.compile(
@@ -443,6 +443,15 @@ def parse_tail(text: str, index: int) -> tuple[list[str], list[str], list[str], 
         if match:
             letters = expand_letters(match.group("body"), 1)
             index = match.end()
+            # Avoid a cross product of multiple parents and children. Only
+            # take a subpoint list that explicitly names the single parent.
+            if len(beks) == 1 and not nums and len(match["body"]) == 2:
+                child = ALPONT_RE.match(text, index)
+                if child and child["kind"].lower() == "alpont":
+                    labels = expand_letters(child["body"], 2)
+                    if labels and all(label.startswith(letters[0]) for label in labels):
+                        alponts = labels
+                        index = child.end()
         elif not nums and (mixed := MIXED_PONT_RE.match(text, index)):
             letters = mixed_letters(mixed["body"])
             if letters:

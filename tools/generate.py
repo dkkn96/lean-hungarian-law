@@ -691,6 +691,30 @@ def golden() -> None:
         if got != [expected]:
             failed += 1
             print("FAIL host-local name", source, got, expected)
+    # A singular paragraph and letter can introduce an explicit subpoint.
+    children = [
+        ("(2) bekezdés a) pont aa) alpontja", ["(2)/a/aa"]),
+        ("(2) bekezdés a) pont aa) és ac) alpontjai", ["(2)/a/aa", "(2)/a/ac"]),
+        ("(2) bekezdés a) pont aa)-ac) alpontjai", ["(2)/a/aa", "(2)/a/ab", "(2)/a/ac"]),
+        ("(2) bekezdés a) pont aa), ac)-ad) alpontjai", ["(2)/a/aa", "(2)/a/ac", "(2)/a/ad"]),
+        ("(2) bekezdés A) pont AA) ALPONTJA", ["(2)/a/aa"]),
+        ("(2) bekezdés a) és b) pont aa) alpontja", ["(2)/a", "(2)/b"]),
+        ("(2) bekezdés a)-c) pont aa) alpontja", ["(2)/a", "(2)/b", "(2)/c"]),
+        ("(1) és (2) bekezdés a) pont aa) alpontja", ["(1)/a", "(2)/a"]),
+        ("(2) bekezdés a) pont aa) pontja", ["(2)/a"]),
+        ("(2) bekezdés 3. pont a) pont aa) alpontja", ["(2)/n:3/a"]),
+        ("(2) bekezdés a) pont ba) alpontja", ["(2)/a"]),
+        ("(2) bekezdés a) pont aa) és ba) alpontja", ["(2)/a"]),
+        ("(2) bekezdés a) pont aa) alpontja és (3) bekezdés b) pontja", ["(2)/a/aa", "(3)/b"]),
+        ("a) pont aa) alpontja", ["a"]),
+    ]
+    for tail, labels in children:
+        result = cite_text("12. § " + tail, "2099-I", "1", "1", {}, False, False)
+        got = [r.target for r in result]
+        expected = ["12/" + label for label in labels]
+        if got != expected:
+            failed += 1
+            print("FAIL explicit subpoint", tail, got, expected)
     # Synthetic decimal definition rows can be typeset as Markdown headings.
     dotted_cases = [
         ("5. §\n1. Első\n## 1.1. Rész\n## 1.2. Másik\n2. Második",
@@ -752,7 +776,7 @@ def golden() -> None:
         f"{len(numbering_cases)} numbering cases, {len(chapter_cases)} chapter cases, "
         f"{len(heading_cases)} heading cases, {len(decree_cases) + len(lists) + len(stops)} decree cases, "
         f"{len(avt_cases) + 1} Avt cases, {len(local_cases)} local short name cases, "
-        f"{len(dotted_cases) + 1} dotted list cases, 2 year cases, {len(short_subpoints)} short subpoint cases, 4 abbreviation checks, {len(long_lists)} long list cases, {len(short_points)} short point cases, {len(local_names)} local name cases)"
+        f"{len(dotted_cases) + 1} dotted list cases, 2 year cases, {len(short_subpoints)} short subpoint cases, 4 abbreviation checks, {len(long_lists)} long list cases, {len(short_points)} short point cases, {len(local_names)} local name cases, {len(children)} explicit subpoint cases)"
     )
 
 

@@ -2157,7 +2157,7 @@ def refs_a_2018_LII_c4 : Array Ref :=
   { site := "36/A", targetAct := "2018-LII", target := "22", actPos := 1550, provPos := 273 },
   { site := "36/A", targetAct := "2018-LII", target := "27", actPos := 1550, provPos := 281 },
   { site := "36/B", targetAct := "2018-LII", target := "9/(11)", actPos := 1550, provPos := 151 },
-  { site := "36/C", targetAct := "2018-LII", target := "5/(1)/e", actPos := 1550, provPos := 62 },
+  { site := "36/C", targetAct := "2018-LII", target := "5/(1)/e/ea", actPos := 1550, provPos := 63 },
   { site := "36/C", targetAct := "2021-LXIX", target := "act", actPos := 1770, provPos := 0 },
   { site := "36/D/(1)", targetAct := "2018-LII", target := "17/A/(1)/a", actPos := 1550, provPos := 226 },
   { site := "36/D/(1)/a", targetAct := "2011-CLXXXVII", target := "act", actPos := 2048, provPos := 0 },

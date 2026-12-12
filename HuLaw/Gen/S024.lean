@@ -2837,7 +2837,7 @@ def refs_a_2010_CXXII_c1 : Array Ref :=
   { site := "37/(1)", targetAct := "2010-CXXII", target := "37/(2)", actPos := 995, provPos := 424 },
   { site := "37/(1)", targetAct := "2010-CXXII", target := "37/(2)", actPos := 995, provPos := 424 },
   { site := "37/(2)", targetAct := "2010-CXXII", target := "37/(1)", actPos := 995, provPos := 423 },
-  { site := "37/A/(1)", targetAct := "2010-CXXII", target := "13/(7)/a", actPos := 995, provPos := 97 },
+  { site := "37/A/(1)", targetAct := "2010-CXXII", target := "13/(7)/a/aa", actPos := 995, provPos := 98 },
   { site := "37/A/(1)/a/aa", targetAct := "2012-CLXXX", target := "25/(2)", actPos := 1164, provPos := 281 },
   { site := "37/A/(1)/a/aa", targetAct := "2010-CXXII", target := "melleklet:1", actPos := 995, provPos := 1144 },
   { site := "37/A/(1)/b", targetAct := "2010-CXXII", target := "37/A/(1)", actPos := 995, provPos := 426 },
