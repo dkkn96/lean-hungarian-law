@@ -50,7 +50,8 @@ SECTION_SHORT_NAMES = {"Avt": "2017-CLIII"}
 SHORT_TOKEN = r"[A-ZÁÉÍÓÖŐÚÜŰ]\w*"
 DIRECT_SHORT_NAME_RE = re.compile(rf"(?<![\w.])({SHORT_TOKEN}(?:\. tv)?)\.[ \t]+(?=\d)")
 LOCAL_DECLARATION_RE = re.compile(
-    rf"\(\s*a továbbiakban(?P<joint>\s+együtt)?\s*:\s*(?P<name>{SHORT_TOKEN}(?:\. tv)?)\.\s*\)"
+    rf"\(\s*(?i:a\s+továbbiakban(?P<joint>\s+együtt)?)\s*(?P<sep>[:-])\s*"
+    rf"(?:(?P<modifier>[\w.-]+)\s+)?(?P<name>{SHORT_TOKEN}(?:\. tv)?)\.\s*\)"
 )
 
 ACT_RE = re.compile(
@@ -58,7 +59,7 @@ ACT_RE = re.compile(
     re.IGNORECASE,
 )
 ABBR_DEF_RE = re.compile(
-    r"(?P<window>.{0,240}?törvény\w*)\s*\(\s*a továbbiakban(?:\s+együtt)?\s*:\s*(?P<name>[^)]+)\)",
+    r"(?P<ending>törvény\w*)\s*\(\s*a továbbiakban(?:\s+együtt)?\s*:\s*(?P<name>[^)]+)\)",
     re.IGNORECASE | re.DOTALL,
 )
 ABBR_TRIGGER_RE = re.compile(r"továbbiakban", re.IGNORECASE)
@@ -1621,17 +1622,23 @@ def local_section_owners(provs: list[Prov], abbrev: dict[str, str]) -> dict[str,
     """Resolve direct uses after an unambiguous numbered declaration in this Act."""
     targets: dict[str, set[str]] = {}
     first: dict[str, tuple[int, int]] = {}
+    modifiers: dict[str, set[str]] = {}
     for i, prov in enumerate(provs):
-        if prov.quoted or "továbbiakban" not in prov.text:
+        if prov.quoted or not ABBR_TRIGGER_RE.search(prov.text):
             continue
         for definition in LOCAL_DECLARATION_RE.finditer(prov.text):
             name = definition["name"]
             if name in abbrev or name in SECTION_SHORT_NAMES:
                 continue
+            if definition["modifier"]:
+                # The last word of a longer defined name is not a direct use.
+                modifiers.setdefault(name, set()).add(definition["modifier"].lower())
+                continue
             before = prov.text[:definition.start()].rstrip()
             acts = list(ACT_RE.finditer(before))
             target = ""
-            if not definition["joint"] and acts and acts[-1].end() == len(before):
+            if (not definition["joint"] and definition["sep"] == ":"
+                    and acts and acts[-1].end() == len(before)):
                 last = acts[-1]
                 roman = roman_of(last["roman"])
                 if roman:
@@ -1648,6 +1655,11 @@ def local_section_owners(provs: list[Prov], abbrev: dict[str, str]) -> dict[str,
             for match in DIRECT_SHORT_NAME_RE.finditer(prov.text):
                 name = match[1]
                 if name in valid and (i, match.start()) >= first[name]:
+                    previous = re.search(r"([\w.-]+)\s+$", prov.text[:match.start()])
+                    if previous:
+                        word = previous[1].lower()
+                        if word in {"régi", "új", "korábbi", "előző"} or word in modifiers.get(name, ()):
+                            continue
                     owners.setdefault(prov.key, {})[match.end()] = valid[name]
     return owners
 
@@ -1703,8 +1715,14 @@ def abbrev_declarations(text: str, current_act: str):
     # This word is mandatory in ABBR_DEF_RE and unchanged by normalize().
     if not ABBR_TRIGGER_RE.search(text):
         return
-    for match in ABBR_DEF_RE.finditer(normalize(text)):
-        window = match.group("window")
+    text = normalize(text)
+    previous_end = 0
+    for match in ABBR_DEF_RE.finditer(text):
+        # The old lazy prefix began up to 240 characters before this ending,
+        # never inside the previous non-overlapping declaration.
+        start = max(previous_end, match.start() - 240)
+        window = text[start : match.end("ending")]
+        previous_end = match.end()
         act_matches = list(ACT_RE.finditer(window))
         target = current_act
         if act_matches:

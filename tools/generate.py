@@ -683,6 +683,13 @@ def golden() -> None:
         (f"1. § {first}\n2. § Közös (a továbbiakban együtt: Ptv.)\n3. § Ptv. 7. §", {}, "2099-I"),
         (f"1. § {first}\n2. § 2099. évi III. törvény 6. § és Ptv. 7. §", {}, "2099-II"),
         ("1. § Bevezetés\n2. § Ptv. 7. §", {}, "2099-I"),
+        (f"1. § {first}\n2. § 2099. évi III. törvény (A továbbiakban: Ptv.)\n3. § Ptv. 7. §", {}, "2099-I"),
+        (f"1. § {first}\n2. § 2099. évi III. törvény (a továbbiakban - Ptv.)\n3. § Ptv. 7. §", {}, "2099-I"),
+        (f"1. § {first}\n2. § Közös (A TOVÁBBIAKBAN EGYÜTT: Ptv.)\n3. § Ptv. 7. §", {}, "2099-I"),
+        (f"1. § {first}\n2. § régi Ptv. 7. §", {}, "2099-I"),
+        (f"1. § {first}\n2. § új Ptv. 7. §", {}, "2099-I"),
+        (f"1. § {first}\n2. § 2099. évi III. törvény (a továbbiakban: Zöld Ptv.)\n3. § Zöld Ptv. 7. §", {}, "2099-I"),
+        (f"1. § {first}\n2. § 2099. évi III. törvény (a továbbiakban: Zöld Ptv.)\n3. § Ptv. 7. §", {}, "2099-II"),
     ]
     for source, mapping, expected in local_names:
         example = synthetic_act("2099-I", source)
